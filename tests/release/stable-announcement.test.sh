@@ -133,6 +133,12 @@ push_block() {
         inside && /^[[:space:]]*(#|$)/ { next }
         inside { match($0, /^[[:space:]]*/); if (RLENGTH <= indent) exit; print }'
 }
+# on_events: from an "on:" block on stdin, its direct children (the lines at the shallowest indent
+# under "on:"), comments and blank lines skipped: event keys, or the items of an event list
+on_events() {
+    awk 'NR == 1 { next } /^[[:space:]]*(#|$)/ { next }
+         { match($0, /^[[:space:]]*/); if (!indent) indent = RLENGTH; if (RLENGTH == indent) print }'
+}
 # tag_trigger_why <file>: why the workflow runs on a pushed tag or a published release, empty if it does not
 # (every reason found is kept, joined with "; ", so one never hides another)
 tag_trigger_why() {
@@ -147,6 +153,9 @@ tag_trigger_why() {
     push=$(echo "$on" | push_block)
     # Inline forms: "on: push", "on: [push, ...]", "on: release" (push without filters includes tags)
     echo "$on" | head -n 1 | grep -qE '^["'"'"']?on["'"'"']?:.*\b(push|release|create)\b' && add_why "inline push/release/create trigger"
+    # List forms on the next lines: "on:" then "  - push", or "on:" then "  [push, pull_request]"
+    echo "$on" | on_events | grep -qE '^[[:space:]]*(-[[:space:]]*["'"'"']?(push|release|create)["'"'"']?[[:space:]]*(#.*)?$|\[.*\b(push|release|create)\b)' \
+        && add_why "push/release/create in an event list"
     # Block form, whatever the indentation: release/create events, or a push filtered on tags
     echo "$on" | grep -qE '^[[:space:]]+(release|create):' && add_why "release or create event"
     echo "$push" | grep -qE '^[[:space:]]+tags(-ignore)?:' && add_why "push filtered on tags"
@@ -181,18 +190,25 @@ fixture release-indent-4 $'on:\n    release:\n        types: [published]'
 fixture create-indent-4 $'on:\n    create:'
 fixture push-tags-indent-4 $'on:\n    push:\n        branches: [main]\n        tags: ["*"]'
 fixture no-on-block $'name: unreadable trigger\ntriggers:\n  push:\n    branches: [main]'
+fixture list-push $'on:\n  - pull_request\n  - push'
+fixture flow-push-next-line $'on:\n  [pull_request, push]'
+fixture list-without-tag-event $'on:\n  - pull_request\n  - workflow_dispatch'
 for name in old-prerelease old-release inline-push bare-push-plus-pr \
-    double-quoted-on single-quoted-on release-indent-4 create-indent-4 push-tags-indent-4 no-on-block; do
+    double-quoted-on single-quoted-on release-indent-4 create-indent-4 push-tags-indent-4 no-on-block \
+    list-push flow-push-next-line; do
     WHY=$(tag_trigger_why "$FIXTURES/$name.yml")
     [ -n "$WHY" ] && ok "fixture $name: triggered by a tag ($WHY)" || fail "fixture $name: must be reported as triggered by a tag"
 done
-WHY=$(tag_trigger_why "$FIXTURES/old-prerelease.yml")
+name=old-prerelease
+WHY=$(tag_trigger_why "$FIXTURES/$name.yml")
 case "$WHY" in
     *"push filtered on tags"*"push without a branches filter"*) ok "fixture old-prerelease: every reason is shown ($WHY)" ;;
     *) fail "fixture old-prerelease: a reason was overwritten ($WHY)" ;;
 esac
 WHY=$(tag_trigger_why "$FIXTURES/push-branches-plus-pr-tags.yml")
 [ -z "$WHY" ] && ok "fixture push-branches-plus-pr-tags: push filtered on branches is not a tag trigger" || fail "fixture push-branches-plus-pr-tags: wrongly reported ($WHY)"
+WHY=$(tag_trigger_why "$FIXTURES/list-without-tag-event.yml")
+[ -z "$WHY" ] && ok "fixture list-without-tag-event: an event list without push/release/create is not a tag trigger" || fail "fixture list-without-tag-event: wrongly reported ($WHY)"
 
 echo "4. DISCORD_WEBHOOK_STABLE_URL is read by stable-release.yml and announce-stable.yml only"
 BAD=$(grep -n 'DISCORD_WEBHOOK_STABLE_URL' /dev/null "${WF_FILES[@]}" | grep -vF -e "$STABLE_WF:" -e "$CATCHUP_WF:")

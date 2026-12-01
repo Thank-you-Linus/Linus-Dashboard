@@ -15,7 +15,7 @@ jobs:
         uses: "actions/checkout@v7"
 
       - name: "Set up Python"
-        uses: "actions/setup-python@v7.0.0"
+        uses: "actions/setup-python@v7.1.0"
         with:
           python-version: "3.14"
           cache: "pip"
@@ -97,6 +97,13 @@ jobs:
 
       - name: "Run smoke tests"
         run: npm run test:smoke
+
+      - name: "Upload build output"
+        uses: "actions/upload-artifact@v7"
+        with:
+          name: "build-output"
+          path: "custom_components/linus_dashboard/www/"
+          retention-days: 90
 
       - name: "Notify on failure"
         if: failure()

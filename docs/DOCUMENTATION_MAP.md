@@ -117,7 +117,7 @@
 | **[Quick Start Guide](QUICK_START.md)** | 5-minute setup (NEW)       | EN + FR   | ⭐ New Users       |
 | [Switching to Linus Dashboard](SWITCHING_TO_LINUS.md) | Coming from another dashboard | EN | 🔄 Switching |
 | [Passer à Linus Dashboard](SWITCHING_TO_LINUS-fr.md) | Venir d'un autre tableau de bord | FR | 🔄 Switching (FR) |
-| [RELEASE_NOTES.md](../RELEASE_NOTES.md) | Current release notes      | EN + FR   | 📖 Latest          |
+| [Release notes](https://github.com/Thank-you-Linus/Linus-Dashboard/releases) | Notes of each release, on GitHub | EN + FR | 📖 Latest |
 
 ---
 
@@ -145,7 +145,6 @@ linus-dashboard/
 ├── README.md                           # Main user documentation (EN)
 ├── README-fr.md                        # Main user documentation (FR)
 ├── CONTRIBUTING.md                     # Contribution guide (EN + FR)
-├── RELEASE_NOTES.md                    # Current release notes (EN + FR)
 │
 ├── docs/                               # Feature & release documentation
 │   ├── QUICK_START.md                  # 5-minute setup guide (NEW)

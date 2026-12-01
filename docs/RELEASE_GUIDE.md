@@ -71,6 +71,12 @@ build, version consistency, manifest/HACS files).
    right before the push. Expected summary: `Dry run OK: would have released <tag>. Nothing was pushed.`
 5. Run again with **dry_run** unticked, from `main`.
 
+Checked on 2026-12-01 (TK-170): a dry_run of this button on the PR branch, head `6f222dda`, went
+green — [run 46678257468](https://github.com/Thank-you-Linus/Linus-Dashboard/actions/runs/46678257468).
+Every check ran (lint, types, build, version guards, notes, local bump, smoke tests, ZIP); `Push
+commit and tag`, `Create GitHub Pre-Release` and `Send Discord Notification` were skipped, `Dry run
+summary` passed.
+
 A real run publishes a GitHub **pre-release** named `🧪 <tag> (Pre-Release)` with the ZIP, then
 announces it in the beta testers channel (secret `DISCORD_WEBHOOK_URL`). A Discord error never fails
 the release; the step `Discord notified` only runs when the message was really sent. On failure, the

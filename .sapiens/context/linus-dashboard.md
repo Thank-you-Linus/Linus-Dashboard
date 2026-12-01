@@ -222,7 +222,7 @@ custom_components/
 ### Smoke Tests
 - 15 predefined smoke tests
 - Validates core functionality
-- Part of `npm run release:check` and of both release buttons
+- Run by `npm run test:smoke` and by both release buttons (step "Run smoke tests")
 
 ### Quality Checks
 - ESLint (TypeScript)

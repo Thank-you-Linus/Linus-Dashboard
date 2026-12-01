@@ -746,7 +746,7 @@ This workflow works in VS Code with:
 - Share learnings with team
 
 ### Per Release
-- Version bump all files (`npm run bump:release`)
+- Version bump all files (Beta Release or Stable Release button, `docs/RELEASE_GUIDE.md`)
 - Update changelog
 - Test cache-busting
 - Verify build artifacts

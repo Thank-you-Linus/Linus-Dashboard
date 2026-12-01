@@ -211,10 +211,9 @@ When releasing a new version, update ALL of these files:
 4. `src/linus-strategy.ts` → Update version comment if present
 5. `README.md` → Update badge if present
 
-**Use version-bump-prompt**:
-```bash
-npm run bump:release  # Automatically updates all files
-```
+**Use the release buttons**: Beta Release and Stable Release (GitHub Actions) run
+`scripts/bump-version.sh`, which updates all files. Never bump by hand to release: see
+`docs/RELEASE_GUIDE.md`.
 
 ### Cache-Busting
 - Resources are loaded with `?v=X.X.X` query parameter

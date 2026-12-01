@@ -78,7 +78,7 @@ src/
 - [ ] Smoke tests OK (15/15)
 
 ### Release
-- [ ] `npm run release:check` passe (17 checks)
+- [ ] `npm run release:check` passe (16 checks)
 - [ ] bouton Beta Release lancé (Actions → Beta Release (manual))
 
 ---

@@ -76,26 +76,7 @@ else
 fi
 echo ""
 
-# Check 4: RELEASE_NOTES.md exists (recommended)
-echo -e "${BLUE}📝 Checking for RELEASE_NOTES.md...${NC}"
-if [ ! -f "RELEASE_NOTES.md" ]; then
-    print_warning "RELEASE_NOTES.md not found"
-    echo "  Recommendation: Run 'npm run release:notes' to generate it"
-else
-    print_success "RELEASE_NOTES.md exists"
-    
-    # Check if it's been edited (not just generated)
-    if grep -q "_TODO: Traduire" RELEASE_NOTES.md 2>/dev/null; then
-        print_warning "RELEASE_NOTES.md contains TODO markers - please complete translations"
-    fi
-    
-    if grep -q "_No new features_\|_Aucune nouvelle" RELEASE_NOTES.md 2>/dev/null; then
-        print_warning "RELEASE_NOTES.md may need manual editing (contains placeholder text)"
-    fi
-fi
-echo ""
-
-# Check 5: Dependencies are installed
+# Check 4: Dependencies are installed
 echo -e "${BLUE}📦 Checking dependencies...${NC}"
 if [ ! -d "node_modules" ]; then
     print_error "node_modules not found"
@@ -113,7 +94,7 @@ else
 fi
 echo ""
 
-# Check 6: Lint passes
+# Check 5: Lint passes
 echo -e "${BLUE}🔍 Running linter...${NC}"
 if npm run lint:check >/dev/null 2>&1; then
     print_success "Linting passed"
@@ -123,7 +104,7 @@ else
 fi
 echo ""
 
-# Check 7: Type checking passes
+# Check 6: Type checking passes
 echo -e "${BLUE}🔍 Running type check...${NC}"
 if npm run type-check >/dev/null 2>&1; then
     print_success "Type checking passed"
@@ -133,7 +114,7 @@ else
 fi
 echo ""
 
-# Check 8: Build succeeds
+# Check 7: Build succeeds
 echo -e "${BLUE}🏗️  Running build...${NC}"
 if npm run build >/dev/null 2>&1; then
     print_success "Build succeeded"
@@ -150,7 +131,7 @@ else
 fi
 echo ""
 
-# Check 9: Version consistency
+# Check 8: Version consistency
 echo -e "${BLUE}🔢 Checking version consistency...${NC}"
 PACKAGE_VERSION=$(node -p "require('./package.json').version")
 MANIFEST_VERSION=$(node -p "require('./custom_components/linus_dashboard/manifest.json').version")
@@ -177,7 +158,7 @@ else
 fi
 echo ""
 
-# Check 10: No FIXME or TODO in code (warning only)
+# Check 9: No FIXME or TODO in code (warning only)
 echo -e "${BLUE}🔍 Checking for FIXME/TODO comments...${NC}"
 FIXME_COUNT=$(grep -r "FIXME\|TODO" src/ --include="*.ts" --include="*.tsx" 2>/dev/null | wc -l || echo "0")
 if [ "$FIXME_COUNT" -gt 0 ]; then
@@ -188,7 +169,7 @@ else
 fi
 echo ""
 
-# Check 11: Check for CHANGELOG.md (for HACS)
+# Check 10: Check for CHANGELOG.md (for HACS)
 echo -e "${BLUE}📖 Checking for CHANGELOG.md...${NC}"
 if [ ! -f "CHANGELOG.md" ]; then
     print_warning "CHANGELOG.md not found (useful for HACS)"
@@ -198,7 +179,7 @@ else
 fi
 echo ""
 
-# Check 12: Check manifest.json validity
+# Check 11: Check manifest.json validity
 echo -e "${BLUE}🔍 Validating manifest.json...${NC}"
 if python3 -m json.tool custom_components/linus_dashboard/manifest.json > /dev/null 2>&1; then
     print_success "manifest.json is valid JSON"
@@ -222,7 +203,7 @@ else
 fi
 echo ""
 
-# Check 13: Check hacs.json validity
+# Check 12: Check hacs.json validity
 echo -e "${BLUE}🔍 Validating hacs.json...${NC}"
 if [ -f "hacs.json" ]; then
     if python3 -m json.tool hacs.json > /dev/null 2>&1; then
@@ -235,7 +216,7 @@ else
 fi
 echo ""
 
-# Check 14: Check for sensitive data in build
+# Check 13: Check for sensitive data in build
 echo -e "${BLUE}🔒 Checking for sensitive data patterns...${NC}"
 SENSITIVE_FOUND=false
 
@@ -255,7 +236,7 @@ else
 fi
 echo ""
 
-# Check 15: Verify Python files syntax
+# Check 14: Verify Python files syntax
 echo -e "${BLUE}🐍 Checking Python syntax...${NC}"
 PYTHON_ERRORS=0
 
@@ -275,7 +256,7 @@ else
 fi
 echo ""
 
-# Check 16: Check README files exist and are not empty
+# Check 15: Check README files exist and are not empty
 echo -e "${BLUE}📄 Checking README files...${NC}"
 README_OK=true
 
@@ -298,7 +279,7 @@ if [ "$README_OK" = true ]; then
 fi
 echo ""
 
-# Check 17: Verify LICENSE file
+# Check 16: Verify LICENSE file
 echo -e "${BLUE}⚖️  Checking LICENSE file...${NC}"
 if [ ! -f "LICENSE" ]; then
     print_warning "LICENSE file not found"

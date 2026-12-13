@@ -49,6 +49,35 @@ CONF_EMBEDDED_DASHBOARDS = "embedded_dashboards"
 
 # Area/floor/global group entities configuration
 CONF_HIDE_GROUPS_FROM_VOICE_ASSISTANTS = "hide_groups_from_voice_assistants"
+# {group kind: [scope, ...]}: the levels each kind of group is built at. A kind
+# missing from the dict is built at every level, as before this option existed.
+CONF_GROUP_SCOPES = "group_scopes"
+# [group kind, ...]: kinds whose groups are only built with two members or more
+CONF_SKIP_SINGLE_MEMBER_GROUPS = "skip_single_member_groups"
+
+GROUP_SCOPE_AREA = "area"
+GROUP_SCOPE_FLOOR = "floor"
+GROUP_SCOPE_GLOBAL = "global"
+GROUP_SCOPES = (GROUP_SCOPE_AREA, GROUP_SCOPE_FLOOR, GROUP_SCOPE_GLOBAL)
+
+# Each kind of group entity the options can configure. Platform domains name
+# their own groups (cover and media_player include their per-device_class
+# groups, binary_sensor its per-device_class groups); "presence" is the
+# composite presence group, "sensor" the numeric aggregates (temperature,
+# humidity, ...) and "health" the unavailable-entities sensors.
+GROUP_KINDS = (
+    "presence",
+    "light",
+    "switch",
+    "fan",
+    "cover",
+    "siren",
+    "climate",
+    "media_player",
+    "binary_sensor",
+    "sensor",
+    "health",
+)
 
 # Manual scene chip colors: {scene entity_id: [r, g, b]} (ColorRGBSelector shape)
 CONF_SCENE_COLOR_OVERRIDES = "scene_color_overrides"

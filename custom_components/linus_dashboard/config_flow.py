@@ -42,18 +42,26 @@ from .const import (
     CONF_EXCLUDED_DOMAINS,
     CONF_EXCLUDED_INTEGRATIONS,
     CONF_EXCLUDED_TARGETS,
+    CONF_GROUP_SCOPES,
     CONF_HIDE_GREETING,
     CONF_HIDE_GROUPS_FROM_VOICE_ASSISTANTS,
     CONF_SCENE_COLOR_OVERRIDES,
     CONF_SHOW_LIGHTS_ON_AREA_CARDS,
+    CONF_SKIP_SINGLE_MEMBER_GROUPS,
     CONF_WEATHER_ENTITY,
     DOMAIN,
+    GROUP_KINDS,
+    GROUP_SCOPES,
 )
 from .utils import is_valid_rgb
 
 # Options-step field listing the scenes whose manual color is to be removed.
 # An <input type="color"> can't be cleared, hence this explicit reset.
 CONF_RESET_SCENE_COLORS = "reset_scene_colors"
+
+# Field of the `groups` options step holding one group kind's levels; the
+# step folds every such field into the CONF_GROUP_SCOPES dict.
+GROUP_SCOPES_FIELD_PREFIX = "group_scopes_"
 
 # Integrations whose own scenes the light popup never shows (same exclusion
 # as the frontend Helper's isOwnAggregateEntity, by entity registry platform).
@@ -820,7 +828,7 @@ class LinusDashboardEditFlow(config_entries.OptionsFlow):
             # Saved with the scene colors of the next step: async_create_entry
             # replaces all options, so they must travel together.
             self._pending = processed_data
-            return await self.async_step_scene_colors()
+            return await self.async_step_groups()
 
         schema = await self._build_form_schema()
 
@@ -831,6 +839,73 @@ class LinusDashboardEditFlow(config_entries.OptionsFlow):
                 "docs_url": "https://github.com/Thank-you-Linus/Linus-Dashboard",
                 "dashboards_notice": await self._get_dashboards_notice(),
             },
+        )
+
+    def _build_groups_schema(self) -> vol.Schema:
+        """One levels multi-select per group kind, then the single-member one."""
+        options = self._config_entry.options
+        saved_scopes = options.get(CONF_GROUP_SCOPES) or {}
+        schema: dict[Any, Any] = {}
+        for kind in GROUP_KINDS:
+            saved = saved_scopes.get(kind)
+            schema[
+                vol.Optional(
+                    f"{GROUP_SCOPES_FIELD_PREFIX}{kind}",
+                    default=list(GROUP_SCOPES if saved is None else saved),
+                )
+            ] = SelectSelector(
+                SelectSelectorConfig(
+                    options=list(GROUP_SCOPES),
+                    multiple=True,
+                    mode=SelectSelectorMode.LIST,
+                    translation_key="group_scope",
+                )
+            )
+        schema[
+            vol.Optional(
+                CONF_SKIP_SINGLE_MEMBER_GROUPS,
+                default=list(options.get(CONF_SKIP_SINGLE_MEMBER_GROUPS) or []),
+            )
+        ] = SelectSelector(
+            SelectSelectorConfig(
+                options=list(GROUP_KINDS),
+                multiple=True,
+                mode=SelectSelectorMode.DROPDOWN,
+                translation_key="group_kind",
+            )
+        )
+        return vol.Schema(schema)
+
+    async def async_step_groups(
+        self, user_input: dict[str, Any] | None = None
+    ) -> config_entries.ConfigFlowResult:
+        """
+        Choose the levels (area, floor, home) each kind of group is built at.
+
+        A group no longer built is removed from Home Assistant at the reload
+        that follows the save (registry_cleanup.py).
+        """
+        if user_input is not None:
+            # An emptied multi-select may not be sent at all: an absent
+            # field means no level for that kind, never "keep the default".
+            self._pending[CONF_GROUP_SCOPES] = {
+                kind: [
+                    scope
+                    for scope in GROUP_SCOPES
+                    if scope
+                    in (user_input.get(f"{GROUP_SCOPES_FIELD_PREFIX}{kind}") or [])
+                ]
+                for kind in GROUP_KINDS
+            }
+            self._pending[CONF_SKIP_SINGLE_MEMBER_GROUPS] = [
+                kind
+                for kind in GROUP_KINDS
+                if kind in (user_input.get(CONF_SKIP_SINGLE_MEMBER_GROUPS) or [])
+            ]
+            return await self.async_step_scene_colors()
+
+        return self.async_show_form(
+            step_id="groups", data_schema=self._build_groups_schema()
         )
 
     def _saved_scene_colors(self) -> dict[str, Any]:

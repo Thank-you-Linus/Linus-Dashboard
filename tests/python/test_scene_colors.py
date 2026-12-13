@@ -18,7 +18,13 @@ from custom_components.linus_dashboard.config_flow import (
     LinusDashboardEditFlow,
     merge_scene_color_overrides,
 )
-from custom_components.linus_dashboard.const import CONF_SCENE_COLOR_OVERRIDES
+from custom_components.linus_dashboard.const import (
+    CONF_GROUP_SCOPES,
+    CONF_SCENE_COLOR_OVERRIDES,
+    CONF_SKIP_SINGLE_MEMBER_GROUPS,
+    GROUP_KINDS,
+    GROUP_SCOPES,
+)
 
 TRANSLATIONS = Path(config_flow.__file__).parent / "translations"
 
@@ -316,12 +322,20 @@ def flow(mock_hass, mock_config_entry, fake_states, entity_reg, monkeypatch):
     return edit_flow
 
 
+async def _submit_init_and_groups(flow):
+    """Submit `init`, then the `groups` step as shown (every level kept)."""
+    form = await flow.async_step_init({"hide_greeting": True})
+    assert form["step_id"] == "groups"
+    defaults = {str(key): key.default() for key in form["data_schema"].schema}
+    return await flow.async_step_groups(defaults)
+
+
 def test_flow_init_then_scene_colors_keeps_options_and_colors(flow, fake_states):
     fake_states.set("scene.salon", "scening")
     fake_states.set("scene.cuisine", "scening")
 
     async def run():
-        form = await flow.async_step_init({"hide_greeting": True})
+        form = await _submit_init_and_groups(flow)
         done = await flow.async_step_scene_colors({"scene.cuisine": [0, 0, 255]})
         return form, done
 
@@ -336,6 +350,8 @@ def test_flow_init_then_scene_colors_keeps_options_and_colors(flow, fake_states)
     assert done["data"] == {
         "hide_greeting": True,
         "embedded_dashboards": [],
+        CONF_GROUP_SCOPES: {kind: list(GROUP_SCOPES) for kind in GROUP_KINDS},
+        CONF_SKIP_SINGLE_MEMBER_GROUPS: [],
         CONF_SCENE_COLOR_OVERRIDES: {
             # salon cleared in the form -> removed; cuisine added;
             # scene absent from HA -> kept
@@ -356,7 +372,7 @@ def _ui_submit(flow, fake_states, reset=None):
     fake_states.set("scene.cuisine", "scening")
 
     async def run():
-        form = await flow.async_step_init({"hide_greeting": True})
+        form = await _submit_init_and_groups(flow)
         submitted = {
             "scene.salon": [255, 0, 0],  # pre-filled, sent back unchanged
         }
@@ -406,7 +422,7 @@ def test_flow_hides_scenes_of_linus_and_magic_areas(flow, fake_states, entity_re
         entity_reg.add(entity_id, platform=platform)
 
     async def run():
-        return await flow.async_step_init({"hide_greeting": True})
+        return await _submit_init_and_groups(flow)
 
     form = asyncio.run(run())
 
@@ -425,7 +441,7 @@ def test_merge_applies_reset_whatever_the_color_field():
 
 def test_flow_without_scene_skips_the_step_and_keeps_colors(flow):
     async def run():
-        return await flow.async_step_init({"hide_greeting": True})
+        return await _submit_init_and_groups(flow)
 
     done = asyncio.run(run())
 

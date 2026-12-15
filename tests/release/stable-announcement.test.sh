@@ -2,8 +2,9 @@
 #
 # Tests: a stable release is announced ONCE in Discord #annonces, automatically.
 # - Only stable-release.yml (right after publishing) and the manual catch-up announce-stable.yml call
-#   `notify-discord.sh release`; release.yml (tag push / release published) never calls the script,
-#   otherwise a stable would be announced twice.
+#   `notify-discord.sh release`, otherwise a stable would be announced twice.
+# - No workflow is triggered by a pushed tag or a published release: the Beta Release and Stable
+#   Release buttons are the only release path (a tag pushed by hand publishes nothing).
 # - DISCORD_WEBHOOK_STABLE_URL (#annonces) is read by those two workflows only.
 # - notify-discord.sh release posts once to the stable webhook: the curated
 #   .github/release-highlights/<version>.discord.md, else the generic template; betas are unchanged.
@@ -118,12 +119,112 @@ for wf in "$STABLE_WF" "$CATCHUP_WF"; do
     [ "${N:-0}" -eq 1 ] && ok "$(basename "$wf"): exactly one stable announcement" || fail "$(basename "$wf"): exactly one stable announcement (got ${N:-0})"
 done
 
-echo "3. release.yml (tag push / release published) never calls notify-discord.sh"
-if grep -q 'notify-discord' "$WORKFLOWS/release.yml"; then
-    fail "release.yml calls notify-discord.sh (a stable would be announced twice)"
-else
-    ok "release.yml does not call notify-discord.sh"
-fi
+echo "3. no workflow is triggered by a pushed tag or a published release (the buttons are the only release path)"
+# on_block <file>: the lines of the workflow's top-level "on:" block, the "on:" line included
+# (the key may be quoted: "on": or 'on':). An event list may be written without indent ("- push"
+# in column 0): such a line still belongs to the block.
+on_block() {
+    awk '/^["\047]?on["\047]?:/ { inside = 1; print; next }
+         inside && /^[^[:space:]#]/ && !/^-[[:space:]]/ { exit }
+         inside { print }' "$1"
+}
+# on_events: from an "on:" block on stdin, its direct children (the lines at the indent of the
+# first line under "on:", which may be 0), comments and blank lines skipped: event keys, or the
+# items of an event list. Only these lines name events: a deeper "release:" is an input, a secret...
+on_events() {
+    awk 'NR == 1 { next } /^[[:space:]]*(#|$)/ { next }
+         { match($0, /^[[:space:]]*/); if (!vu) { indent = RLENGTH; vu = 1 } if (RLENGTH == indent) print }'
+}
+# push_block: from an "on:" block on stdin, the lines under its "push:" event (a direct child, the
+# key possibly quoted), up to the next line at the same or a shallower indent; key excluded
+push_block() {
+    awk 'NR == 1 { next } /^[[:space:]]*(#|$)/ { next }
+         { match($0, /^[[:space:]]*/); if (!vu) { enfant = RLENGTH; vu = 1 } }
+         !dedans && RLENGTH == enfant && /^[[:space:]]*["\047]?push["\047]?[[:space:]]*:/ { dedans = 1; next }
+         dedans { if (RLENGTH <= enfant) exit; print }'
+}
+# tag_trigger_why <file>: why the workflow runs on a pushed tag or a published release, empty if it does not
+# (every reason found is kept, joined with "; ", so one never hides another)
+tag_trigger_why() {
+    local on events push why=""
+    local q='["'"'"']?'     # an optional quote around a key or an item
+    add_why() { why="${why:+$why; }$1"; }
+    on=$(on_block "$1")
+    # An "on:" block that cannot be read cannot be proven free of tag triggers: fail closed
+    if [ -z "$on" ]; then
+        echo "no readable on: block"
+        return
+    fi
+    events=$(echo "$on" | on_events)
+    push=$(echo "$on" | push_block)
+    # Inline forms: "on: push", "on: [push, ...]", "on: release" (push without filters includes tags);
+    # a comment on the "on:" line is not a trigger
+    echo "$on" | head -n 1 | sed 's/[[:space:]]#.*//' | grep -qE "^${q}on${q}:.*\\b(push|release|create)\\b" \
+        && add_why "inline push/release/create trigger"
+    # List forms on the next lines: "on:" then "- push" (indented or not), or "on:" then "  [push, pull_request]"
+    echo "$events" | grep -qE "^[[:space:]]*(-[[:space:]]*${q}(push|release|create)${q}[[:space:]]*(#.*)?\$|\\[.*\\b(push|release|create)\\b)" \
+        && add_why "push/release/create in an event list"
+    # Block form, among the direct children only: release/create events, or a push filtered on tags
+    echo "$events" | grep -qE "^[[:space:]]*${q}(release|create)${q}[[:space:]]*:" && add_why "release or create event"
+    echo "$push" | grep -qE '^[[:space:]]+tags(-ignore)?:' && add_why "push filtered on tags"
+    # A push with no branches filter (in the push block itself) also runs on every pushed tag
+    if echo "$events" | grep -qE "^[[:space:]]*${q}push${q}[[:space:]]*:" \
+        && ! echo "$push" | grep -qE '^[[:space:]]+branches(-ignore)?:'; then
+        add_why "push without a branches filter (runs on tags too)"
+    fi
+    echo "$why"
+}
+for wf in "${WF_FILES[@]}"; do
+    WHY=$(tag_trigger_why "$wf")
+    if [ -z "$WHY" ]; then
+        ok "$(basename "$wf"): not triggered by a tag"
+    else
+        fail "$(basename "$wf"): triggered by a tag ($WHY)"
+    fi
+done
+
+echo "3b. the tag-trigger check catches tag-triggered shapes (fixtures)"
+FIXTURES="$WORK/workflows"
+mkdir -p "$FIXTURES"
+# fixture <name> <on: block>: a minimal workflow with that trigger
+fixture() { printf '%s\njobs:\n  build:\n    runs-on: ubuntu-latest\n' "$2" > "$FIXTURES/$1.yml"; }
+fixture old-prerelease $'on:\n  push:\n    tags:\n      - \'*-beta.*\'\n      - \'*-alpha.*\''
+fixture old-release $'on:\n  release:\n    types:\n      - "published"\n  push:\n    tags:\n      - "[0-9]+.[0-9]+.[0-9]+"'
+fixture inline-push 'on: push'
+fixture bare-push-plus-pr $'on:\n  push:\n  pull_request:\n    branches: [main]'
+fixture push-branches-plus-pr-tags $'on:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n    tags-ignore: ["*"]'
+fixture double-quoted-on $'"on":\n  push:\n    tags: ["*"]'
+fixture single-quoted-on $'\'on\':\n  release:\n    types: [published]'
+fixture release-indent-4 $'on:\n    release:\n        types: [published]'
+fixture create-indent-4 $'on:\n    create:'
+fixture push-tags-indent-4 $'on:\n    push:\n        branches: [main]\n        tags: ["*"]'
+fixture no-on-block $'name: unreadable trigger\ntriggers:\n  push:\n    branches: [main]'
+fixture list-push $'on:\n  - pull_request\n  - push'
+fixture flow-push-next-line $'on:\n  [pull_request, push]'
+fixture list-without-tag-event $'on:\n  - pull_request\n  - workflow_dispatch'
+fixture indentless-list $'on:\n- pull_request\n- push'
+fixture quoted-event-push $'on:\n  "push":\n    tags: ["*"]'
+fixture input-named-release $'on:\n  workflow_dispatch:\n    inputs:\n      release:\n        type: boolean'
+fixture call-secret-create $'on:\n  workflow_call:\n    secrets:\n      create:\n        required: true'
+fixture comment-on-line $'on: # no release, push or create here\n  pull_request:\n    branches: [main]'
+for name in old-prerelease old-release inline-push bare-push-plus-pr \
+    double-quoted-on single-quoted-on release-indent-4 create-indent-4 push-tags-indent-4 no-on-block \
+    list-push flow-push-next-line indentless-list quoted-event-push; do
+    WHY=$(tag_trigger_why "$FIXTURES/$name.yml")
+    [ -n "$WHY" ] && ok "fixture $name: triggered by a tag ($WHY)" || fail "fixture $name: must be reported as triggered by a tag"
+done
+name=old-prerelease
+WHY=$(tag_trigger_why "$FIXTURES/$name.yml")
+case "$WHY" in
+    *"push filtered on tags"*"push without a branches filter"*) ok "fixture old-prerelease: every reason is shown ($WHY)" ;;
+    *) fail "fixture old-prerelease: a reason was overwritten ($WHY)" ;;
+esac
+WHY=$(tag_trigger_why "$FIXTURES/push-branches-plus-pr-tags.yml")
+[ -z "$WHY" ] && ok "fixture push-branches-plus-pr-tags: push filtered on branches is not a tag trigger" || fail "fixture push-branches-plus-pr-tags: wrongly reported ($WHY)"
+for name in list-without-tag-event input-named-release call-secret-create comment-on-line; do
+    WHY=$(tag_trigger_why "$FIXTURES/$name.yml")
+    [ -z "$WHY" ] && ok "fixture $name: not a tag trigger" || fail "fixture $name: wrongly reported ($WHY)"
+done
 
 echo "4. DISCORD_WEBHOOK_STABLE_URL is read by stable-release.yml and announce-stable.yml only"
 BAD=$(grep -n 'DISCORD_WEBHOOK_STABLE_URL' /dev/null "${WF_FILES[@]}" | grep -vF -e "$STABLE_WF:" -e "$CATCHUP_WF:")

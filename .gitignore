@@ -116,3 +116,6 @@ custom_components/linus_dashboard/www/*
 !custom_components/linus_dashboard/www/lovelace-mushroom/
 !custom_components/linus_dashboard/www/stack-in-card/
 !custom_components/linus_dashboard/www/swipe-card/
+
+# Local preview of the release notes (npm run release:notes): the release buttons regenerate them
+RELEASE_NOTES.md

@@ -62,6 +62,35 @@ _OWN_SCENE_PLATFORMS = frozenset({"magic_areas", "linus_brain", DOMAIN})
 _LOGGER = logging.getLogger(__name__)
 
 
+def _registry_devices(device_registry: dr.DeviceRegistry) -> list[dr.DeviceEntry]:
+    """
+    Every device of the registry, on old and new Home Assistant alike.
+
+    Recent Home Assistant (2026.12) iterates `devices` as device entries and
+    deprecates using it as a mapping (`.values()`, lookups; breaks in 2027.9).
+    Older versions, down to the minimum in hacs.json, iterate it as a dict of
+    device ids. Iterating, then looking an id up with `async_get`, works on
+    both without touching a deprecated API.
+    """
+    return [
+        device_registry.async_get(item) if isinstance(item, str) else item
+        for item in device_registry.devices
+    ]
+
+
+def _device_has_config_entry(device: dr.DeviceEntry) -> bool:
+    """
+    Whether a device belongs to a config entry, on old and new Home Assistant.
+
+    Recent Home Assistant gives a device a single `config_entry_id` and
+    deprecates `config_entries` (breaks in 2027.10); older versions only have
+    `config_entries`.
+    """
+    if hasattr(device, "config_entry_id"):
+        return device.config_entry_id is not None
+    return bool(device.config_entries)
+
+
 def merge_scene_color_overrides(
     previous: Any,
     submitted: dict[str, Any],
@@ -444,10 +473,11 @@ class LinusDashboardEditFlow(config_entries.OptionsFlow):
                     "value": device.id,
                     "label": f"{device.name} ({device.manufacturer})",
                 }
-                for device in device_registry.devices.values()
+                for device in _registry_devices(device_registry)
                 if (
-                    device.name
-                    and device.config_entries
+                    device is not None
+                    and device.name
+                    and _device_has_config_entry(device)
                     and device.manufacturer
                     and device.manufacturer.lower() != "home assistant"
                 )

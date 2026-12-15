@@ -54,6 +54,8 @@ CONF_HIDE_GROUPS_FROM_VOICE_ASSISTANTS = "hide_groups_from_voice_assistants"
 CONF_SCENE_COLOR_OVERRIDES = "scene_color_overrides"
 # Home view area cards configuration
 CONF_SHOW_LIGHTS_ON_AREA_CARDS = "show_lights_on_area_cards"
+# Show every device of a room section, two per row, instead of a swipe card
+CONF_SHOW_ALL_DEVICES = "show_all_devices"
 
 
 def get_area_device_info(entry_id: str, area_id: str, area_name: str) -> dict:

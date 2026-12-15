@@ -36,5 +36,6 @@ export interface LinusDashboardConfig {
     /** Colors chosen in the integration options, as "#rrggbb" */
     scene_color_overrides?: Record<string, string>;
     show_lights_on_area_cards?: boolean;
+    show_all_devices?: boolean;
     debug?: boolean;
 }

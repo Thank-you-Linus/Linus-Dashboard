@@ -42,6 +42,7 @@ See entity_group.py for the shared scanning/self-exclusion logic this reuses.
 """
 
 import logging
+from collections.abc import Iterable
 from typing import Any
 
 from homeassistant.components.sensor import SensorEntity
@@ -79,6 +80,8 @@ from .const import (
 )
 from .entity_group import (
     ExclusionConfig,
+    GroupScopeConfig,
+    build_scoped_groups,
     is_aggregatable_entry,
     resolve_floors_for_areas,
     scan_domain_members,
@@ -781,6 +784,7 @@ async def _build_numeric_sensors(
     constructed) — the caller decides which still need async_add_entities.
     """
     exclusions = ExclusionConfig.from_config_entry(config_entry, hass)
+    scope_config = GroupScopeConfig.from_config_entry(config_entry, "sensor")
     entry_id = config_entry.entry_id
     area_reg = ar.async_get(hass)
     entities: list[LinusDashboardNumericAggregateSensor] = []
@@ -793,8 +797,6 @@ async def _build_numeric_sensors(
             exclusions=exclusions,
             require_state=False,
         )
-        area_group_ids: dict[str, str] = {}
-        area_official: dict[str, str | None] = {}
 
         # Sample members' real state_class rather than assuming "measurement"
         # for every device_class — sum-type sensors (energy, water, gas, ...)
@@ -819,10 +821,15 @@ async def _build_numeric_sensors(
             ),
         )
 
-        for area_id, member_ids in scoped.area_entities.items():
-            if not member_ids:
-                continue
-
+        def make_area(
+            area_id: str,
+            member_ids: list[str],
+            *,
+            scoped=scoped,
+            device_class=device_class,
+            mode=mode,
+            unit=unit,
+        ):
             official_entity_id = None
             registry_attr = AREA_REGISTRY_SENSOR_ATTR.get(device_class)
             if registry_attr:
@@ -831,7 +838,7 @@ async def _build_numeric_sensors(
                     getattr(area, registry_attr, None) if area else None
                 )
 
-            sensor = _make_numeric_sensor(
+            return _make_numeric_sensor(
                 hass,
                 unique_id=f"{DOMAIN}_{device_class}_area_{area_id}",
                 device_info=get_area_device_info(
@@ -843,21 +850,23 @@ async def _build_numeric_sensors(
                 official_entity_id=official_entity_id,
                 unit_of_measurement=unit,
             )
-            entities.append(sensor)
-            area_group_ids[area_id] = sensor.entity_id
-            area_official[area_id] = official_entity_id
 
         floor_areas, floor_names = resolve_floors_for_areas(
-            hass, set(area_group_ids), exclusions
+            hass,
+            {area_id for area_id, ids in scoped.area_entities.items() if ids},
+            exclusions,
         )
-        floor_group_ids: list[str] = []
-        for floor_id, areas_on_floor in floor_areas.items():
-            member_ids = [
-                area_group_ids[a] for a in areas_on_floor if a in area_group_ids
-            ]
-            if not member_ids:
-                continue
-            sensor = _make_numeric_sensor(
+
+        def make_floor(
+            floor_id: str,
+            member_ids: list[str],
+            *,
+            floor_names=floor_names,
+            device_class=device_class,
+            mode=mode,
+            unit=unit,
+        ):
+            return _make_numeric_sensor(
                 hass,
                 unique_id=f"{DOMAIN}_{device_class}_floor_{floor_id}",
                 device_info=get_floor_device_info(
@@ -868,20 +877,30 @@ async def _build_numeric_sensors(
                 member_entity_ids=member_ids,
                 unit_of_measurement=unit,
             )
-            entities.append(sensor)
-            floor_group_ids.append(sensor.entity_id)
 
-        if floor_group_ids:
-            sensor = _make_numeric_sensor(
+        def make_global(
+            member_ids: list[str], *, device_class=device_class, mode=mode, unit=unit
+        ):
+            return _make_numeric_sensor(
                 hass,
                 unique_id=f"{DOMAIN}_{device_class}_global",
                 device_info=get_global_device_info(entry_id),
                 device_class=device_class,
                 mode=mode,
-                member_entity_ids=floor_group_ids,
+                member_entity_ids=member_ids,
                 unit_of_measurement=unit,
             )
-            entities.append(sensor)
+
+        entities.extend(
+            build_scoped_groups(
+                scope_config,
+                scoped.area_entities,
+                floor_areas,
+                make_area=make_area,
+                make_floor=make_floor,
+                make_global=make_global,
+            )
+        )
 
     return entities
 
@@ -948,19 +967,20 @@ class LinusDashboardHealthSensor(SensorEntity):
         translation_placeholders: dict[str, str] | None,
         device_info: dict,
         tracked_entity_ids: list[str],
-        nested: bool,
+        nested_entity_ids: Iterable[str] = (),
     ) -> None:
         """
-        tracked_entity_ids: raw entities to check directly (area scope,
-        nested=False) or the child health-sensor entity_ids to read each
-        one's own already-computed unavailable list from (floor/global
-        scope, nested=True) — same "floor/global read the area-scope
-        sensor's own computed value instead of re-scanning" pattern as every
-        other nested sensor in this integration.
+        tracked_entity_ids: every member. Raw entities are checked directly;
+        the ones also in nested_entity_ids are child health sensors, whose own
+        already-computed unavailable list is read instead — same "floor/global
+        read the area-scope sensor's own computed value instead of
+        re-scanning" pattern as every other nested sensor in this
+        integration. A floor sensor whose area sensors are not built (group
+        scope options) gets raw entities, possibly mixed with child sensors.
         """
         self.hass = hass
         self._tracked_entity_ids = list(tracked_entity_ids)
-        self._nested = nested
+        self._nested_entity_ids = frozenset(nested_entity_ids)
         self._attr_unique_id = unique_id
         self._attr_suggested_object_id = unique_id
         self._attr_translation_key = translation_key
@@ -974,20 +994,15 @@ class LinusDashboardHealthSensor(SensorEntity):
         self._debounce_unsub: CALLBACK_TYPE | None = None
 
     def _update_state(self) -> None:
-        if self._nested:
-            unavailable: list[str] = []
-            for child_id in self._tracked_entity_ids:
-                child_state = self.hass.states.get(child_id)
-                if not child_state:
-                    continue
-                unavailable.extend(child_state.attributes.get(ATTR_ENTITY_ID, []))
-        else:
-            unavailable = [
-                eid
-                for eid in self._tracked_entity_ids
-                if (state := self.hass.states.get(eid)) is not None
-                and _is_down(eid, state.state)
-            ]
+        unavailable: list[str] = []
+        for entity_id in self._tracked_entity_ids:
+            state = self.hass.states.get(entity_id)
+            if state is None:
+                continue
+            if entity_id in self._nested_entity_ids:
+                unavailable.extend(state.attributes.get(ATTR_ENTITY_ID, []))
+            elif _is_down(entity_id, state.state):
+                unavailable.append(entity_id)
 
         self._attr_native_value = len(unavailable)
         self._attr_extra_state_attributes = {
@@ -1088,59 +1103,59 @@ async def _build_health_sensors(
     """Build unavailable/unknown-entity-count sensors, nested area/floor/global."""
     exclusions = ExclusionConfig.from_config_entry(config_entry, hass)
     entry_id = config_entry.entry_id
-    entities: list[LinusDashboardHealthSensor] = []
 
     area_entities, area_names = _scan_all_entities_by_area(hass, exclusions)
-    area_group_ids: dict[str, str] = {}
+    floor_areas, floor_names = resolve_floors_for_areas(
+        hass, set(area_entities), exclusions
+    )
+    # entity_ids of the health sensors built below: a floor or global sensor
+    # reads those children's own lists, and checks any other member directly
+    # (the raw entities of a level that is not built).
+    built_ids: set[str] = set()
 
-    for area_id, entity_ids in area_entities.items():
-        unique_id = f"{DOMAIN}_unavailable_area_{area_id}"
+    def make_area(area_id: str, member_ids: list[str]) -> LinusDashboardHealthSensor:
         sensor = LinusDashboardHealthSensor(
             hass,
-            unique_id=unique_id,
+            unique_id=f"{DOMAIN}_unavailable_area_{area_id}",
             translation_key="unavailable",
             translation_placeholders={"name": area_names[area_id]},
             device_info=get_area_device_info(entry_id, area_id, area_names[area_id]),
-            tracked_entity_ids=entity_ids,
-            nested=False,
-        )
-        entities.append(sensor)
-        area_group_ids[area_id] = sensor.entity_id
-
-    floor_areas, floor_names = resolve_floors_for_areas(
-        hass, set(area_group_ids), exclusions
-    )
-    floor_group_ids: list[str] = []
-    for floor_id, areas_on_floor in floor_areas.items():
-        member_ids = [area_group_ids[a] for a in areas_on_floor if a in area_group_ids]
-        if not member_ids:
-            continue
-        unique_id = f"{DOMAIN}_unavailable_floor_{floor_id}"
-        sensor = LinusDashboardHealthSensor(
-            hass,
-            unique_id=unique_id,
-            translation_key="unavailable",
-            translation_placeholders={"name": floor_names.get(floor_id, floor_id)},
-            device_info=get_floor_device_info(
-                entry_id, floor_id, floor_names.get(floor_id, floor_id)
-            ),
             tracked_entity_ids=member_ids,
-            nested=True,
         )
-        entities.append(sensor)
-        floor_group_ids.append(sensor.entity_id)
+        built_ids.add(sensor.entity_id)
+        return sensor
 
-    if floor_group_ids:
-        unique_id = f"{DOMAIN}_unavailable_global"
+    def make_floor(floor_id: str, member_ids: list[str]) -> LinusDashboardHealthSensor:
+        floor_name = floor_names.get(floor_id, floor_id)
         sensor = LinusDashboardHealthSensor(
             hass,
-            unique_id=unique_id,
+            unique_id=f"{DOMAIN}_unavailable_floor_{floor_id}",
+            translation_key="unavailable",
+            translation_placeholders={"name": floor_name},
+            device_info=get_floor_device_info(entry_id, floor_id, floor_name),
+            tracked_entity_ids=member_ids,
+            nested_entity_ids=built_ids & set(member_ids),
+        )
+        built_ids.add(sensor.entity_id)
+        return sensor
+
+    def make_global(member_ids: list[str]) -> LinusDashboardHealthSensor:
+        return LinusDashboardHealthSensor(
+            hass,
+            unique_id=f"{DOMAIN}_unavailable_global",
             translation_key="unavailable_global",
             translation_placeholders=None,
             device_info=get_global_device_info(entry_id),
-            tracked_entity_ids=floor_group_ids,
-            nested=True,
+            tracked_entity_ids=member_ids,
+            nested_entity_ids=built_ids & set(member_ids),
         )
-        entities.append(sensor)
 
+    entities = build_scoped_groups(
+        GroupScopeConfig.from_config_entry(config_entry, "health"),
+        area_entities,
+        floor_areas,
+        make_area=make_area,
+        make_floor=make_floor,
+        make_global=make_global,
+    )
     return entities

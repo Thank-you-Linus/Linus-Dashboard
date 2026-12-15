@@ -41,6 +41,27 @@
           "excluded_integrations": "Integrations to exclude from the dashboard."
         }
       },
+      "groups": {
+        "title": "Group entities",
+        "description": "Linus Dashboard creates group entities for each room, each floor and the whole home (all lights, presence, all thermostats...). Choose the levels each kind is created at. Unticking a level removes those entities from Home Assistant; the groups of the next level then contain the entities directly (with no room groups, a floor's thermostat group contains its thermostats). The room cards of the dashboard use the room presence and all lights groups.",
+        "data": {
+          "group_scopes_presence": "Presence groups",
+          "group_scopes_light": "Lights groups",
+          "group_scopes_switch": "Switches groups",
+          "group_scopes_fan": "Fans groups",
+          "group_scopes_cover": "Covers groups",
+          "group_scopes_siren": "Sirens groups",
+          "group_scopes_climate": "Thermostats groups",
+          "group_scopes_media_player": "Media players groups",
+          "group_scopes_binary_sensor": "Binary sensors (doors, windows, motion...) groups",
+          "group_scopes_sensor": "Measurements (temperature, humidity...) groups",
+          "group_scopes_health": "Unavailable entities groups",
+          "skip_single_member_groups": "Skip groups with a single member"
+        },
+        "data_description": {
+          "skip_single_member_groups": "For these kinds, a group is not created when it would contain a single entity or group, such as the thermostat group of a room with one thermostat."
+        }
+      },
       "scene_colors": {
         "title": "Scene chip colors",
         "description": "Optional: choose a color for the chip of a scene in the light popup. It wins over the color detected from the scene. Scenes created in Home Assistant are colored automatically; use this for the others (e.g. Philips Hue scenes). To go back to the detected color (or the neutral look), select the scene in the list at the bottom.",
@@ -50,6 +71,30 @@
         "data_description": {
           "reset_scene_colors": "Selected scenes go back to their detected color, or to the neutral look if none is detected, whatever their color above."
         }
+      }
+    }
+  },
+  "selector": {
+    "group_scope": {
+      "options": {
+        "area": "Rooms",
+        "floor": "Floors",
+        "global": "Whole home"
+      }
+    },
+    "group_kind": {
+      "options": {
+        "presence": "Presence",
+        "light": "Lights",
+        "switch": "Switches",
+        "fan": "Fans",
+        "cover": "Covers",
+        "siren": "Sirens",
+        "climate": "Thermostats",
+        "media_player": "Media players",
+        "binary_sensor": "Binary sensors (doors, windows, motion...)",
+        "sensor": "Measurements (temperature, humidity...)",
+        "health": "Unavailable entities"
       }
     }
   },

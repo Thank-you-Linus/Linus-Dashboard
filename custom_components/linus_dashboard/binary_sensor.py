@@ -43,9 +43,11 @@ from .const import (
 )
 from .entity_group import (
     ExclusionConfig,
+    GroupScopeConfig,
     NestedGroupMixin,
     ScopedMembers,
     build_nested_device_class_groups,
+    build_scoped_groups,
     compute_group_attributes,
     domain_is_excluded,
     ensure_area_device_placed,
@@ -252,62 +254,52 @@ async def _build_presence_groups(
     area_entities, area_names, area_breakdown = _merge_presence_scans(scans)
 
     entry_id = config_entry.entry_id
-    entities: list[PresenceGroup] = []
-    area_group_ids: dict[str, str] = {}
 
-    for area_id, member_ids in area_entities.items():
-        if not member_ids:
-            continue
+    def make_area(area_id: str, member_ids: list[str]) -> PresenceGroup:
         area_device_info = get_area_device_info(entry_id, area_id, area_names[area_id])
         ensure_area_device_placed(hass, entry_id, area_id, area_device_info)
-        unique_id = f"{DOMAIN}_presence_detection_area_{area_id}"
-        group = _get_or_create_presence_group(
+        return _get_or_create_presence_group(
             hass,
-            unique_id,
+            f"{DOMAIN}_presence_detection_area_{area_id}",
             "presence_detection",
             {"name": area_names[area_id]},
             area_device_info,
             member_ids,
             breakdown=area_breakdown.get(area_id),
         )
-        entities.append(group)
-        area_group_ids[area_id] = group.entity_id
 
-    floor_areas, floor_names = resolve_floors_for_areas(
-        hass, set(area_group_ids), exclusions
-    )
-    floor_group_ids: list[str] = []
-    for floor_id, areas_on_floor in floor_areas.items():
-        member_ids = [area_group_ids[a] for a in areas_on_floor if a in area_group_ids]
-        if not member_ids:
-            continue
-        unique_id = f"{DOMAIN}_presence_detection_floor_{floor_id}"
-        group = _get_or_create_presence_group(
+    def make_floor(floor_id: str, member_ids: list[str]) -> PresenceGroup:
+        floor_name = floor_names.get(floor_id, floor_id)
+        return _get_or_create_presence_group(
             hass,
-            unique_id,
+            f"{DOMAIN}_presence_detection_floor_{floor_id}",
             "presence_detection",
-            {"name": floor_names.get(floor_id, floor_id)},
-            get_floor_device_info(
-                entry_id, floor_id, floor_names.get(floor_id, floor_id)
-            ),
+            {"name": floor_name},
+            get_floor_device_info(entry_id, floor_id, floor_name),
             member_ids,
         )
-        entities.append(group)
-        floor_group_ids.append(group.entity_id)
 
-    if floor_group_ids:
-        unique_id = f"{DOMAIN}_presence_detection_global"
-        group = _get_or_create_presence_group(
+    def make_global(member_ids: list[str]) -> PresenceGroup:
+        return _get_or_create_presence_group(
             hass,
-            unique_id,
+            f"{DOMAIN}_presence_detection_global",
             "presence_detection_global",
             None,
             get_global_device_info(entry_id),
-            floor_group_ids,
+            member_ids,
         )
-        entities.append(group)
 
-    return entities
+    floor_areas, floor_names = resolve_floors_for_areas(
+        hass, {area_id for area_id, ids in area_entities.items() if ids}, exclusions
+    )
+    return build_scoped_groups(
+        GroupScopeConfig.from_config_entry(config_entry, "presence"),
+        area_entities,
+        floor_areas,
+        make_area=make_area,
+        make_floor=make_floor,
+        make_global=make_global,
+    )
 
 
 def _make_device_class_group(

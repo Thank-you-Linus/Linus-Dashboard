@@ -186,7 +186,7 @@ export const ALL_HOME_ASSISTANT_DOMAINS = [
   "proximity", "remote", "tag", "text", "time", "todo", "valve", "wake_word"
 ];
 
-export const CUSTOM_VIEWS = ["home", "security", "security-details", "tags"];
+export const CUSTOM_VIEWS = ["home", "security", "security-details", "tags", "devices"];
 
 export const DOMAINS_VIEWS = [...AREA_CARDS_DOMAINS, ...DEVICE_CLASSES.binary_sensor, ...DEVICE_CLASSES.sensor];
 
@@ -287,6 +287,20 @@ export const DEVICE_ICONS = {
 export const VIEWS_ICONS = {
   home: "mdi:home-assistant",
   security: "mdi:security",
+  devices: "mdi:devices",
+};
+
+/**
+ * Value returned by `Helper.localize` when Home Assistant has no translation for a key.
+ */
+export const TRANSLATION_NOT_FOUND = "translation not found";
+
+/**
+ * Fallback titles for views whose translation may be missing (see `getViewTitle`).
+ * Only views listed here get a fallback; the others keep `Helper.localize` as is.
+ */
+export const VIEW_TITLE_FALLBACKS: Record<string, string> = {
+  devices: "Devices",
 };
 
 /**

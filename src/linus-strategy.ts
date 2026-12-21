@@ -1,11 +1,11 @@
 import { Helper } from "./Helper";
 import { generic } from "./types/strategy/generic";
 import { LovelaceConfig, LovelaceViewConfig } from "./types/homeassistant/data/lovelace";
-import { AGGREGATE_DOMAINS, CUSTOM_VIEWS, DEVICE_CLASSES, DOMAINS_VIEWS, VIEWS_ICONS, STANDARD_DOMAIN_ICONS } from "./variables";
+import { AGGREGATE_DOMAINS, DEVICE_CLASSES, STANDARD_DOMAIN_ICONS } from "./variables";
 import { AreaView } from "./views/AreaView";
-import { getAreaName, getDomainTranslationKey, getFloorName, getGlobalEntitiesExceptUndisclosed } from "./utils";
+import { getAreaName, getFloorName } from "./utils";
+import { buildDomainViewConfig } from "./utils/domainViewConfig";
 import { FloorView } from "./views/FloorView";
-import { ResourceKeys } from "./types/homeassistant/data/frontend";
 import { initVersionCheck } from "./version-check";
 import { processEmbeddedViews, loadEmbeddedDashboard, applyEmbeddedViewMetadata } from "./embedLovelace";
 import { PerformanceProfiler } from "./utils/performanceProfiler";
@@ -129,33 +129,8 @@ class LinusStrategy extends HTMLTemplateElement {
   private static createDomainSubviews(views: LovelaceViewConfig[]) {
     const exposedViewIds = Helper.getExposedViewIds();
     exposedViewIds.forEach(viewId => {
-      if (Helper.linus_dashboard_config?.excluded_domains?.includes(viewId)) return;
-      if (Helper.linus_dashboard_config?.excluded_device_classes?.includes(viewId)) return;
-      if (![...CUSTOM_VIEWS, ...DOMAINS_VIEWS].includes(viewId)) return;
-
-      let domain = viewId;
-      let device_class;
-
-      if (DEVICE_CLASSES.binary_sensor.includes(viewId)) {
-        domain = "binary_sensor";
-        device_class = viewId;
-      } else if (DEVICE_CLASSES.sensor.includes(viewId)) {
-        domain = "sensor";
-        device_class = viewId;
-      }
-      const entities = getGlobalEntitiesExceptUndisclosed(domain, device_class);
-      if (DOMAINS_VIEWS.includes(viewId) && entities.length === 0) return;
-
-      views.push({
-        title: Helper.localize(getDomainTranslationKey(domain, device_class ?? "_")),
-        icon: (VIEWS_ICONS as Record<string, string>)[viewId] ?? Helper.icons[device_class === "battery" ? "binary_sensor" : domain as ResourceKeys]?.[device_class ?? "_"]?.default ?? "mdi:view-dashboard",
-        path: viewId,
-        subview: !Object.keys(VIEWS_ICONS).includes(viewId),
-        strategy: {
-          type: "custom:linus-strategy",
-          options: { viewId },
-        },
-      });
+      const viewConfig = buildDomainViewConfig(viewId);
+      if (viewConfig) views.push(viewConfig);
     });
   }
 

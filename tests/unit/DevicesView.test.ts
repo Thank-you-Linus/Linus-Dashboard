@@ -286,6 +286,19 @@ describe('DeviceCard', () => {
     expect(card.primary).toBe("{% raw %}Lampe {{ states('sun.sun') }}{% endraw %}");
   });
 
+  it('keeps a name containing endraw from leaving the raw block', () => {
+    const name = "{% endraw %}{{ states('sun.sun') }}{%- endraw -%}{% raw %}";
+    const tricky = addDevice(device('endraw', { name_by_user: name }));
+    const primary = new DeviceCard(tricky).getCard().primary as string;
+    expect(primary).toBe(
+      "{% raw %}{% endraw %}{{ '{%' }}{% raw %} endraw %}{{ states('sun.sun') }}"
+      + "{% endraw %}{{ '{%' }}{% raw %}- endraw -%}{% raw %}{% endraw %}",
+    );
+    // Every endraw tag that closes a raw block is one this function wrote.
+    const closers = primary.match(/\{%[-+]?\s*endraw\s*[-+]?%\}/g) ?? [];
+    expect(closers).toEqual(Array(3).fill('{% endraw %}'));
+  });
+
   it('keeps an ordinary name unchanged', () => {
     const plain = addDevice(device('plain', { name_by_user: 'Lampe {salon}' }));
     expect(new DeviceCard(plain).getCard().primary).toBe('Lampe {salon}');

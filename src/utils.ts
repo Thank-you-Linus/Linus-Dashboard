@@ -710,14 +710,20 @@ export function getViewTitle(viewId: string, domain: string, device_class?: stri
  *
  * Text without a Jinja marker (`{{`, `{%`, `{#`) is returned unchanged; otherwise
  * it is wrapped in `{% raw %}...{% endraw %}`, so it renders exactly as written.
- * A text that itself contains `{% endraw %}` is not covered.
+ * An `endraw` tag inside the text (any Jinja spelling: `{%endraw%}`, `{%- endraw -%}`…)
+ * would close that block early, so its `{%` is emitted as a string expression and the
+ * rest of the tag stays inside a reopened raw block: no part of the text is evaluated.
  *
  * @param {string} text - The plain text.
  * @returns {string} - The text, safe as a template.
  */
 export function escapeTemplate(text: string): string {
     if (!/\{\{|\{%|\{#/.test(text)) return text;
-    return `{% raw %}${text}{% endraw %}`;
+    const body = text.replace(
+        /\{%[-+]?\s*endraw\s*[-+]?%\}/g,
+        (tag) => `{% endraw %}{{ '{%' }}{% raw %}${tag.slice(2)}`,
+    );
+    return `{% raw %}${body}{% endraw %}`;
 }
 
 /**

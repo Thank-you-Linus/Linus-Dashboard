@@ -336,6 +336,15 @@
           "confirm": "Confirm"
         }
       },
+      "devices_view": {
+        "name": "Devices",
+        "state": {
+          "title": "Devices",
+          "no_devices": "No devices found",
+          "no_entities": "This device has no entities",
+          "open_in_ha": "Open in Home Assistant"
+        }
+      },
       "tags_view": {
         "name": "Tags",
         "state": {

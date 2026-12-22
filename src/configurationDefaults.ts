@@ -194,6 +194,12 @@ export const configurationDefaults: StrategyDefaults = {
       order: 3,
       hidden: false,
     },
+    // No `order` on purpose: Helper sorts views by `order` then `title`, so
+    // `devices` comes after the ordered views. Only `VIEWS_ICONS` keys become
+    // tabs, which keeps the tab bar as home, security, devices.
+    devices: {
+      hidden: false,
+    },
     light: {
       order: 4,
       hidden: false,

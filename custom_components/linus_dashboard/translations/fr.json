@@ -336,6 +336,15 @@
           "confirm": "Confirmer"
         }
       },
+      "devices_view": {
+        "name": "Appareils",
+        "state": {
+          "title": "Appareils",
+          "no_devices": "Aucun appareil trouvé",
+          "no_entities": "Cet appareil n'a aucune entité",
+          "open_in_ha": "Ouvrir dans Home Assistant"
+        }
+      },
       "tags_view": {
         "name": "Étiquettes",
         "state": {

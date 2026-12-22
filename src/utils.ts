@@ -10,6 +10,8 @@ import {
     GROUP_DOMAINS,
     UNDISCLOSED,
     AREA_CARDS_DOMAINS,
+    TRANSLATION_NOT_FOUND,
+    VIEW_TITLE_FALLBACKS,
 } from "./variables";
 import { LovelaceChipConfig } from "./types/lovelace-mushroom/utils/lovelace/chip/types";
 import { chips } from "./types/strategy/chips";
@@ -659,6 +661,9 @@ export function createFloorScopeChips(
  */
 export const getDomainTranslationKey = memoize(function getDomainTranslationKey(domain: string, device_class?: string) {
     if (domain === 'scene') return 'ui.dialogs.quick-bar.commands.navigation.scene'
+    // "devices" is a Linus Dashboard view, not a Home Assistant domain. It must be
+    // matched before the device_class test: view titles pass device_class "_".
+    if (domain === 'devices') return 'component.linus_dashboard.entity.text.devices_view.name'
     // Any domain can have a device_class-specific name (cover: gate/garage/...,
     // media_player: tv/speaker/..., not just binary_sensor/sensor) — gating this
     // on AGGREGATE_DOMAINS made every cover show HA's generic "Opening" name
@@ -667,6 +672,59 @@ export const getDomainTranslationKey = memoize(function getDomainTranslationKey(
     if (device_class) return `component.${domain}.entity_component.${device_class}.name`
     return `component.${domain}.entity_component._.name`
 }, { name: 'getDomainTranslationKey', maxSize: 150 });
+
+/**
+ * Localize a key, with a fallback when the translation is missing.
+ *
+ * `Helper.localize` returns `TRANSLATION_NOT_FOUND` when Home Assistant has no
+ * entry, and can also return `""`: both give the fallback.
+ *
+ * @param {string} key - The translation key.
+ * @param {string} fallback - The text returned when the translation is missing.
+ * @returns {string} - The translation, or the fallback.
+ */
+export function localizeOr(key: string, fallback: string): string {
+    const value = Helper.localize(key);
+    return value && value !== TRANSLATION_NOT_FOUND ? value : fallback;
+}
+
+/**
+ * Get the title of a root view or domain subview.
+ *
+ * Views listed in `VIEW_TITLE_FALLBACKS` get their fallback when the
+ * translation is missing; the others keep `Helper.localize` unchanged.
+ *
+ * @param {string} viewId - The view id.
+ * @param {string} domain - The domain of the view.
+ * @param {string} [device_class] - The device class of the view.
+ * @returns {string} - The view title.
+ */
+export function getViewTitle(viewId: string, domain: string, device_class?: string): string {
+    const key = getDomainTranslationKey(domain, device_class);
+    const fallback = VIEW_TITLE_FALLBACKS[viewId];
+    return fallback !== undefined ? localizeOr(key, fallback) : Helper.localize(key);
+}
+
+/**
+ * Make a text safe to put in a field that Mushroom renders as a Jinja template.
+ *
+ * Text without a Jinja marker (`{{`, `{%`, `{#`) is returned unchanged; otherwise
+ * it is wrapped in `{% raw %}...{% endraw %}`, so it renders exactly as written.
+ * An `endraw` tag inside the text (any Jinja spelling: `{%endraw%}`, `{%- endraw -%}`…)
+ * would close that block early, so its `{%` is emitted as a string expression and the
+ * rest of the tag stays inside a reopened raw block: no part of the text is evaluated.
+ *
+ * @param {string} text - The plain text.
+ * @returns {string} - The text, safe as a template.
+ */
+export function escapeTemplate(text: string): string {
+    if (!/\{\{|\{%|\{#/.test(text)) return text;
+    const body = text.replace(
+        /\{%[-+]?\s*endraw\s*[-+]?%\}/g,
+        (tag) => `{% endraw %}{{ '{%' }}{% raw %}${tag.slice(2)}`,
+    );
+    return `{% raw %}${body}{% endraw %}`;
+}
 
 /**
  * Get the translation key for a state.

@@ -3,7 +3,7 @@ import merge from "lodash.merge";
 
 import { configurationDefaults } from "./configurationDefaults";
 import { generic } from "./types/strategy/generic";
-import { DEVICE_CLASSES, DOMAIN_ACTIVE_STATES, MAGIC_AREAS_NAME, OWN_AGGREGATE_PLATFORMS, UNDISCLOSED, colorMapping, ALL_HOME_ASSISTANT_DOMAINS, STANDARD_DOMAIN_ICONS } from "./variables";
+import { DEVICE_CLASSES, DOMAIN_ACTIVE_STATES, MAGIC_AREAS_NAME, OWN_AGGREGATE_PLATFORMS, UNDISCLOSED, colorMapping, ALL_HOME_ASSISTANT_DOMAINS, STANDARD_DOMAIN_ICONS, TRANSLATION_NOT_FOUND } from "./variables";
 import { getEntityDomain, getGlobalEntitiesExceptUndisclosed, getMAEntity, isAggregatableEntity, getMagicAreaSlug, groupEntitiesByDomain, slugify } from "./utils";
 import { createDomainTag } from "./utils/domainTagHelper";
 import {
@@ -1516,7 +1516,7 @@ class Helper {
    * @return {string}
    */
   static localize(translationKey: string): string {
-    return this.#hassLocalize(translationKey) ?? "translation not found";
+    return this.#hassLocalize(translationKey) ?? TRANSLATION_NOT_FOUND;
   }
 
   /**

@@ -19,6 +19,8 @@ its `.map`, and about a hundred content-hashed chunks. They are ignored by git.
 - The other files in `www/` (`browser_mod.js`, `custom-elements-guard.js`, `lovelace-mushroom/`,
   `lovelace-card-mod/`, `stack-in-card/`, `swipe-card/`) are committed third-party or static files. Leave
   them out of feature work.
+- `browser_mod.js` carries one local patch (TK-914, comment `Linus Dashboard patch`): updating it from
+  upstream drops it, and `tests/python/test_browser_mod_bundle.py` then fails. Apply it again.
 
 ## Checks to run before you push
 

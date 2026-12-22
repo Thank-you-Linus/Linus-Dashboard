@@ -207,6 +207,7 @@ _Example: Energy dashboard embedded seamlessly in Linus_
 
 - **Home Assistant** (version 2023.9 or newer recommended).
 - **HACS** (Home Assistant Community Store), optional but recommended for easier updates.
+- **Browser Mod**: not required. Linus Dashboard bundles Browser Mod's frontend, which opens its popups. Installing the Browser Mod integration is optional: popups work with or without it.
 
 ### 🎥 **Installation Tutorial**
 

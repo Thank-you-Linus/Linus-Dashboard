@@ -1535,10 +1535,17 @@ const Le = e =>
         this.connection = e;
         const t = () => {
           (this.LOG('Subscribing to browser_mod/connect events'),
-            e.subscribeMessage(e => this.incoming_message(e), {
-              type: 'browser_mod/connect',
-              browserID: this.browserID,
-            }));
+            // Linus Dashboard patch (TK-914): without the Browser Mod integration, Home
+            // Assistant answers unknown_command; popups still run in the frontend, so
+            // drop that rejection instead of raising a page error. Keep it on upgrade.
+            e
+              .subscribeMessage(e => this.incoming_message(e), {
+                type: 'browser_mod/connect',
+                browserID: this.browserID,
+              })
+              .catch(e => {
+                if ('unknown_command' !== (null == e ? void 0 : e.code)) throw e;
+              }));
         };
         (t(),
           e.subscribeEvents(e => {

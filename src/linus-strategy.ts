@@ -3,7 +3,7 @@ import { generic } from "./types/strategy/generic";
 import { LovelaceConfig, LovelaceViewConfig } from "./types/homeassistant/data/lovelace";
 import { AGGREGATE_DOMAINS, DEVICE_CLASSES, STANDARD_DOMAIN_ICONS } from "./variables";
 import { AreaView } from "./views/AreaView";
-import { getAreaName, getDevicesViewTitle, getFloorName } from "./utils";
+import { getAreaName, getDevicesAreaName, getDevicesViewTitle, getFloorName } from "./utils";
 import { devicesViewPath } from "./utils/deviceSelector";
 import { buildDomainViewConfig } from "./utils/domainViewConfig";
 import { FloorView } from "./views/FloorView";
@@ -171,7 +171,7 @@ class LinusStrategy extends HTMLTemplateElement {
           },
         });
         views.push({
-          title: getDevicesViewTitle(getAreaName(area)),
+          title: getDevicesViewTitle(getDevicesAreaName(area)),
           path: devicesViewPath("area", area.slug),
           subview: true,
           strategy: {

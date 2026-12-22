@@ -1,7 +1,6 @@
 import { Helper } from "../Helper";
 import { ControllerCard } from "../cards/ControllerCard";
 import { DeviceCard } from "../cards/DeviceCard";
-import { GroupedCard } from "../cards/GroupedCard";
 import { RefreshChip } from "../chips/RefreshChip";
 import { UnavailableChip } from "../chips/UnavailableChip";
 import { LovelaceCardConfig, LovelaceViewConfig } from "../types/homeassistant/data/lovelace";
@@ -12,7 +11,7 @@ import { cards } from "../types/strategy/cards";
 import { chips as chipTypes } from "../types/strategy/chips";
 import { generic } from "../types/strategy/generic";
 import { views } from "../types/strategy/views";
-import { getAreaName, getDeviceName, getDevicesViewTitle, getFloorName } from "../utils";
+import { getDeviceName, getDevicesAreaName, getDevicesViewTitle, getFloorName } from "../utils";
 import { DeviceScopeOptions, getDevicesForScope } from "../utils/deviceSelector";
 import { UNDISCLOSED } from "../variables";
 
@@ -76,7 +75,7 @@ class DevicesView {
 
     if (scope === "area") {
       const area = area_slug ? Helper.areas[area_slug] : undefined;
-      this.config = { ...this.config, title: getDevicesViewTitle(area ? getAreaName(area) : area_slug), subview: true };
+      this.config = { ...this.config, title: getDevicesViewTitle(area ? getDevicesAreaName(area) : area_slug), subview: true };
     } else if (scope === "floor") {
       const floor = Helper.orderedFloors.find(f => f.floor_id === floor_id);
       this.config = { ...this.config, title: getDevicesViewTitle(floor ? getFloorName(floor) : floor_id), subview: true };
@@ -203,7 +202,7 @@ class DevicesView {
     if (!devices.length) return [];
 
     const areaTitleOptions: cards.ControllerCardOptions = {
-      subtitle: getAreaName(area),
+      subtitle: getDevicesAreaName(area),
       subtitleIcon: area.area_id === UNDISCLOSED ? "mdi:help-circle" : area.icon ?? "mdi:floor-plan",
       ...(area.area_id !== UNDISCLOSED && { subtitleNavigate: area.slug }),
       showControls: false,
@@ -211,7 +210,9 @@ class DevicesView {
 
     return [
       ...new ControllerCard(areaTitleOptions, "", area.slug).createCard(),
-      new GroupedCard(devices.map(device => new DeviceCard(device).getCard())).getCard(),
+      // One full-width card per device: two per row truncated the names and the
+      // swipe of GroupedCard let a third card overflow on a phone (TK-61 captures).
+      ...devices.map(device => ({ ...new DeviceCard(device).getCard(), grid_options: { columns: 12 } })),
     ];
   }
 

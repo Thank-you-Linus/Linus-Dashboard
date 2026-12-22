@@ -22,7 +22,10 @@ import StrategyDevice = generic.StrategyDevice;
  * - `Helper.isDeviceExcluded` devices are dropped (Helper only drops their entities);
  * - `disabled_by !== null` devices are dropped;
  * - `entry_type === "service"` devices are kept only if at least one entity
- *   remains after `getDeviceEntityIds` filtering.
+ *   remains after `getDeviceEntityIds` filtering;
+ * - our own group devices (Linus Dashboard's per-area / per-floor devices, Linus
+ *   Brain's) are dropped: every entity Helper kept for them is one of our own
+ *   aggregates, so they have nothing to list (TK-62).
  */
 
 /** Scope vocabulary, shared with popups. */
@@ -99,6 +102,18 @@ function getVisibleAreas(floorId?: string): StrategyArea[] {
 }
 
 /**
+ * Whether a device only groups our own aggregate entities: it has at least one
+ * entity kept by Helper, and all of them come from our own platforms.
+ *
+ * @param device - The device.
+ * @returns True for a Linus Dashboard / Linus Brain / Magic Areas group device.
+ */
+function isOwnGroupDevice(device: StrategyDevice): boolean {
+  const known = (device.entities ?? []).map(entityId => Helper.entities[entityId]).filter(entity => entity !== undefined);
+  return known.length > 0 && known.every(entity => OWN_AGGREGATE_PLATFORMS.has(entity.platform));
+}
+
+/**
  * Whether a device should be listed.
  *
  * @param device - The device.
@@ -108,6 +123,7 @@ function isDeviceKept(device: StrategyDevice): boolean {
   if (Helper.isDeviceExcluded(device.id)) return false;
   if (device.disabled_by !== null && device.disabled_by !== undefined) return false;
   if (device.entry_type === "service" && getDeviceEntityIds(device).length === 0) return false;
+  if (isOwnGroupDevice(device)) return false;
   return true;
 }
 

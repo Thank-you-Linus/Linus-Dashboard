@@ -20,6 +20,7 @@ const { areaViewSpy, floorViewSpy, devicesViewSpy } = vi.hoisted(() => ({
 
 const salon = { area_id: 'area_123', slug: 'salon', name: 'Salon', floor_id: 'rdc', devices: [], entities: [] };
 const rdc = { floor_id: 'rdc', name: 'Rez-de-chaussée', level: 0, areas_slug: ['salon'] };
+const orphans = { area_id: 'undisclosed', slug: 'undisclosed', name: 'Undisclosed', floor_id: null, devices: [], entities: [] };
 
 vi.mock('../../src/Helper', () => ({
   Helper: {
@@ -29,9 +30,9 @@ vi.mock('../../src/Helper', () => ({
     debug: false,
     get strategyOptions() { return { areas: {}, domains: {}, views: { devices: { hidden: false } } }; },
     linus_dashboard_config: {},
-    get orderedAreas() { return [salon]; },
+    get orderedAreas() { return [salon, orphans]; },
     get orderedFloors() { return [rdc]; },
-    get areas() { return { salon }; },
+    get areas() { return { salon, undisclosed: orphans }; },
     getExposedViewIds: () => [],
     isAreaExcluded: () => false,
     isFloorExcluded: () => false,
@@ -143,6 +144,12 @@ describe('devices subview registration', () => {
 
     await generateView(entry.strategy.options);
     expect(devicesViewSpy).toHaveBeenCalledWith(expect.objectContaining({ scope: 'area', area_slug: 'salon' }));
+  });
+
+  it('titles the devices subview of the undisclosed area "No area", never "Area not found."', async () => {
+    const entry = (await dashboardViews()).find(v => v.path === devicesViewPath('area', 'undisclosed'));
+    expect(entry).toBeDefined();
+    expect(entry.title.startsWith('No area · ')).toBe(true);
   });
 
   it('registers the floor devices subview under its id, with {viewId:"devices", floor}', async () => {

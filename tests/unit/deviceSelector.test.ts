@@ -212,6 +212,23 @@ describe('deviceSelector', () => {
       }
     });
 
+    it('a device holding only our own aggregate entities is absent from every scope', () => {
+      addArea('cuisine', 'cuisine', 'Cuisine', 'rdc', [
+        device('linus_group', { manufacturer: 'Linus Dashboard', model: 'Area Group', entities: ['light.linus_dashboard_all_lights_area_cuisine'] }),
+        device('sans_entite', { entities: [] }),
+      ]);
+      mockFloors[0].areas_slug.push('cuisine');
+      mockEntities['light.linus_dashboard_all_lights_area_cuisine'] = entity('light.linus_dashboard_all_lights_area_cuisine', 'linus_dashboard');
+      for (const opts of [{ scope: 'global' }, { scope: 'floor', floor_id: 'rdc' }, { scope: 'area', area_slug: 'cuisine' }]) {
+        const result = ids(getDevicesForScope(opts));
+        expect(result).not.toContain('linus_group');
+        // A real device without any entity stays listed, as in TK-61.
+        expect(result).toContain('sans_entite');
+      }
+      // A device mixing our aggregates with its own entities stays listed.
+      expect(ids(getDevicesForScope({ scope: 'area', area_slug: 'salon' }))).toContain('plafonnier');
+    });
+
     it('a service device is kept only if an entity remains after filtering', () => {
       for (const opts of [{ scope: 'global' }, { scope: 'floor', floor_id: 'rdc' }, { scope: 'area', area_slug: 'salon' }]) {
         const result = ids(getDevicesForScope(opts));

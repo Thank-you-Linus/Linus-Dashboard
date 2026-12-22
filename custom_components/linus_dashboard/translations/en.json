@@ -342,7 +342,10 @@
           "title": "Devices",
           "no_devices": "No devices found",
           "no_entities": "This device has no entities",
-          "open_in_ha": "Open in Home Assistant"
+          "open_in_ha": "Open in Home Assistant",
+          "entity": "entity",
+          "entities": "entities",
+          "no_area": "No area"
         }
       },
       "tags_view": {

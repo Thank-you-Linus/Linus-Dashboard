@@ -4,8 +4,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
  * DevicesView and DeviceCard (TK-61).
  *
  * Helper is mocked with the getter pattern of deviceSelector.test.ts. The real
- * deviceSelector, GroupedCard and SwipeCard are used, so the device cards are
- * reached through the real grouping; ControllerCard and the chips are mocked.
+ * deviceSelector is used; ControllerCard and the chips are mocked.
  */
 
 const mockAreas: Record<string, any> = {};
@@ -15,7 +14,9 @@ const mockEntities: Record<string, any> = {};
 const mockAreaOptions: Record<string, any> = {};
 
 const LOCALIZED: Record<string, string> = {
-  'component.linus_dashboard.entity.text.settings_popup.state.entities': 'entités',
+  'component.linus_dashboard.entity.text.devices_view.state.entity': 'entité',
+  'component.linus_dashboard.entity.text.devices_view.state.entities': 'entités',
+  'component.linus_dashboard.entity.text.devices_view.state.no_area': 'Sans pièce',
   'component.linus_dashboard.entity.text.devices_view.name': 'Appareils',
   'component.linus_dashboard.entity.text.devices_view.state.no_devices': 'Aucun appareil trouvé',
   'component.linus_dashboard.entity.text.devices_view.state.no_entities': "Cet appareil n'a aucune entité",
@@ -142,7 +143,7 @@ describe('DevicesView', () => {
     for (const card of cards) {
       expect(card.type).toBe('custom:mushroom-template-card');
       expect(card).not.toHaveProperty('entity');
-      expect(card.secondary.endsWith(' entités')).toBe(true);
+      expect(card.secondary).toMatch(/^\d+ entités?$/);
     }
 
     const byId = (id: string) => cards.find(c => c.hold_action.navigation_path.endsWith(`/${id}`));
@@ -150,6 +151,7 @@ describe('DevicesView', () => {
     expect(byId('lamp').primary).toBe('Salon lamp');
     expect(byId('plug').primary).toBe(getDeviceName(plug));
     expect(byId('plug').primary).toBe('Smart plug');
+    expect(byId('lamp').secondary).toBe('1 entité');
     expect(byId('plug').secondary).toBe('2 entités');
     for (const card of cards) {
       expect(card.primary).not.toBe('lamp');
@@ -217,14 +219,31 @@ describe('DevicesView', () => {
     expect(renderedDeviceIds(await new DevicesView().getView())).toEqual(expected);
   });
 
-  it('uses a swipe card beyond four devices in an area, and still reaches every card', async () => {
+  it('shows one full-width card per device, however many devices an area has', async () => {
     const ids = ['d1', 'd2', 'd3', 'd4', 'd5'];
     ids.forEach(id => addDevice(device(id)));
     addArea('salon', ids, 'ground');
 
     const view = await new DevicesView().getView();
-    expect((view.sections as any[])[0].cards[2].type).toBe('custom:swipe-card');
+    const cards = (view.sections as any[])[0].cards.slice(2);
+    expect(cards).toHaveLength(ids.length);
+    for (const card of cards) {
+      expect(card.type).toBe('custom:mushroom-template-card');
+      expect(card.grid_options).toEqual({ columns: 12 });
+    }
     expect(renderedDeviceIds(view)).toEqual(ids);
+  });
+
+  it('names the undisclosed area "Sans pièce", in the heading and the subview title', async () => {
+    addDevice(device('orphan'));
+    addArea('undisclosed', ['orphan'], 'undisclosed', { area_id: 'undisclosed' });
+
+    const global = await new DevicesView().getView();
+    const headings = (global.sections as any[])[0].cards.filter((c: any) => c.type === 'fake-controller-card');
+    expect(headings.map((h: any) => h.subtitle)).toContain('Sans pièce');
+
+    const scoped = await new DevicesView({ scope: 'area', area_slug: 'undisclosed' }).getView();
+    expect(scoped.title).toBe('Sans pièce · Appareils');
   });
 });
 
@@ -249,6 +268,12 @@ describe('DeviceCard', () => {
     expect(listed).toEqual(getDeviceEntityIds(lamp));
     expect(listed).toEqual(['light.lamp', 'sensor.lamp_power']);
     expect(card.secondary).toBe('2 entités');
+  });
+
+  it('says "1 entité" in the singular', () => {
+    const lamp = addDevice(device('lamp'));
+    addEntity('light.lamp');
+    expect(new DeviceCard(lamp).getCard().secondary).toBe('1 entité');
   });
 
   it('hold_action opens the device page in Home Assistant (AC4)', () => {

@@ -128,6 +128,29 @@ function isDeviceKept(device: StrategyDevice): boolean {
 }
 
 /**
+ * Visible areas of a scope, with the filters of the devices views: hidden or
+ * excluded floors and areas are left out.
+ *
+ * Unknown scope, or unknown / hidden / excluded area or floor, returns `[]`.
+ *
+ * @param options - Scope and its target (area_slug or floor_id).
+ * @returns The areas of the scope, in floor order.
+ */
+export function getAreasForScope(options: DeviceScopeOptions): StrategyArea[] {
+  const { scope, area_slug, floor_id } = options;
+  switch (scope) {
+    case "global":
+      return getVisibleAreas();
+    case "floor":
+      return floor_id ? getVisibleAreas(floor_id) : [];
+    case "area":
+      return area_slug ? getVisibleAreas().filter(area => area.slug === area_slug) : [];
+    default:
+      return [];
+  }
+}
+
+/**
  * Devices of a scope.
  *
  * Unknown scope, or unknown / hidden / excluded area or floor, returns `[]`.
@@ -136,24 +159,7 @@ function isDeviceKept(device: StrategyDevice): boolean {
  * @returns Devices in floor → area order.
  */
 export function getDevicesForScope(options: DeviceScopeOptions): StrategyDevice[] {
-  const { scope, area_slug, floor_id } = options;
-
-  let areas: StrategyArea[];
-  switch (scope) {
-    case "global":
-      areas = getVisibleAreas();
-      break;
-    case "floor":
-      if (!floor_id) return [];
-      areas = getVisibleAreas(floor_id);
-      break;
-    case "area":
-      if (!area_slug) return [];
-      areas = getVisibleAreas().filter(area => area.slug === area_slug);
-      break;
-    default:
-      return [];
-  }
+  const areas = getAreasForScope(options);
 
   const devices: StrategyDevice[] = [];
   for (const area of areas) {

@@ -12,7 +12,7 @@ import { chips as chipTypes } from "../types/strategy/chips";
 import { generic } from "../types/strategy/generic";
 import { views } from "../types/strategy/views";
 import { getDeviceName, getDevicesAreaName, getDevicesViewTitle, getFloorName } from "../utils";
-import { DeviceScopeOptions, getDevicesForScope } from "../utils/deviceSelector";
+import { DeviceScopeOptions, getAreasForScope, getDevicesForScope } from "../utils/deviceSelector";
 import { UNDISCLOSED } from "../variables";
 
 import StrategyArea = generic.StrategyArea;
@@ -118,12 +118,9 @@ class DevicesView {
    * @private
    */
   #unavailableChipOptions(): chipTypes.ChipOptions {
-    const { scope, area_slug, floor_id } = this.#scope;
-    if (scope === "area") return { area_slug: area_slug ?? [] };
-    if (scope === "floor") {
-      return { area_slug: Helper.orderedFloors.find(floor => floor.floor_id === floor_id)?.areas_slug ?? [] };
-    }
-    return {};
+    if (this.#scope.scope === "global") return {};
+    // The areas the view lists, so a hidden or excluded area is not counted.
+    return { area_slug: getAreasForScope(this.#scope).map(area => area.slug) };
   }
 
   /**

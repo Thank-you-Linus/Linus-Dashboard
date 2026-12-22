@@ -15,6 +15,8 @@ const mockFloors: any[] = [];
 const mockDevices: Record<string, any> = {};
 const mockEntities: Record<string, any> = {};
 const excludedDevices = new Set<string>();
+const excludedAreas = new Set<string>();
+const areaOptions: Record<string, any> = {};
 
 vi.mock('../../src/Helper', () => ({
   Helper: {
@@ -24,9 +26,9 @@ vi.mock('../../src/Helper', () => ({
     get orderedFloors() { return mockFloors; },
     get devices() { return mockDevices; },
     get entities() { return mockEntities; },
-    get strategyOptions() { return { areas: {}, domains: {}, views: {}, debug: false }; },
+    get strategyOptions() { return { areas: areaOptions, domains: {}, views: {}, debug: false }; },
     isFloorExcluded: () => false,
-    isAreaExcluded: () => false,
+    isAreaExcluded: (id: string) => excludedAreas.has(id),
     isDeviceExcluded: (id: string) => excludedDevices.has(id),
     logError: vi.fn(),
     localize: (key: string) => ({
@@ -93,6 +95,8 @@ beforeEach(() => {
   }
   mockFloors.length = 0;
   excludedDevices.clear();
+  excludedAreas.clear();
+  Object.keys(areaOptions).forEach(k => delete areaOptions[k]);
   unavailableChipOptions.length = 0;
 
   // "salon" has slug !== area_id; it holds an excluded and a disabled device.
@@ -145,11 +149,28 @@ describe('DevicesView scope', () => {
     await new DevicesView({ scope: 'floor', floor_id: 'unknown' }).getView();
     await new DevicesView().getView();
     expect(unavailableChipOptions).toEqual([
-      { area_slug: 'salon' },
+      { area_slug: ['salon'] },
       { area_slug: ['salon', 'cuisine'] },
       { area_slug: [] },
       {},
     ]);
+  });
+
+  it('leaves hidden and excluded areas out of the unavailable chip, as out of the list', async () => {
+    addDevice('grenier_lamp');
+    addArea('grenier', 'grenier', ['grenier_lamp'], 'rdc');
+    addDevice('cave_lamp');
+    addArea('cave', 'area_cave', ['cave_lamp'], 'rdc');
+    areaOptions.grenier = { hidden: true };
+    excludedAreas.add('area_cave');
+
+    const view = await new DevicesView({ scope: 'floor', floor_id: 'rdc' }).getView();
+    expect(unavailableChipOptions).toEqual([{ area_slug: ['salon', 'cuisine'] }]);
+    expect(renderedDeviceIds(view.sections)).toEqual(['lamp', 'oven', 'tv']);
+
+    unavailableChipOptions.length = 0;
+    await new DevicesView({ scope: 'area', area_slug: 'grenier' }).getView();
+    expect(unavailableChipOptions).toEqual([{ area_slug: [] }]);
   });
 
   it('an area without kept device shows the empty state', async () => {

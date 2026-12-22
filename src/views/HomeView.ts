@@ -20,7 +20,7 @@ import { PersonCard } from "../cards/PersonCard";
 import { AggregateChip } from "../chips/AggregateChip";
 import { WelcomeCard } from "../cards/WelcomeCard";
 import { ChipFactory } from "../factories/ChipFactory";
-import { buildDomainViewConfig } from "../utils/domainViewConfig";
+import { isDevicesTabShown } from "../utils/domainViewConfig";
 
 // noinspection JSUnusedGlobalSymbols Class is dynamically imported.
 /**
@@ -123,11 +123,10 @@ class HomeView {
     }
 
     // Devices chip - shows the device count with quick access to DevicesView.
-    // Only when the devices tab is registered (same test as createDomainSubviews),
+    // Only when the devices tab is registered (isDevicesTabShown),
     // or the chip would navigate to a path no view has.
     try {
-      const devicesTabShown = Helper.getExposedViewIds().includes("devices") && buildDomainViewConfig("devices") !== null;
-      const devicesChipConfig = devicesTabShown ? new DevicesChip({ scope: "global" }).getChip() : undefined;
+      const devicesChipConfig = isDevicesTabShown() ? new DevicesChip({ scope: "global" }).getChip() : undefined;
       if (devicesChipConfig && (devicesChipConfig as any).icon) chips.push(devicesChipConfig);
     } catch (e) {
       Helper.logError("An error occurred while creating the devices chip!", e);

@@ -1,6 +1,8 @@
 import { Helper } from "../Helper";
 import { version } from "../linus-strategy";
 import { PopupActionConfig } from "../types/homeassistant/data/lovelace";
+import { devicesViewPath, getDevicesForScope } from "../utils/deviceSelector";
+import { isDevicesTabShown } from "../utils/domainViewConfig";
 
 import { AbstractPopup } from "./AbstractPopup";
 
@@ -15,7 +17,8 @@ class SettingsPopup extends AbstractPopup {
   getDefaultConfig(): PopupActionConfig {
 
     const totalEntities = Object.keys(Helper.entities).length;
-    const totalDevices = Object.keys(Helper.devices).length;
+    // Same count as the devices tab shows (exclusions and Magic Areas devices left out).
+    const totalDevices = getDevicesForScope({ scope: "global" }).length;
     const totalAreas = Object.keys(Helper.areas).length;
     const totalFloors = Object.keys(Helper.floors).length;
 
@@ -102,18 +105,21 @@ class SettingsPopup extends AbstractPopup {
                     content: `${totalDevices} ${Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.devices")}`,
                     icon: "mdi:devices",
                     icon_color: "purple",
-                    tap_action: {
-                      action: "fire-dom-event",
-                      browser_mod: {
-                        service: "browser_mod.sequence",
-                        data: {
-                          sequence: [
-                            { service: "browser_mod.close_popup", data: {} },
-                            { service: "browser_mod.navigate", data: { path: `/config/devices/dashboard` } }
-                          ]
+                    // Opens the devices tab of this dashboard; inert when the tab is not registered.
+                    tap_action: isDevicesTabShown()
+                      ? {
+                        action: "fire-dom-event",
+                        browser_mod: {
+                          service: "browser_mod.sequence",
+                          data: {
+                            sequence: [
+                              { service: "browser_mod.close_popup", data: {} },
+                              { service: "browser_mod.navigate", data: { path: devicesViewPath("global") } }
+                            ]
+                          }
                         }
                       }
-                    }
+                      : { action: "none" }
                   },
                   {
                     type: "template",

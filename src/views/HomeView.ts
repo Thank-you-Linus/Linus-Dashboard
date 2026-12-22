@@ -14,11 +14,13 @@ import { WeatherChip } from "../chips/WeatherChip";
 import { UnavailableChip } from "../chips/UnavailableChip";
 import { SecurityChip } from "../chips/SecurityChip";
 import { TagsChip } from "../chips/TagsChip";
+import { DevicesChip } from "../chips/DevicesChip";
 import { RefreshChip } from "../chips/RefreshChip";
 import { PersonCard } from "../cards/PersonCard";
 import { AggregateChip } from "../chips/AggregateChip";
 import { WelcomeCard } from "../cards/WelcomeCard";
 import { ChipFactory } from "../factories/ChipFactory";
+import { buildDomainViewConfig } from "../utils/domainViewConfig";
 
 // noinspection JSUnusedGlobalSymbols Class is dynamically imported.
 /**
@@ -118,6 +120,17 @@ class HomeView {
       }
     } catch (e) {
       Helper.logError("An error occurred while creating the tags chip!", e);
+    }
+
+    // Devices chip - shows the device count with quick access to DevicesView.
+    // Only when the devices tab is registered (same test as createDomainSubviews),
+    // or the chip would navigate to a path no view has.
+    try {
+      const devicesTabShown = Helper.getExposedViewIds().includes("devices") && buildDomainViewConfig("devices") !== null;
+      const devicesChipConfig = devicesTabShown ? new DevicesChip({ scope: "global" }).getChip() : undefined;
+      if (devicesChipConfig && (devicesChipConfig as any).icon) chips.push(devicesChipConfig);
+    } catch (e) {
+      Helper.logError("An error occurred while creating the devices chip!", e);
     }
 
     // Spotify chip.

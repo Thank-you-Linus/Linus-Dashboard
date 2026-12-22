@@ -1,7 +1,6 @@
 import { Helper } from "../Helper";
 import { ControllerCard } from "../cards/ControllerCard";
 import { DeviceCard } from "../cards/DeviceCard";
-import { GroupedCard } from "../cards/GroupedCard";
 import { RefreshChip } from "../chips/RefreshChip";
 import { UnavailableChip } from "../chips/UnavailableChip";
 import { LovelaceCardConfig, LovelaceViewConfig } from "../types/homeassistant/data/lovelace";
@@ -9,10 +8,11 @@ import { LovelaceGridCardConfig } from "../types/homeassistant/lovelace/cards/ty
 import { ChipsCardConfig } from "../types/lovelace-mushroom/cards/chips-card";
 import { TemplateCardConfig } from "../types/lovelace-mushroom/cards/template-card-config";
 import { cards } from "../types/strategy/cards";
+import { chips as chipTypes } from "../types/strategy/chips";
 import { generic } from "../types/strategy/generic";
 import { views } from "../types/strategy/views";
-import { getAreaName, getDeviceName, getFloorName, getViewTitle } from "../utils";
-import { getDevicesForScope } from "../utils/deviceSelector";
+import { getDeviceName, getDevicesAreaName, getDevicesViewTitle, getFloorName } from "../utils";
+import { DeviceScopeOptions, getAreasForScope, getDevicesForScope } from "../utils/deviceSelector";
 import { UNDISCLOSED } from "../variables";
 
 import StrategyArea = generic.StrategyArea;
@@ -20,11 +20,18 @@ import StrategyDevice = generic.StrategyDevice;
 
 // noinspection JSUnusedGlobalSymbols Class is dynamically imported.
 /**
+ * Options of the devices view: the strategy view options plus a device scope.
+ * Without a scope, the view is the global root tab.
+ */
+type DevicesViewOptions = views.ViewConfig & Partial<DeviceScopeOptions>;
+
+/**
  * Devices View Class.
  *
- * Root tab listing every device, grouped by floor then area. The devices shown
- * are exactly those of `getDevicesForScope({ scope: "global" })`: this view adds
- * no filter of its own, so it follows HomeView's visibility.
+ * Lists devices grouped by floor then area. The global view is the root tab
+ * `devices`; an area or floor scope gives the subview a DevicesChip navigates
+ * to. The devices shown are exactly those of `getDevicesForScope(scope)`: this
+ * view adds no filter of its own, so it follows HomeView's visibility.
  *
  * @class
  */
@@ -35,21 +42,43 @@ class DevicesView {
    * @type {views.ViewConfig}
    */
   config: views.ViewConfig = {
-    title: getViewTitle("devices", "devices"),
+    title: getDevicesViewTitle(),
     icon: "mdi:devices",
     type: "sections",
     subview: false,
   };
 
   /**
+   * Scope of the devices shown.
+   *
+   * @type {DeviceScopeOptions}
+   * @private
+   */
+  readonly #scope: DeviceScopeOptions;
+
+  /**
    * Class constructor.
    *
-   * @param {views.ViewConfig} [_options] View options from the strategy (unused).
+   * Only the scope is read from the options (`scope`, `area_slug`, `floor_id`);
+   * `scope` defaults to "global".
+   *
+   * @param {DevicesViewOptions} [options] View options from the strategy.
    * @throws {Error} If the Helper module isn't initialized.
    */
-  constructor(_options?: views.ViewConfig) {
+  constructor(options: DevicesViewOptions = {}) {
     if (!Helper.isInitialized()) {
       throw new Error("The Helper module must be initialized before using this one.");
+    }
+
+    const { scope = "global", area_slug, floor_id } = options;
+    this.#scope = { scope, area_slug, floor_id };
+
+    if (scope === "area") {
+      const area = area_slug ? Helper.areas[area_slug] : undefined;
+      this.config = { ...this.config, title: getDevicesViewTitle(area ? getDevicesAreaName(area) : area_slug), subview: true };
+    } else if (scope === "floor") {
+      const floor = Helper.orderedFloors.find(f => f.floor_id === floor_id);
+      this.config = { ...this.config, title: getDevicesViewTitle(floor ? getFloorName(floor) : floor_id), subview: true };
     }
   }
 
@@ -62,7 +91,7 @@ class DevicesView {
     const chips: LovelaceCardConfig[] = [];
 
     try {
-      const unavailableChip = new UnavailableChip().getChip();
+      const unavailableChip = new UnavailableChip(this.#unavailableChipOptions()).getChip();
       if (unavailableChip) chips.push(unavailableChip);
     } catch (e) {
       Helper.logError("An error occurred while creating the unavailable chip!", e);
@@ -82,18 +111,35 @@ class DevicesView {
   }
 
   /**
+   * Options of the unavailable chip: the areas of the view's scope, so a scoped
+   * view counts its own unavailable entities, not the whole home's.
+   *
+   * @return {chipTypes.ChipOptions} The chip options; empty for the global scope.
+   * @private
+   */
+  #unavailableChipOptions(): chipTypes.ChipOptions {
+    if (this.#scope.scope === "global") return {};
+    // The areas the view lists, so a hidden or excluded area is not counted.
+    return { area_slug: getAreasForScope(this.#scope).map(area => area.slug) };
+  }
+
+  /**
    * Create the sections: one grid per floor, one group of device cards per area.
    *
    * @return {Promise<LovelaceGridCardConfig[]>} Promise with the sections.
    */
   async createSectionCards(): Promise<LovelaceGridCardConfig[]> {
-    const keptDeviceIds = new Set(getDevicesForScope({ scope: "global" }).map(device => device.id));
+    const { scope, area_slug, floor_id } = this.#scope;
+    const keptDeviceIds = new Set(getDevicesForScope(this.#scope).map(device => device.id));
     const sections: LovelaceGridCardConfig[] = [];
 
     for (const floor of Helper.orderedFloors) {
+      if (scope === "floor" && floor.floor_id !== floor_id) continue;
+
       const floorCards: LovelaceCardConfig[] = [];
 
       for (const areaSlug of floor.areas_slug) {
+        if (scope === "area" && areaSlug !== area_slug) continue;
         const area = Helper.areas[areaSlug];
         if (!area) continue;
         floorCards.push(...this.#createAreaCards(area, keptDeviceIds));
@@ -153,7 +199,7 @@ class DevicesView {
     if (!devices.length) return [];
 
     const areaTitleOptions: cards.ControllerCardOptions = {
-      subtitle: getAreaName(area),
+      subtitle: getDevicesAreaName(area),
       subtitleIcon: area.area_id === UNDISCLOSED ? "mdi:help-circle" : area.icon ?? "mdi:floor-plan",
       ...(area.area_id !== UNDISCLOSED && { subtitleNavigate: area.slug }),
       showControls: false,
@@ -161,7 +207,9 @@ class DevicesView {
 
     return [
       ...new ControllerCard(areaTitleOptions, "", area.slug).createCard(),
-      new GroupedCard(devices.map(device => new DeviceCard(device).getCard())).getCard(),
+      // One full-width card per device: two per row truncated the names and the
+      // swipe of GroupedCard let a third card overflow on a phone (TK-61 captures).
+      ...devices.map(device => ({ ...new DeviceCard(device).getCard(), grid_options: { columns: 12 } })),
     ];
   }
 

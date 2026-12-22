@@ -706,6 +706,33 @@ export function getViewTitle(viewId: string, domain: string, device_class?: stri
 }
 
 /**
+ * Title of a devices view: the translated "Devices", prefixed with the area or
+ * floor name for a scoped view (e.g. "Salon · Appareils").
+ *
+ * @param {string} [scopeName] - Area or floor name; omitted for the global view.
+ * @returns {string} - The view title.
+ */
+export function getDevicesViewTitle(scopeName?: string): string {
+    const devicesTitle = getViewTitle("devices", "devices");
+    return scopeName ? `${scopeName} · ${devicesTitle}` : devicesTitle;
+}
+
+/**
+ * Name of an area in the devices views and their titles.
+ *
+ * The undisclosed area holds the devices without an area: Home Assistant's
+ * "Area not found." reads as an error there, so it is named "No area".
+ *
+ * @param {StrategyArea} area - The area.
+ * @returns {string} - The area name.
+ */
+export function getDevicesAreaName(area: StrategyArea): string {
+    return area.area_id === UNDISCLOSED
+        ? localizeOr("component.linus_dashboard.entity.text.devices_view.state.no_area", "No area")
+        : getAreaName(area);
+}
+
+/**
  * Make a text safe to put in a field that Mushroom renders as a Jinja template.
  *
  * Text without a Jinja marker (`{{`, `{%`, `{#`) is returned unchanged; otherwise

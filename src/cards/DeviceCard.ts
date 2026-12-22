@@ -62,7 +62,9 @@ class DeviceCard {
    */
   getCard(): TemplateCardConfig {
     const entityIds = getDeviceEntityIds(this.#device);
-    const entitiesText = localizeOr(`${TRANSLATION_PREFIX}.settings_popup.state.entities`, "entities");
+    const entitiesText = entityIds.length === 1
+      ? localizeOr(`${TRANSLATION_PREFIX}.devices_view.state.entity`, "entity")
+      : localizeOr(`${TRANSLATION_PREFIX}.devices_view.state.entities`, "entities");
     const holdAction: ActionConfig = { action: "navigate", navigation_path: this.devicePath };
 
     return {

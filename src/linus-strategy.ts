@@ -3,7 +3,8 @@ import { generic } from "./types/strategy/generic";
 import { LovelaceConfig, LovelaceViewConfig } from "./types/homeassistant/data/lovelace";
 import { AGGREGATE_DOMAINS, DEVICE_CLASSES, STANDARD_DOMAIN_ICONS } from "./variables";
 import { AreaView } from "./views/AreaView";
-import { getAreaName, getFloorName } from "./utils";
+import { getAreaName, getDevicesAreaName, getDevicesViewTitle, getFloorName } from "./utils";
+import { devicesViewPath } from "./utils/deviceSelector";
 import { buildDomainViewConfig } from "./utils/domainViewConfig";
 import { FloorView } from "./views/FloorView";
 import { initVersionCheck } from "./version-check";
@@ -152,7 +153,7 @@ class LinusStrategy extends HTMLTemplateElement {
   }
 
   /**
-   * Create subviews for each area.
+   * Create subviews for each area, each with its devices subview.
    *
    * @param {LovelaceViewConfig[]} views Array of Lovelace view configurations.
    */
@@ -169,12 +170,21 @@ class LinusStrategy extends HTMLTemplateElement {
             options: { area },
           },
         });
+        views.push({
+          title: getDevicesViewTitle(getDevicesAreaName(area)),
+          path: devicesViewPath("area", area.slug),
+          subview: true,
+          strategy: {
+            type: "custom:linus-strategy",
+            options: { viewId: "devices", area },
+          },
+        });
       }
     }
   }
 
   /**
-   * Create subviews for each floor.
+   * Create subviews for each floor, each with its devices subview.
    *
    * @param {LovelaceViewConfig[]} views Array of Lovelace view configurations.
    */
@@ -201,6 +211,15 @@ class LinusStrategy extends HTMLTemplateElement {
               options: { floor },
             },
           });
+          views.push({
+            title: getDevicesViewTitle(getFloorName(floor)),
+            path: devicesViewPath("floor", floor.floor_id),
+            subview: true,
+            strategy: {
+              type: "custom:linus-strategy",
+              options: { viewId: "devices", floor },
+            },
+          });
         }
       }
     }
@@ -221,13 +240,15 @@ class LinusStrategy extends HTMLTemplateElement {
     const { viewId, floor, area } = info.view.strategy?.options ?? {};
     let view: LovelaceViewConfig = {};
 
-    if (area) {
+    // A devices subview carries `viewId` with its area or floor: test `viewId`
+    // first so it is not rendered as the AreaView / FloorView of that scope.
+    if (area && !viewId) {
       try {
         view = await new AreaView(area).getView();
       } catch (e) {
         Helper.logError(`View for '${area?.name}' couldn't be loaded!`, e);
       }
-    } else if (floor) {
+    } else if (floor && !viewId) {
       try {
         view = await new FloorView(floor).getView();
       } catch (e) {
@@ -236,7 +257,18 @@ class LinusStrategy extends HTMLTemplateElement {
     } else if (viewId) {
       try {
 
-        if (viewId === "unavailable") {
+        if (viewId === "devices") {
+
+          const scope = area ? "area" : floor ? "floor" : "global";
+          const viewModule = await import("./views/DevicesView");
+          view = await new viewModule.DevicesView({
+            ...Helper.strategyOptions.views.devices,
+            scope,
+            area_slug: area?.slug,
+            floor_id: floor?.floor_id,
+          }).getView();
+
+        } else if (viewId === "unavailable") {
 
           const viewModule = await import("./views/UnavailableView");
           view = await new viewModule.UnavailableView().getView();

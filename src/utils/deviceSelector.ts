@@ -37,6 +37,26 @@ export interface DeviceScopeOptions {
 }
 
 /**
+ * Path of the devices view of a scope, used by the chip that navigates to it.
+ *
+ * Scoped paths: this function is their only producer, also used when the area
+ * and floor devices subviews are registered. Scoped views are prefixed with
+ * their scope: the undisclosed area and the undisclosed floor share the id
+ * `undisclosed`, so a bare id would collide.
+ *
+ * Global path: the root tab `devices`, registered by `buildDomainViewConfig`
+ * with `path: viewId`; a test keeps the two equal.
+ *
+ * @param scope - Scope of the view.
+ * @param id - Area slug (area scope) or floor id (floor scope); unused for global.
+ * @returns The view path.
+ */
+export function devicesViewPath(scope: DeviceScope, id?: string): string {
+  if (scope === "global") return "devices";
+  return `devices-${scope}-${id}`;
+}
+
+/**
  * Entity ids of a device, restricted to entities kept by Helper and without
  * our own aggregate/group entities (Magic Areas, Linus Brain, Linus Dashboard),
  * which `StrategyDevice.entities` still contains.

@@ -706,6 +706,18 @@ export function getViewTitle(viewId: string, domain: string, device_class?: stri
 }
 
 /**
+ * Title of a devices view: the translated "Devices", prefixed with the area or
+ * floor name for a scoped view (e.g. "Salon · Appareils").
+ *
+ * @param {string} [scopeName] - Area or floor name; omitted for the global view.
+ * @returns {string} - The view title.
+ */
+export function getDevicesViewTitle(scopeName?: string): string {
+    const devicesTitle = getViewTitle("devices", "devices");
+    return scopeName ? `${scopeName} · ${devicesTitle}` : devicesTitle;
+}
+
+/**
  * Make a text safe to put in a field that Mushroom renders as a Jinja template.
  *
  * Text without a Jinja marker (`{{`, `{%`, `{#`) is returned unchanged; otherwise

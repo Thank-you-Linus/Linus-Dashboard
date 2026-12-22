@@ -11,6 +11,7 @@ import { createAreaScopeChips, processEntitiesForAreaOrFloorView } from "../util
 import { UnavailableChip } from "../chips/UnavailableChip";
 import { RefreshChip } from "../chips/RefreshChip";
 import { TagsChip } from "../chips/TagsChip";
+import { DevicesChip } from "../chips/DevicesChip";
 import { ChipFactory } from "../factories/ChipFactory";
 
 import StrategyArea = generic.StrategyArea;
@@ -96,6 +97,14 @@ class AreaView {
       }
     } catch (e) {
       Helper.logError("An error occurred while creating the tags chip!", e);
+    }
+
+    // Devices chip - shows the area's device count with a link to its devices view
+    try {
+      const devicesChipConfig = new DevicesChip({ scope: "area", area_slug: this.area.slug }).getChip();
+      if ((devicesChipConfig as any).icon) chips.push(devicesChipConfig);
+    } catch (e) {
+      Helper.logError("An error occurred while creating the devices chip!", e);
     }
 
     const unavailableChip = new UnavailableChip({ area_slug: this.area.slug }).getChip();

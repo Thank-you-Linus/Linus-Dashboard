@@ -8,6 +8,7 @@ import { generic } from "../types/strategy/generic";
 import { AREA_EXPOSED_CHIPS } from "../variables";
 import { LovelaceChipConfig } from "../types/lovelace-mushroom/utils/lovelace/chip/types";
 import { RefreshChip } from "../chips/RefreshChip";
+import { DevicesChip } from "../chips/DevicesChip";
 import { createFloorScopeChips, processEntitiesForAreaOrFloorView } from "../utils";
 
 import StrategyFloor = generic.StrategyFloor;
@@ -69,6 +70,14 @@ class FloorView {
       show_content: true
     });
     chips.push(...floorChips);
+
+    // Devices chip - shows the floor's device count with a link to its devices view
+    try {
+      const devicesChipConfig = new DevicesChip({ scope: "floor", floor_id: this.floor.floor_id }).getChip();
+      if ((devicesChipConfig as any).icon) chips.push(devicesChipConfig);
+    } catch (e) {
+      Helper.logError("An error occurred while creating the devices chip!", e);
+    }
 
     // Refresh chip - allows manual refresh of registries
     const refreshChip = new RefreshChip();

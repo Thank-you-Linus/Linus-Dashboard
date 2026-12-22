@@ -44,3 +44,15 @@ export function buildDomainViewConfig(viewId: string): LovelaceViewConfig | null
     },
   };
 }
+
+/**
+ * Whether the root `devices` tab is registered: exposed in the view options and
+ * built by `buildDomainViewConfig`, the same test `createDomainSubviews` applies.
+ * Anything that navigates to the tab checks this first, so it never targets a
+ * path no view has.
+ *
+ * @returns {boolean} True when the devices tab exists.
+ */
+export function isDevicesTabShown(): boolean {
+  return Helper.getExposedViewIds().includes("devices") && buildDomainViewConfig("devices") !== null;
+}

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- fix(browser_mod): without the Browser Mod integration, every view no longer raises a page error (`unknown_command` on `browser_mod/connect`); popups keep working with or without it, and the README says the integration is optional (TK-914)
 - fix(health): the "Unavailable Entities" sensors no longer count stateless entities resting at `unknown` (a never-pressed button, a never-activated scene, an event, notify, TTS/STT entity...); only `unavailable` counts for them, and `unknown` still counts for every other domain (#232)
 - fix(climate): climate groups announce only what they implement (target temperature, on/off): an area whose thermostats all had presets, fan or swing modes (Versatile Thermostat...) or a heat/cool temperature range raised an `AttributeError` on every state write and stayed frozen, and so did its floor and home groups (TK-257, #233; first fix proposed by @flatline-84 in #223)
 - fix(groups): groups and aggregates that are no longer built (area emptied, device moved or excluded, upgrade) are removed from Home Assistant once it has started, instead of staying `unavailable` forever; their unused area/floor devices are removed too, can be deleted by hand from the device page, and moving a device to another area rebuilds the groups right away (TK-189, #217)

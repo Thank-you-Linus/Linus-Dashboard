@@ -204,6 +204,7 @@ _Exemple : Tableau de bord énergétique intégré de manière transparente dans
 
 - **Home Assistant** (version 2023.9 ou plus récente recommandée).
 - **HACS** (Home Assistant Community Store), facultatif mais recommandé pour simplifier les mises à jour.
+- **Browser Mod** : pas requis. Linus Dashboard embarque le frontend de Browser Mod, qui ouvre ses popups. L'intégration Browser Mod est facultative : les popups marchent avec ou sans elle.
 
 ### 🎥 **Tutoriel d’installation**
 

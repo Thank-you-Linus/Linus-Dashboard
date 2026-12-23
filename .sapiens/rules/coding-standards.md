@@ -147,6 +147,30 @@ await hass.callService('light', 'turn_on', {
 - Check message type in responses
 - Handle connection errors
 
+#### Scoped views and chips (global / floor / area)
+- Every list, count and chip of a scoped view takes its areas from the same selector as its content
+  (`getAreasForScope()` / `getDevicesForScope()` in `src/utils/deviceSelector.ts`), never from
+  `floor.areas_slug` or the full registry: hidden and excluded floors and areas are already filtered there.
+- A link to a tab or subview uses the path producer (`devicesViewPath()`) and the registration predicate
+  (`isDevicesTabShown()`), never a rebuilt path or a copied condition: a hidden tab must not leave a dead link.
+- Test: one scope containing a visible area, a hidden area and an excluded area; assert that only the
+  visible one feeds the list **and** every chip of the view.
+  _Origin: TK-62 (#266), the unavailable chip ignored the view scope, found twice: pre-PR review, then Hermes (fixed in b8bf3be)._
+
+#### Text evaluated as Jinja
+- Any name that comes from the user or an integration (device, area, entity, label) and lands in a field
+  Mushroom or browser_mod renders as a template (`primary`, `secondary`, popup `title`…) goes through
+  `escapeTemplate()`.
+- Its test includes a name containing `{{ … }}` **and** `{% endraw %}` (plus `{%- endraw -%}`): a single
+  raw block is not an escape.
+  _Origin: TK-61 (#265), `{% endraw %}` in a device name re-enabled Jinja (Hermes review)._
+
+#### User-facing text: no English fallback literal
+- New code never writes `Helper.localize(key) || "Text"` nor `localizeOr(key, "Text")`: the key exists in
+  `en.json` and `fr.json`, and that is the fallback. (Existing occurrences are legacy, not a model.)
+- A text built from a count uses two keys (singular / plural) chosen by the count, never `${n} entities`.
+  _Origin: TK-61/TK-62, hardcoded fallbacks (pre-PR review) and "1 entities" (captures)._
+
 ## Python Standards
 
 ### Linting & Formatting
@@ -267,7 +291,10 @@ chore: update dependencies to latest versions
 ### Pull Requests
 - Provide clear description of changes
 - Link related issues
-- Include screenshots for UI changes
+- Include screenshots for UI changes: 375 px and 1440 px, taken on edge data — a device or group with
+  one entity, one with zero entity, an entity or device with no area, a long name — and read against
+  that list before the PR (plural, empty card, "Area not found", truncation, overflow). A capture nobody
+  checked proves nothing: TK-61's captures showed four defects fixed only in TK-62 (2aecf0f).
 - Ensure CI passes before requesting review
 - Use `npm run release:check` before merging
 

@@ -280,6 +280,21 @@ custom_components/
 - Respect HA entity/service patterns
 - Use proper WebSocket message types
 
+### Devices view (TK-60 → TK-63)
+- Single source for device selection: `src/utils/deviceSelector.ts` (`getDevicesForScope`,
+  `getAreasForScope`, `getDeviceEntityIds`, `devicesViewPath`); tab availability: `isDevicesTabShown()`
+  in `src/utils/domainViewConfig.ts`. Views, chips and the Settings popup reuse them, never re-filter.
+- `generateView`: the area/floor guards skip options that carry a `viewId`, so a subview registered with
+  `{viewId, area}` must not fall into `AreaView` (TK-62 fix, `tests/unit/generateViewRouting.test.ts`).
+
+### Held tickets and long-lived branches
+- When a ticket is held for a product decision (TK-61..63 waited from 2026-11-02 to 2026-12-22), on
+  restart its acceptance criteria are re-read against the current `AGENTS.md` and rewritten before the
+  first commit: three cards still asked to commit `www/linus-strategy.js`, forbidden since #246.
+- A PR parked by such a hold goes to draft and is not re-merged with `main` at every push of `main`:
+  TK-60 (#205, which superseded #188) went through six merge-main rounds and reached the Hermes review
+  cap, for conflicts that were only in the generated bundle.
+
 ### Release Constraints
 - **No 'v' prefix** in tags (e.g., `1.4.1`, not `v1.4.1`)
 - Semantic versioning (major.minor.patch)

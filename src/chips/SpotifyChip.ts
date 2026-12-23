@@ -38,7 +38,9 @@ class SpotifyChip extends AbstractChip {
                 ...([entityId].map(x => {
 
                   const entity = Helper.getEntityState(x)
-                  const source_list = entity.attributes.source_list
+                  // Some Spotify entities expose no source_list (or an empty one):
+                  // the popup then shows no speaker row instead of failing.
+                  const source_list: string[] = entity?.attributes?.source_list ?? []
                   const chunkSize = 3;
                   const source_cards_chunk = []
 
@@ -72,7 +74,7 @@ class SpotifyChip extends AbstractChip {
                           style: "ha-card {\n  --rgb-state-media-player: var(--rgb-green);\n}\n"
                         }
                       },
-                      {
+                      ...(source_cards_chunk.length === 0 ? [] : [{
                         type: "custom:swipe-card",
                         parameters: null,
                         spaceBetween: 8,
@@ -94,15 +96,16 @@ class SpotifyChip extends AbstractChip {
                                     icon_color: `{% if states[entity].attributes.source == '${source}' %}\namber\n{% else %}\ngrey\n{% endif %}`,
                                     primary: null,
                                     secondary: source,
-                                    entity: entity.entity_id,
+                                    entity: entityId,
                                     multiline_secondary: false,
+                                    // The Spotify integration moves playback to a Spotify
+                                    // Connect device itself: no Spotcast needed (Spotcast v6
+                                    // removed the v5 start action this button used).
                                     tap_action: {
                                       action: "call-service",
-                                      service: "spotcast.start",
-                                      data: {
-                                        device_name: source,
-                                        force_playback: true
-                                      }
+                                      service: "media_player.select_source",
+                                      target: { entity_id: entityId },
+                                      data: { source: source }
                                     },
                                     layout: "vertical",
                                     style: "mushroom-card \n  background-size: 42px 32px;\nmushroom-shape-icon {\n  --shape-color: none !important;\n}  \n  ha-card { \n  background: rgba(#1a1a2a;, 1.25);\n  {% if is_state('media_player.cuisine_media_players', 'playing') %}\n  {% else %}\n    background: rgba(var(--rgb-primary-background-color), 0.8);\n  {% endif %}    \n    width: 115px;\n    border-radius: 30px;\n    margin-top: 10px;\n    margin-left: auto;\n    margin-right: auto;\n    margin-bottom: 20px;\n  }\n",
@@ -125,7 +128,7 @@ class SpotifyChip extends AbstractChip {
                             }))
                           ).filter(Boolean),
                         ]
-                      },
+                      }]),
                       {
                         type: "custom:spotify-card",
                         always_play_random_song: true,

@@ -209,6 +209,10 @@ class Helper {
    * @private
    */
   static #linus_dashboard_config: LinusDashboardConfig;
+  /** Areas holding a camera hidden from this (non-admin) user. */
+  static #areasWithHiddenCamera = new Set<string>();
+  /** Entities hidden from this (non-admin) user; empty for an admin. */
+  static #hiddenEntityIds = new Set<string>();
 
   /**
    * Per-domain on/off icon pair used by getIcon() Path B.
@@ -618,6 +622,21 @@ class Helper {
    * @returns {LinusDashboardConfig}
    * @static
    */
+  /**
+   * A declared area sensor (temperature, humidity) that this user may see:
+   * set, and not hidden from a non-admin user.
+   */
+  static #isVisibleEntity(entityId: string | null | undefined): boolean {
+    return !!entityId && !this.#hiddenEntityIds.has(entityId);
+  }
+
+  /**
+   * Whether the area holds a camera hidden from this (non-admin) user.
+   */
+  static hasHiddenCamera(areaId: string): boolean {
+    return this.#areasWithHiddenCamera.has(areaId);
+  }
+
   static get linus_dashboard_config(): LinusDashboardConfig {
     return this.#linus_dashboard_config;
   }
@@ -719,6 +738,30 @@ class Helper {
 
     this.#icons = merge(entity_component_icons.resources, services_icons.resources);
     this.#linus_dashboard_config = linus_dashboard_config;
+
+    // Hidden from non-admin users (sent by the backend for a non-admin only;
+    // display only, not a security boundary): these entities, and every
+    // group containing one of them, are removed from the states the whole
+    // dashboard is generated from, so no view, popup, chip or server-side
+    // aggregate lookup can reach them.
+    const hiddenEntityIds = linus_dashboard_config?.hidden_entity_ids ?? [];
+    this.#hiddenEntityIds = new Set();
+    this.#areasWithHiddenCamera = new Set();
+    if (hiddenEntityIds.length > 0) {
+      const hidden = new Set(hiddenEntityIds);
+      this.#hiddenEntityIds = hidden;
+      this.#hassStates = Object.fromEntries(
+        Object.entries(info.hass.states).filter(([entity_id]) => !hidden.has(entity_id))
+      );
+      // The native area card shows the area's camera on its own: note the
+      // areas holding a hidden camera, so their card turns it off.
+      const deviceAreas = new Map((devices as any[]).map(device => [device.id, device.area_id]));
+      for (const entity of entities as any[]) {
+        if (!entity.entity_id?.startsWith("camera.") || !hidden.has(entity.entity_id)) continue;
+        const areaId = entity.area_id ?? deviceAreas.get(entity.device_id);
+        if (areaId) this.#areasWithHiddenCamera.add(areaId);
+      }
+    }
 
     // Build labels map from label registry
     this.#labels = (labelsList as LabelRegistryEntry[]).reduce((acc, label) => {
@@ -1098,7 +1141,7 @@ class Helper {
 
       try {
         const { EntityResolver } = await import("./utils/entityResolver");
-        this.#entityResolver = new EntityResolver(info.hass);
+        this.#entityResolver = new EntityResolver({ ...info.hass, states: this.#hassStates });
       } catch (e) {
         Helper.logError('EntityResolver init failed', e);
       }
@@ -1283,10 +1326,10 @@ class Helper {
         // Vérifier si on a une entité spécifique pour cette area
         const area = this.#areas[slug];
         if (area) {
-          if (device_class === 'temperature' && area.temperature_entity_id) {
-            entities = [area.temperature_entity_id];
-          } else if (device_class === 'humidity' && area.humidity_entity_id) {
-            entities = [area.humidity_entity_id];
+          if (device_class === 'temperature' && this.#isVisibleEntity(area.temperature_entity_id)) {
+            entities = [area.temperature_entity_id!];
+          } else if (device_class === 'humidity' && this.#isVisibleEntity(area.humidity_entity_id)) {
+            entities = [area.humidity_entity_id!];
           } else {
             // Fallback vers toutes les entités du device_class dans l'area
             entities = area.domains?.[`sensor:${device_class}`]
@@ -1331,10 +1374,10 @@ class Helper {
       else if (device_class) {
         // Vérifier si on a une entité spécifique pour cette area
         if (domain === 'sensor') {
-          if (device_class === 'temperature' && area.temperature_entity_id) {
-            return [this.#entities[area.temperature_entity_id]].filter(Boolean) as StrategyEntity[];
-          } else if (device_class === 'humidity' && area.humidity_entity_id) {
-            return [this.#entities[area.humidity_entity_id]].filter(Boolean) as StrategyEntity[];
+          if (device_class === 'temperature' && this.#isVisibleEntity(area.temperature_entity_id)) {
+            return [this.#entities[area.temperature_entity_id!]].filter(Boolean) as StrategyEntity[];
+          } else if (device_class === 'humidity' && this.#isVisibleEntity(area.humidity_entity_id)) {
+            return [this.#entities[area.humidity_entity_id!]].filter(Boolean) as StrategyEntity[];
           }
         }
 
@@ -1741,10 +1784,10 @@ class Helper {
             // Vérifier si on a une entité spécifique pour cette area
             const area = this.#areas[slug];
             if (area && domain === 'sensor') {
-              if (device_class === 'temperature' && area.temperature_entity_id) {
-                entities = [area.temperature_entity_id];
-              } else if (device_class === 'humidity' && area.humidity_entity_id) {
-                entities = [area.humidity_entity_id];
+              if (device_class === 'temperature' && this.#isVisibleEntity(area.temperature_entity_id)) {
+                entities = [area.temperature_entity_id!];
+              } else if (device_class === 'humidity' && this.#isVisibleEntity(area.humidity_entity_id)) {
+                entities = [area.humidity_entity_id!];
               } else {
                 // Fallback vers toutes les entités du device_class dans l'area
                 entities = area.domains?.[createDomainTag(domain, device_class)];

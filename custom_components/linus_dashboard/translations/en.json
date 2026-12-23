@@ -39,6 +39,20 @@
           "excluded_domains": "Domains that will be excluded from the dashboard.",
           "excluded_device_classes": "Device classes that will be excluded from the dashboard.",
           "excluded_integrations": "Integrations to exclude from the dashboard."
+        },
+        "sections": {
+          "non_admin_hidden": {
+            "name": "Hide from non-admin users",
+            "description": "For users who are not administrators (a guest, for example), these elements are left out of every view, popup and chip the dashboard generates, together with any group that lists one of them among its members (Home Assistant, Linus Dashboard and Magic Areas groups). Views embedded from other dashboards are shown as they are. Administrators still see everything. This is a display option, not a security boundary: a non-admin user can still reach these entities through the API, History, Logbook or a typed URL.",
+            "data": {
+              "non_admin_hidden_targets": "Devices, entities, areas, floors or labels to hide",
+              "non_admin_hidden_domains": "Domains to hide"
+            },
+            "data_description": {
+              "non_admin_hidden_targets": "Devices, entities, areas, floors or labels hidden from non-admin users. Display only: not a security boundary.",
+              "non_admin_hidden_domains": "Domains (cameras, locks, alarm...) hidden from non-admin users. Display only: not a security boundary."
+            }
+          }
         }
       },
       "scene_colors": {

@@ -11,6 +11,7 @@ from homeassistant import config_entries
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import Platform
+from homeassistant.data_entry_flow import section
 from homeassistant.helpers import (
     device_registry as dr,
 )
@@ -44,6 +45,9 @@ from .const import (
     CONF_EXCLUDED_TARGETS,
     CONF_HIDE_GREETING,
     CONF_HIDE_GROUPS_FROM_VOICE_ASSISTANTS,
+    CONF_NON_ADMIN_HIDDEN,
+    CONF_NON_ADMIN_HIDDEN_DOMAINS,
+    CONF_NON_ADMIN_HIDDEN_TARGETS,
     CONF_SCENE_COLOR_OVERRIDES,
     CONF_SHOW_LIGHTS_ON_AREA_CARDS,
     CONF_WEATHER_ENTITY,
@@ -207,6 +211,20 @@ class LinusDashboardEditFlow(config_entries.OptionsFlow):
         }
 
         processed_data = {}
+        form_data = dict(form_data)
+        # The "hidden from non-admin users" section comes back nested: store
+        # its two fields flat, domain labels turned back into domains.
+        if CONF_NON_ADMIN_HIDDEN in form_data:
+            hidden = form_data.pop(CONF_NON_ADMIN_HIDDEN) or {}
+            domain_labels = mappings[CONF_EXCLUDED_DOMAINS]
+            processed_data[CONF_NON_ADMIN_HIDDEN_DOMAINS] = [
+                domain_labels.get(v, v)
+                for v in hidden.get(CONF_NON_ADMIN_HIDDEN_DOMAINS) or []
+            ]
+            hidden_targets = hidden.get(CONF_NON_ADMIN_HIDDEN_TARGETS)
+            processed_data[CONF_NON_ADMIN_HIDDEN_TARGETS] = (
+                hidden_targets if isinstance(hidden_targets, dict) else {}
+            )
         for key, value in form_data.items():
             if key in mappings and isinstance(value, list):
                 processed_data[key] = [mappings[key].get(v, v) for v in value]
@@ -686,6 +704,39 @@ class LinusDashboardEditFlow(config_entries.OptionsFlow):
                     integration_options,
                 ),
             ): self._create_selector_config(integration_options),
+            **self._build_non_admin_section(current_options, domain_options),
+        }
+
+    def _build_non_admin_section(
+        self,
+        current_options: dict[str, Any],
+        domain_options: list[dict[str, str]],
+    ) -> dict[vol.Required, Any]:
+        """
+        Build the "hidden from non-admin users" section.
+
+        Display only, not a security boundary (see non_admin.py): the form's
+        description says so. Collapsed while empty.
+        """
+        hidden_targets = current_options.get(CONF_NON_ADMIN_HIDDEN_TARGETS) or {}
+        hidden_domains = current_options.get(CONF_NON_ADMIN_HIDDEN_DOMAINS) or []
+        has_values = bool(hidden_domains) or any(hidden_targets.values())
+        return {
+            vol.Required(CONF_NON_ADMIN_HIDDEN): section(
+                vol.Schema({
+                    vol.Optional(
+                        CONF_NON_ADMIN_HIDDEN_TARGETS,
+                        default=hidden_targets,
+                    ): TargetSelector(TargetSelectorConfig()),
+                    vol.Optional(
+                        CONF_NON_ADMIN_HIDDEN_DOMAINS,
+                        default=self._convert_values_to_labels(
+                            hidden_domains, domain_options
+                        ),
+                    ): self._create_selector_config(domain_options),
+                }),
+                {"collapsed": not has_values},
+            ),
         }
 
     async def _build_form_schema(self) -> vol.Schema:

@@ -1,3 +1,4 @@
+import { Helper } from "../Helper";
 import { cards } from "../types/strategy/cards";
 import { LovelaceCardConfig } from "../types/homeassistant/data/lovelace";
 
@@ -80,8 +81,11 @@ class ImageAreaCard {
    */
   constructor(area_slug: string) {
 
+    // A camera hidden from this (non-admin) user stays off the card.
+    const showCamera = !Helper.hasHiddenCamera(area_slug);
     for (const config of this.config) {
       config.area = area_slug;
+      config.show_camera = showCamera;
     }
   }
 

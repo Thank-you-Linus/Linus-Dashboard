@@ -288,6 +288,12 @@ Chaque entité de groupe (et les capteurs d'agrégat `binary_sensor` tout-ou-rie
    - state_attr('cover.linus_dashboard_shutter_floor_pieces_a_vivre', 'unavailable_count') }}
 ```
 
+**Q : Puis-je masquer les caméras, serrures ou l'alarme du tableau de bord d'un invité ?**
+**Oui, à l'affichage.** Dans les options de l'intégration (Paramètres → Appareils et services → Linus Dashboard → Configurer), la section « Masquer aux utilisateurs non admin » prend des domaines, et des appareils, entités, pièces, étages ou étiquettes. Pour un utilisateur qui n'est pas administrateur, ils sont retirés de toutes les vues, popups et chips que génère le dashboard, ainsi que tout groupe qui en liste un parmi ses membres (groupes Home Assistant, Linus Dashboard et Magic Areas, par exemple le groupe « toutes les lumières » d'une pièce dont une lampe est masquée) : une chip ne compte alors que les membres que l'utilisateur voit. Les administrateurs voient toujours tout, et une section vide ne change rien.
+- **Pas une frontière de sécurité :** un utilisateur non admin peut toujours atteindre ces entités par l'API, l'Historique, le Journal ou une URL tapée à la main. Pour cela, utilisez les droits d'utilisateur de Home Assistant.
+- Les vues d'autres tableaux de bord ajoutées par l'option « Dashboards embarqués » s'affichent telles quelles : n'y mettez pas les entités masquées.
+- Rechargez le tableau de bord après avoir modifié la section.
+
 **Q: Les chips de scène de la popup lumière peuvent-elles afficher les couleurs de la scène ?**
 **Oui, pour les scènes créées dans Home Assistant.** Dans la popup lumière d'une pièce, chaque chip de scène prend la couleur dominante des lampes que la scène allume.
 - **Colorées automatiquement :** les scènes créées dans Home Assistant (éditeur de scènes, `scenes.yaml`, `scene.create`) dont les lampes sont réglées en couleur, ou en température de blanc (affichée en teinte chaude ou froide) — pour les comptes administrateurs.

@@ -36,5 +36,7 @@ export interface LinusDashboardConfig {
     /** Colors chosen in the integration options, as "#rrggbb" */
     scene_color_overrides?: Record<string, string>;
     show_lights_on_area_cards?: boolean;
+    /** Entities hidden from this non-admin user, groups containing one included (absent for an admin) */
+    hidden_entity_ids?: string[];
     debug?: boolean;
 }

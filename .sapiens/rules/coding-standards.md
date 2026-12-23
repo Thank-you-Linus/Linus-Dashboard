@@ -147,14 +147,23 @@ await hass.callService('light', 'turn_on', {
 - Check message type in responses
 - Handle connection errors
 
-#### Scoped views and chips (global / floor / area)
-- Every list, count and chip of a scoped view takes its areas from the same selector as its content
-  (`getAreasForScope()` / `getDevicesForScope()` in `src/utils/deviceSelector.ts`), never from
-  `floor.areas_slug` or the full registry: hidden and excluded floors and areas are already filtered there.
-- A link to a tab or subview uses the path producer (`devicesViewPath()`) and the registration predicate
-  (`isDevicesTabShown()`), never a rebuilt path or a copied condition: a hidden tab must not leave a dead link.
-- Test: one scope containing a visible area, a hidden area and an excluded area; assert that only the
-  visible one feeds the list **and** every chip of the view.
+#### DevicesView and its chips (global / floor / area)
+- Scope: DevicesView only (`src/views/DevicesView.ts`), its chips and the links to it. Other scoped views
+  (AreaView, FloorView, HomeView, UnavailableView, AreaStateChip…) keep their own selectors, `floor.areas_slug`
+  included: this rule is not a reason to move them to the device selector.
+- Every DevicesView chip and count takes its areas from `getAreasForScope()`
+  (`src/utils/deviceSelector.ts`), never from `floor.areas_slug` or the full registry: hidden and excluded
+  floors and areas are already filtered there. The list shows only `getDevicesForScope()`'s devices; walking
+  `Helper.orderedFloors` / `floor.areas_slug` for the display order is fine (`DevicesView.ts`, `createSectionCards`).
+  One exception, global scope only: the unavailable chip keeps HomeView's global count (empty options, `#unavailableChipOptions`,
+  pinned by `tests/unit/devicesViewScope.test.ts`).
+- Every link to a DevicesView path (root tab or scoped subview) takes it from `devicesViewPath()`, the producer
+  the subviews are registered with (`src/linus-strategy.ts`). A link to the root `devices` tab is shown only when
+  `isDevicesTabShown()` (`src/utils/domainViewConfig.ts`) is true (HomeView, SettingsPopup); a scoped subview
+  exists whenever its area or floor view does, so its chip needs no extra condition. Never a rebuilt path or a
+  copied condition: a hidden tab must not leave a dead link.
+- Test: one area or floor scope containing a visible area, a hidden area and an excluded area; assert that only
+  the visible one feeds the DevicesView list **and** every chip of that view.
   _Origin: TK-62 (#266), the unavailable chip ignored the view scope, found twice: pre-PR review, then Hermes (fixed in b8bf3be)._
 
 #### Text evaluated as Jinja

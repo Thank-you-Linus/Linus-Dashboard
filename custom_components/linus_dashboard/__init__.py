@@ -24,7 +24,7 @@ from homeassistant.helpers import floor_registry as fr
 from homeassistant.helpers.icon import async_get_icons
 from homeassistant.helpers.translation import async_get_translations
 
-from custom_components.linus_dashboard import registry_cleanup, utils
+from custom_components.linus_dashboard import non_admin, registry_cleanup, utils
 from custom_components.linus_dashboard.aggregate import DOMAIN_ACTIVE_STATES
 from custom_components.linus_dashboard.const import (
     CONF_ALARM_ENTITY_IDS,
@@ -596,6 +596,11 @@ async def websocket_get_entities(
         "debug": debug_enabled,
         "version": VERSION,  # Include version for frontend version check
     }
+
+    # Elements hidden from non-admin users (display only, see non_admin.py):
+    # merged into the exclusions of a non-admin's config, never sent as such.
+    if not connection.user.is_admin:
+        config = non_admin.apply_to_config(hass, config, config_entries[0].options)
 
     _LOGGER.info(
         "WebSocket sending config: debug=%s, embedded_dashboards=%s",

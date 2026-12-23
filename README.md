@@ -327,6 +327,12 @@ Every group entity (and the on/off `binary_sensor` aggregate sensors) also count
    - state_attr('cover.linus_dashboard_shutter_floor_pieces_a_vivre', 'unavailable_count') }}
 ```
 
+**Q: Can I hide cameras, locks or the alarm from a guest's dashboard?**
+**Yes, from the display.** In the integration options (Settings → Devices & services → Linus Dashboard → Configure), the "Hide from non-admin users" section takes domains, and devices, entities, areas, floors or labels. For a user who is not an administrator, they are left out of every view, popup and chip the dashboard generates, together with any group that lists one of them among its members (Home Assistant, Linus Dashboard and Magic Areas groups, for example the room's "all lights" group when one of its lights is hidden): a chip then counts only the members the user can see. Administrators still see everything, and an empty section changes nothing.
+- **Not a security boundary:** a non-admin user can still reach these entities through the API, History, Logbook or a typed URL. Use Home Assistant's own user permissions for that.
+- Views of other dashboards embedded with the "Embedded dashboards" option are shown as they are: leave hidden entities out of them yourself.
+- Reload the dashboard after changing the section.
+
 **Q: Can the scene chips of the light popup show the scene's colors?**
 **Yes, for scenes created in Home Assistant.** In a room's light popup, each scene chip takes the dominant color of the lights the scene turns on.
 - **Colored automatically:** scenes created in Home Assistant (scene editor, `scenes.yaml`, `scene.create`) whose lights are set to a color, or to a white temperature (shown as a warm or cool tint) — for administrator accounts.

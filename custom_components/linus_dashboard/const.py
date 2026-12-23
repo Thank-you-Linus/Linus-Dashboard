@@ -44,6 +44,12 @@ CONF_EXCLUDED_TARGETS = "excluded_targets"
 CONF_HIDE_GREETING = "hide_greeting"
 CONF_EXCLUDED_INTEGRATIONS = "excluded_integrations"
 
+# Hidden from non-admin users (display only, see non_admin.py): the options
+# form groups them in one section, stored flat under these two keys.
+CONF_NON_ADMIN_HIDDEN = "non_admin_hidden"
+CONF_NON_ADMIN_HIDDEN_DOMAINS = "non_admin_hidden_domains"
+CONF_NON_ADMIN_HIDDEN_TARGETS = "non_admin_hidden_targets"
+
 # Embedded dashboards configuration
 CONF_EMBEDDED_DASHBOARDS = "embedded_dashboards"
 

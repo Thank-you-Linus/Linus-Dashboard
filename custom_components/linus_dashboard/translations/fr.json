@@ -39,6 +39,20 @@
           "excluded_domains": "Domaines qui seront exclus du tableau de bord.",
           "excluded_device_classes": "Classes de dispositifs qui seront exclues du tableau de bord.",
           "excluded_integrations": "Intégrations à exclure du tableau de bord."
+        },
+        "sections": {
+          "non_admin_hidden": {
+            "name": "Masquer aux utilisateurs non admin",
+            "description": "Pour les utilisateurs qui ne sont pas administrateurs (un invité, par exemple), ces éléments sont retirés de toutes les vues, popups et chips que génère le dashboard, ainsi que tout groupe qui en liste un parmi ses membres (groupes Home Assistant, Linus Dashboard et Magic Areas). Les vues embarquées d'autres dashboards s'affichent telles quelles. Les administrateurs voient toujours tout. C'est une option d'affichage, pas une frontière de sécurité : un utilisateur non admin peut toujours atteindre ces entités par l'API, l'Historique, le Journal ou une URL tapée à la main.",
+            "data": {
+              "non_admin_hidden_targets": "Appareils, entités, pièces, étages ou étiquettes à masquer",
+              "non_admin_hidden_domains": "Domaines à masquer"
+            },
+            "data_description": {
+              "non_admin_hidden_targets": "Appareils, entités, pièces, étages ou étiquettes masqués aux utilisateurs non admin. Affichage seulement : pas une frontière de sécurité.",
+              "non_admin_hidden_domains": "Domaines (caméras, serrures, alarme...) masqués aux utilisateurs non admin. Affichage seulement : pas une frontière de sécurité."
+            }
+          }
         }
       },
       "scene_colors": {

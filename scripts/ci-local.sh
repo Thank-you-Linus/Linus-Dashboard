@@ -62,7 +62,7 @@ case "$WORKFLOW" in
         ;;
     "all")
         echo -e "${YELLOW}🔄 Simulating: All CI checks${NC}"
-        echo -e "${YELLOW}   (Python + TypeScript + ESLint + Build + Tests)${NC}"
+        echo -e "${YELLOW}   (Python + TypeScript + ESLint + Build + Smoke tests + Frontend tests + Build guard)${NC}"
         ;;
     *)
         echo -e "${RED}❌ Unknown workflow: $WORKFLOW${NC}"
@@ -154,6 +154,26 @@ if [[ "$WORKFLOW" == "main-check" ]] || [[ "$WORKFLOW" == "main" ]] || [[ "$WORK
 fi
 
 # ============================================================================
+# JOB 4: Frontend Tests & Build Guard (required checks to merge into main)
+# ============================================================================
+
+if [[ "$WORKFLOW" == "main-check" ]] || [[ "$WORKFLOW" == "main" ]] || [[ "$WORKFLOW" == "ci" ]] || [[ "$WORKFLOW" == "all" ]]; then
+    echo ""
+    echo -e "${BLUE}╔════════════════════════════════════════════════════════════════╗${NC}"
+    echo -e "${BLUE}║              JOB 4: Frontend Tests & Build Guard               ║${NC}"
+    echo -e "${BLUE}╚════════════════════════════════════════════════════════════════╝${NC}"
+
+    if [ ! -d "node_modules" ]; then
+        echo -e "${YELLOW}⚠️  Installing Node.js dependencies...${NC}"
+        npm ci
+    fi
+
+    run_check "Frontend tests (Vitest)" "npx vitest run" || true
+    run_check "Committed build guard: tests" "bash tests/ci/check-no-committed-build.test.sh" || true
+    run_check "Committed build guard" "bash scripts/check-no-committed-build.sh" || true
+fi
+
+# ============================================================================
 # Summary
 # ============================================================================
 
@@ -185,6 +205,12 @@ else
     echo -e "${YELLOW}  For Python issues:${NC}"
     echo "    python3 -m ruff check . --fix    # Auto-fix"
     echo "    python3 -m ruff format .         # Format code"
+    echo ""
+    echo -e "${YELLOW}  For frontend test issues:${NC}"
+    echo "    npx vitest run         # Run the frontend tests"
+    echo ""
+    echo -e "${YELLOW}  For the committed build guard:${NC}"
+    echo "    bash scripts/check-no-committed-build.sh   # Lists tracked build files and the fix"
     echo ""
     echo -e "${YELLOW}  For build issues:${NC}"
     echo "    npm run build          # Check build errors"

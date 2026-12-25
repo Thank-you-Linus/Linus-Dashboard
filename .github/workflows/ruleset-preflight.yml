@@ -1,0 +1,24 @@
+# .github/workflows/ruleset-preflight.yml — on branch ci/ruleset-preflight only, never merged (TK-416)
+name: "Ruleset preflight (TK-416)"
+on:
+  push:
+    branches: ["ci/ruleset-preflight"]
+permissions:
+  contents: write
+jobs:
+  preflight:
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Checkout repository"
+        uses: "actions/checkout@v7"
+        with:
+          fetch-depth: 0
+
+      - name: "Push to the protected branch with GITHUB_TOKEN, like the release buttons"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin ruleset-preflight-target
+          git checkout -B preflight FETCH_HEAD
+          git commit --allow-empty -m "chore: ruleset preflight (TK-416)"
+          git push --atomic origin HEAD:ruleset-preflight-target

@@ -1,0 +1,9 @@
+# Files behind the checks required to merge into main (TK-416): the Frontend
+# Tests (Vitest) and Committed Build Guard checks. A pull request that changes
+# them, or the workflows that run them, waits for the maintainer's review, so a
+# PR cannot weaken a required check and merge on its own result.
+/.github/ @Julien-Decoen
+/scripts/check-no-committed-build.sh @Julien-Decoen
+/tests/ci/ @Julien-Decoen
+/.gitignore @Julien-Decoen
+/vitest.config.ts @Julien-Decoen

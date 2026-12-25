@@ -39,11 +39,12 @@ Run what your change touches, and paste the results in the PR.
 | Python tests | `python3 -m pytest tests/python --ignore=tests/python/integration` |
 | Integration tests (real HA) | `python3 -m pytest tests/python/integration`, in a separate environment with `pytest-homeassistant-custom-component` (see `.github/workflows/ci.yml`) |
 
-Python dependencies are in `requirements.txt` and `requirements_test.txt`. Two checks are required to
-merge into `main`, for every PR, forks included: **Frontend Tests (Vitest)** and **Committed Build Guard**.
-The other checks report without blocking: CI reports ESLint and type errors without failing the job, so
+Python dependencies are in `requirements.txt` and `requirements_test.txt`. Two checks must be
+green before a merge into `main`, for every PR, forks included: **Frontend Tests (Vitest)** and
+**Committed Build Guard**. They fail the job, but GitHub does not block the merge on them yet: the
+maintainer reads them before merging. CI reports ESLint and type errors without failing the job, so
 read them yourself, and formatting (`ruff format --check`) stays non-blocking for now (decision of
-2026-11-03). A PR that touches the files listed in `.github/CODEOWNERS` waits for a maintainer's review.
+2026-11-03). A PR that touches the files listed in `.github/CODEOWNERS` requests a maintainer's review.
 A bug fix comes with a test that fails without it.
 
 Unit tests do not show that the dashboard works. For a visible change, run it in Home Assistant:

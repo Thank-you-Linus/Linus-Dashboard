@@ -139,7 +139,7 @@ and set `HA_TOKEN` in `.env` yourself from a token created in the UI
 5. **Update** documentation if necessary
 6. **Submit** your pull request!
 
-Do not commit the frontend build: `npm run build` output in `custom_components/linus_dashboard/www/` is ignored by git, and CI builds every pull request. Two CI checks block the merge into `main`: the frontend tests (Vitest) and the committed build guard; formatting (`ruff format --check`) does not block yet. See [AGENTS.md](AGENTS.md) for the checks to run and the rules that come up in review. It is written for AI coding agents, and it applies to everyone.
+Do not commit the frontend build: `npm run build` output in `custom_components/linus_dashboard/www/` is ignored by git, and CI builds every pull request. Two CI checks must be green before a merge into `main`: the frontend tests (Vitest) and the committed build guard. GitHub does not block the merge on them yet, so the maintainer reads them first; formatting (`ruff format --check`) is not required yet. See [AGENTS.md](AGENTS.md) for the checks to run and the rules that come up in review. It is written for AI coding agents, and it applies to everyone.
 
 ## 🐛 Report bugs
 
@@ -318,7 +318,7 @@ créé dans l'interface (**Profil → Sécurité → Jetons**) — voir `.env.ex
 5. **Mettre à jour** la documentation si nécessaire
 6. **Soumettre** votre pull request !
 
-Ne commitez pas le build du frontend : le résultat de `npm run build` dans `custom_components/linus_dashboard/www/` est ignoré par git, et la CI construit chaque pull request. Deux vérifications de la CI bloquent le merge dans `main` : les tests frontend (Vitest) et la garde de build commité ; le formatage (`ruff format --check`) ne bloque pas encore. Voir [AGENTS.md](AGENTS.md) pour les vérifications à lancer et les règles qui reviennent en revue. Il est écrit pour les agents IA, et il vaut pour tout le monde.
+Ne commitez pas le build du frontend : le résultat de `npm run build` dans `custom_components/linus_dashboard/www/` est ignoré par git, et la CI construit chaque pull request. Deux vérifications de la CI doivent être vertes avant un merge dans `main` : les tests frontend (Vitest) et la garde de build commité. GitHub ne bloque pas encore le merge sur elles : le mainteneur les lit avant ; le formatage (`ruff format --check`) n'est pas encore exigé. Voir [AGENTS.md](AGENTS.md) pour les vérifications à lancer et les règles qui reviennent en revue. Il est écrit pour les agents IA, et il vaut pour tout le monde.
 
 ## 🐛 Signaler des bugs
 

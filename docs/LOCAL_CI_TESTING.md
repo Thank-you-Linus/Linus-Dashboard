@@ -82,9 +82,9 @@ npm run test:ci main-check
 - Committed build guard tests (`bash tests/ci/check-no-committed-build.test.sh`)
 - Committed build guard (`bash scripts/check-no-committed-build.sh`)
 
-The frontend tests and the committed build guard are the two checks required to merge into `main`.
+The frontend tests and the committed build guard are the two checks that must be green before a merge into `main` (GitHub does not block the merge on them yet).
 
-Les tests frontend et la garde de build commité sont les deux vérifications requises pour merger dans `main`.
+Les tests frontend et la garde de build commité sont les deux vérifications qui doivent être vertes avant un merge dans `main` (GitHub ne bloque pas encore le merge sur elles).
 
 **Corresponds to:** `.github/workflows/main-check.yml`
 

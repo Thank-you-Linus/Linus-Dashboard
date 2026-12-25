@@ -154,7 +154,7 @@ if [[ "$WORKFLOW" == "main-check" ]] || [[ "$WORKFLOW" == "main" ]] || [[ "$WORK
 fi
 
 # ============================================================================
-# JOB 4: Frontend Tests & Build Guard (required checks to merge into main)
+# JOB 4: Frontend Tests & Build Guard (must be green before a merge into main)
 # ============================================================================
 
 if [[ "$WORKFLOW" == "main-check" ]] || [[ "$WORKFLOW" == "main" ]] || [[ "$WORKFLOW" == "ci" ]] || [[ "$WORKFLOW" == "all" ]]; then

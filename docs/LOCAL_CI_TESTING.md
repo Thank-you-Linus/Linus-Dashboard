@@ -52,6 +52,9 @@ This will run **all checks** that GitHub Actions performs:
 5. Build project
 6. Verify build output
 7. Smoke tests
+8. Frontend tests (Vitest)
+9. Committed build guard: tests
+10. Committed build guard
 
 ---
 
@@ -75,6 +78,13 @@ npm run test:ci main-check
 - Build project
 - Build output verification
 - Smoke tests
+- Frontend tests (`npx vitest run`)
+- Committed build guard tests (`bash tests/ci/check-no-committed-build.test.sh`)
+- Committed build guard (`bash scripts/check-no-committed-build.sh`)
+
+The frontend tests and the committed build guard are the two checks that must be green before a merge into `main` (GitHub does not block the merge on them yet).
+
+Les tests frontend et la garde de build commité sont les deux vérifications qui doivent être vertes avant un merge dans `main` (GitHub ne bloque pas encore le merge sur elles).
 
 **Corresponds to:** `.github/workflows/main-check.yml`
 
@@ -128,7 +138,9 @@ Run everything:
 npm run test:ci all
 ```
 
-**Runs:** All checks from all workflows (most comprehensive)
+**Runs:** All checks from all workflows (most comprehensive), including the frontend tests
+(`npx vitest run`), the committed build guard tests (`bash tests/ci/check-no-committed-build.test.sh`)
+and the committed build guard (`bash scripts/check-no-committed-build.sh`)
 
 ---
 
@@ -283,7 +295,7 @@ When all checks pass:
 ║                         Summary                                ║
 ╚════════════════════════════════════════════════════════════════╝
 
-✅ All checks passed! (7/7)
+✅ All checks passed! (10/10)
 
 🎉 Your code is ready for CI/CD!
 ```

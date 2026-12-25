@@ -225,3 +225,37 @@ jobs:
           name: build-output
           path: custom_components/linus_dashboard/www/
           retention-days: 7
+
+  # Job 4: Frontend unit tests (blocking, required check on main — TK-416)
+  frontend-tests:
+    name: "Frontend Tests (Vitest)"
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Checkout repository"
+        uses: "actions/checkout@v7"
+
+      - name: "Set up Node.js"
+        uses: "actions/setup-node@v7"
+        with:
+          node-version: 24
+          cache: "npm"
+
+      - name: "Install Node dependencies"
+        run: npm ci
+
+      - name: "Run frontend tests"
+        run: npx vitest run
+
+  # Job 5: Refuse a committed frontend build (blocking, required check on main — TK-416)
+  build-guard:
+    name: "Committed Build Guard"
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Checkout repository"
+        uses: "actions/checkout@v7"
+
+      - name: "Test the guard"
+        run: bash tests/ci/check-no-committed-build.test.sh
+
+      - name: "Refuse tracked files in the build output directory"
+        run: bash scripts/check-no-committed-build.sh

@@ -9,7 +9,8 @@ covers the development environment.
 `npm run build` writes generated files to `custom_components/linus_dashboard/www/`: `linus-strategy.js`,
 its `.map`, and about a hundred content-hashed chunks. They are ignored by git.
 
-- Never push generated files from `www/`: do not force-add them, and do not edit them by hand.
+- Never push generated files from `www/`: do not force-add them, and do not edit them by hand. CI refuses
+  it (Committed Build Guard): `bash scripts/check-no-committed-build.sh` lists the tracked files and the fix.
 - CI builds every pull request and publishes the result as the `build-output` artifact, and every
   release builds its own zip. Maintainers test your PR from that artifact.
 - Build locally to test your change: without a build, Home Assistant has no dashboard to serve.
@@ -33,13 +34,18 @@ Run what your change touches, and paste the results in the PR.
 | Types | `npm run type-check` |
 | ESLint | `npm run lint:check` |
 | Build | `npm run build` |
+| Build guard | `bash scripts/check-no-committed-build.sh` |
 | Python lint | `python3 -m ruff check .` and `python3 -m ruff format . --check` |
 | Python tests | `python3 -m pytest tests/python --ignore=tests/python/integration` |
 | Integration tests (real HA) | `python3 -m pytest tests/python/integration`, in a separate environment with `pytest-homeassistant-custom-component` (see `.github/workflows/ci.yml`) |
 
-Python dependencies are in `requirements.txt` and `requirements_test.txt`. CI reports ESLint and type
-errors without failing the job, so read them yourself. CI does not run the frontend tests at all:
-`npx vitest run` is on you. A bug fix comes with a test that fails without it.
+Python dependencies are in `requirements.txt` and `requirements_test.txt`. Two checks must be
+green before a merge into `main`, for every PR, forks included: **Frontend Tests (Vitest)** and
+**Committed Build Guard**. They fail the job, but GitHub does not block the merge on them yet: the
+maintainer reads them before merging. CI reports ESLint and type errors without failing the job, so
+read them yourself, and formatting (`ruff format --check`) stays non-blocking for now (decision of
+2026-11-03). A PR that touches the files listed in `.github/CODEOWNERS` requests a maintainer's review.
+A bug fix comes with a test that fails without it.
 
 Unit tests do not show that the dashboard works. For a visible change, run it in Home Assistant:
 `npm run build`, then `make dev` (`make dev` only builds when no build exists, so it can serve an old

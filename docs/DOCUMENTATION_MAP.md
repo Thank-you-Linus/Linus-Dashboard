@@ -71,7 +71,7 @@
 | [Translations](.aidriven/rules/translations.md)                            | i18n rules (EN/FR)                  | 6,601  | MANDATORY    |
 | [Testing Documentation](.aidriven/rules/testing_documentation.md)          | Testing standards                   | 7,408  | MANDATORY    |
 | [Linting Before Commit](.aidriven/rules/linting_before_commit.md)          | Pre-commit linting rules            | 9,089  | 🚨 CRITICAL  |
-| [Release Notes Format](.aidriven/rules/release_notes.md)                   | Release notes standards             | 7,024  | MANDATORY    |
+| [Release Story Template](../.github/RELEASE_TEMPLATE.md)                   | Stable story, Discord, article      | 134    | MANDATORY    |
 | **[Project Glossary](.aidriven/GLOSSARY.md)**                              | Standardized vocabulary (657 lines) | 657    | ⭐ Essential |
 
 **Total rules:** 67,000+ lines of coding standards
@@ -84,7 +84,7 @@
 | ----------------------------------------------------------- | ------------------------------- | ------ | ------------- |
 | **[Release Guide](RELEASE_GUIDE.md)**                       | The single release reference    | 220    | 🔥 START HERE |
 | [Local CI Testing](LOCAL_CI_TESTING.md)                     | Test CI locally before push     | 584    | 📖 Reference  |
-| [Release Notes Format](.aidriven/rules/release_notes.md)    | Release notes standards         | 7,024  | MANDATORY     |
+| [Release Story Template](../.github/RELEASE_TEMPLATE.md)    | Stable story, Discord, article  | 134    | MANDATORY     |
 
 **Typical workflow:** Merge to `main` → Beta Release button → Test → Stable Release button
 
@@ -133,7 +133,7 @@
 | **Release beta**            | [Release Guide](RELEASE_GUIDE.md)                             | 5 min          |
 | **Release stable**          | [Release Guide](RELEASE_GUIDE.md)                             | 10 min         |
 | **Review code**             | [Code Review](.aidriven/prompts/review.md)                    | 10 min         |
-| **Write release notes**     | [Release Notes Format](.aidriven/rules/release_notes.md)      | 20 min         |
+| **Write release notes**     | [Release Story Template](../.github/RELEASE_TEMPLATE.md)      | 20 min         |
 | **Lint before commit**      | [Linting Rules](.aidriven/rules/linting_before_commit.md)     | 2 min          |
 
 ---
@@ -179,8 +179,7 @@ linus-dashboard/
 │   │   ├── entity_naming.md            # Naming conventions
 │   │   ├── translations.md             # i18n rules
 │   │   ├── testing_documentation.md    # Testing standards
-│   │   ├── linting_before_commit.md    # Pre-commit linting (CRITICAL)
-│   │   └── release_notes.md            # Release notes format
+│   │   └── linting_before_commit.md    # Pre-commit linting (CRITICAL)
 │   │
 │   ├── prompts/                        # AI workflow templates
 │   │   ├── elaborate_plan.md           # Planning phase
@@ -268,7 +267,7 @@ Found outdated docs? Want to improve clarity?
 **Documentation is code!** Follow the same contribution process:
 
 1. **Check if it's documented** in [Memory Bank](.aidriven/memorybank.md)
-2. **Follow release notes format** for user-facing changes - [Release Notes Format](.aidriven/rules/release_notes.md)
+2. **Follow release notes format** for user-facing changes - [Release Story Template](../.github/RELEASE_TEMPLATE.md)
 3. **Update Memory Bank** for architecture changes
 4. **Maintain bilingual docs** (EN/FR) for user-facing content
 5. **Link related docs** using relative paths

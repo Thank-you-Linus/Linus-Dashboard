@@ -323,6 +323,8 @@ chore: update dependencies to latest versions
 6. HACS validation runs
 7. Discord notification sent automatically: a beta in the beta testers channel, a stable once in #annonces (by the Stable Release (manual) button, text `.github/release-highlights/<version>.discord.md`; missed → `announce-stable.yml`)
 
+Before writing the story and the Discord message of a stable: reread `.github/release-highlights/2.0.0.md` and `.github/release-highlights/2.0.0.discord.md`, and follow `.github/RELEASE_TEMPLATE.md`.
+
 ### Build Outputs
 - **Output:** generated files in `custom_components/linus_dashboard/www/`, not committed; CI and releases build them
 - **Source maps:** Generated for debugging

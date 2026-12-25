@@ -77,7 +77,7 @@
     "test:watch": "vitest --watch",
     "test:smoke": "bash scripts/smoke-tests.sh",
     "test:ci": "bash scripts/ci-local.sh",
-    "test:release": "bash tests/release/generate-changelog.test.sh && bash tests/release/stable-announcement.test.sh",
+    "test:release": "bash tests/release/generate-changelog.test.sh && bash tests/release/stable-announcement.test.sh && bash tests/release/release-writing.test.sh",
     "release:check": "bash scripts/check-release-ready.sh",
     "release:changelog": "bash scripts/generate-changelog.sh",
     "release:notes": "bash scripts/generate-release-notes.sh",

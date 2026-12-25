@@ -89,6 +89,9 @@ run summary names the failed step (and a failure message goes to the beta channe
 A stable **finalises the current pre-release** (`2.0.1-beta.3` → `2.0.1`). From a version that is
 already stable the button refuses: a hotfix goes through a beta first.
 
+0. Before writing the story of a stable, read the reference `.github/release-highlights/2.0.0.md` and
+   follow `.github/RELEASE_TEMPLATE.md` — agent or human. Merge the story and its Discord message
+   before step 1.
 1. GitHub → **Actions** → **Stable Release (manual)** → **Run workflow**, from `main`.
 2. Tick **dry_run** first: the run summary shows the target version, the range, how many changes are
    kept and the full release note, without tagging, publishing or announcing anything.
@@ -107,6 +110,9 @@ commit it).
 
 **Highlights.** When `.github/release-highlights/<version>.md` exists, it opens the note as is (the
 user-facing story of the release, EN and FR), followed by "All changes since <last stable>".
+Write it from the reference `.github/release-highlights/2.0.0.md` and the template
+`.github/RELEASE_TEMPLATE.md` (headline, flagship feature with screenshots, "Also in", "Good to
+know when updating", English then French).
 Screenshots are repository files (`images/release/<version>/…`), written `![alt](images/<path>)`;
 they are rewritten to `raw.githubusercontent.com` URLs at the released commit. A screenshot that is
 not committed, or an image written another way, fails the "Generate release notes" step. Preview with
@@ -181,7 +187,9 @@ rather than deleting it.
   beta channel), never in a dry run. The text is `.github/release-highlights/<version>.discord.md`
   when it exists (short curated message, EN and FR, `{{VERSION}}` and `{{RELEASE_URL}}` replaced,
   under 1900 characters: `npm run test:release` checks it), else the generic
-  `.github/templates/discord-release.md`. Write it before clicking the button.
+  `.github/templates/discord-release.md`. Write it before clicking the button: before writing it,
+  read the reference `.github/release-highlights/2.0.0.discord.md` and follow
+  `.github/RELEASE_TEMPLATE.md` (§ Discord message) — agent or human.
 - **Missed announcement, catch-up button.** A Discord error never fails the published release: the
   run summary then says "Not announced in Discord #annonces" and shows a warning. Run **Actions →
   Announce stable release on Discord (manual)** (`announce-stable.yml`) with the tag: the release must

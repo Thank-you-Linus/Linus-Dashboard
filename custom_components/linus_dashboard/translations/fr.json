@@ -55,6 +55,27 @@
           }
         }
       },
+      "groups": {
+        "title": "Entités de groupe",
+        "description": "Linus Dashboard crée des entités de groupe pour chaque pièce, chaque étage et toute la maison (toutes les lumières, présence, tous les thermostats...). Choisissez les niveaux auxquels chaque type est créé. Décocher un niveau supprime ces entités de Home Assistant ; les groupes du niveau suivant contiennent alors directement les entités (sans groupes de pièce, le groupe de thermostats d'un étage contient ses thermostats). Les cartes de pièce du tableau de bord utilisent les groupes de présence et de lumières des pièces.",
+        "data": {
+          "group_scopes_presence": "Groupes : Présence",
+          "group_scopes_light": "Groupes : Lumières",
+          "group_scopes_switch": "Groupes : Interrupteurs",
+          "group_scopes_fan": "Groupes : Ventilateurs",
+          "group_scopes_cover": "Groupes : Volets",
+          "group_scopes_siren": "Groupes : Sirènes",
+          "group_scopes_climate": "Groupes : Thermostats",
+          "group_scopes_media_player": "Groupes : Lecteurs multimédias",
+          "group_scopes_binary_sensor": "Groupes : Capteurs binaires (portes, fenêtres, mouvement...)",
+          "group_scopes_sensor": "Groupes : Mesures (température, humidité...)",
+          "group_scopes_health": "Groupes : Entités indisponibles",
+          "skip_single_member_groups": "Ne pas créer les groupes d'un seul membre"
+        },
+        "data_description": {
+          "skip_single_member_groups": "Pour ces types, un groupe n'est pas créé s'il ne contiendrait qu'une entité ou un groupe, comme le groupe de thermostats d'une pièce qui n'a qu'un thermostat."
+        }
+      },
       "scene_colors": {
         "title": "Couleurs des chips de scène",
         "description": "Facultatif : choisissez une couleur pour la chip d'une scène dans la popup lumière. Elle passe avant la couleur détectée dans la scène. Les scènes créées dans Home Assistant sont colorées automatiquement ; utilisez ce choix pour les autres (ex. scènes Philips Hue). Pour revenir à la couleur détectée (ou à l'aspect neutre), sélectionnez la scène dans la liste en bas.",
@@ -64,6 +85,30 @@
         "data_description": {
           "reset_scene_colors": "Les scènes sélectionnées reviennent à leur couleur détectée, ou à l'aspect neutre si aucune n'est détectée, quelle que soit leur couleur ci-dessus."
         }
+      }
+    }
+  },
+  "selector": {
+    "group_scope": {
+      "options": {
+        "area": "Pièces",
+        "floor": "Étages",
+        "global": "Toute la maison"
+      }
+    },
+    "group_kind": {
+      "options": {
+        "presence": "Présence",
+        "light": "Lumières",
+        "switch": "Interrupteurs",
+        "fan": "Ventilateurs",
+        "cover": "Volets",
+        "siren": "Sirènes",
+        "climate": "Thermostats",
+        "media_player": "Lecteurs multimédias",
+        "binary_sensor": "Capteurs binaires (portes, fenêtres, mouvement...)",
+        "sensor": "Mesures (température, humidité...)",
+        "health": "Entités indisponibles"
       }
     }
   },

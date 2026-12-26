@@ -81,7 +81,7 @@
 
 ---
 
-## ✨ Qu'est-ce que Linus Dashboard ?
+## ✨ Qu’est-ce que Linus Dashboard ?
 
 Linus Dashboard est un tableau de bord magique Plug n Play conçu pour simplifier et améliorer votre expérience Home Assistant.
 Il organise automatiquement vos appareils en sections intelligentes, regroupées par pièces et types d'appareils, sans nécessiter de configuration compliquée.

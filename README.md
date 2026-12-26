@@ -297,12 +297,12 @@ After installation, follow these steps to configure and access Linus Dashboard:
 
 **Q: My devices aren't showing up**
 
-- ✅ Check device is assigned to an area (Settings → Areas)
+- ✅ Check device is assigned to an area (Settings → Areas, labels & zones)
 - ✅ Verify device is not in excluded domains (Settings → Linus Dashboard configuration)
-- ✅ Some entities are intentionally hidden (unavailable, configuration entities)
+- ✅ Unavailable entities stay visible and are listed last. The Unavailable view gathers those shown on room cards, except configuration entities
 
 **Q: How do I reorder my rooms?**
-With Home Assistant 2025.1+, you can drag & drop rooms directly in HA settings (Settings → Areas & Zones). Linus respects your manual ordering automatically.
+If your Home Assistant version has the "Reorder" option, drag & drop rooms in HA settings (Settings → Areas, labels & zones). Linus follows the Home Assistant order the next time the dashboard is reloaded.
 [Learn more →](docs/MANUAL_ORDERING.md)
 
 ### Features & Compatibility

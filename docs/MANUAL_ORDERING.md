@@ -8,76 +8,50 @@
 
 ### Overview
 
-Starting with **Home Assistant 2025.1**, you can manually reorder areas and floors using drag & drop. Linus Dashboard fully supports this feature while maintaining 100% backward compatibility with older versions.
-
-### What Changed?
-
-Previously:
-- **Areas** were sorted alphabetically
-- **Floors** were sorted by numeric level (basement=-1, ground=0, first=1, etc.)
-
-Now with HA 2025.1+:
-- **Drag & drop** to reorder areas and floors
-- **Prioritize** your most-used rooms
-- **Customize** floor ordering regardless of numeric level
-- **Personalize** navigation for your specific home layout
+Linus Dashboard shows your areas and floors in the order Home Assistant lists them. When you reorder them in Home Assistant, Linus follows your order.
 
 ### How to Use
 
 #### Reorder in Home Assistant
 
 1. Go to **Settings > Areas, labels & zones** in Home Assistant
-2. Click **"Reorder floors and areas"**
-3. **Drag and drop** to arrange in your preferred order
-4. **Save** your changes
+2. Open the **⋮** menu next to a floor, or next to the list of areas if you have no floors, and select **"Reorder"**. On some versions, this menu is at the top right of the page and the option is called **"Reorder floors and areas"**
+3. In the window that opens, **drag and drop** floors and areas by their handles
+4. Select **"Save"**
 
-#### Linus Dashboard Updates Automatically
+Whether you have this option depends on your Home Assistant version. If you do not see it in either menu, Linus still follows the order in which Home Assistant lists your areas and floors.
 
-Linus Dashboard will immediately respect your custom order. No additional configuration needed!
+#### Reload Linus Dashboard
 
-### Sorting Priority
+Linus Dashboard reads the order when it loads: your changes appear the next time the dashboard is reloaded. Refresh the page in your browser. No additional configuration needed!
 
-Linus Dashboard uses a smart sorting system that works across all Home Assistant versions:
+### Sorting Order
 
-#### For Areas
-
-1. **Manual order** (if set in HA 2025.1+)
-2. **Alphabetical** (fallback for older versions or areas without custom order)
-
-#### For Floors
-
-1. **Manual order** (if set in HA 2025.1+)
-2. **Numeric level** (traditional: basement=-1, ground=0, first=1, etc.)
-3. **Alphabetical** (final fallback)
-
-This multi-level approach ensures:
-- ✅ Manual ordering is respected when set
-- ✅ Backward compatibility with older HA versions
-- ✅ Consistent behavior when mixing ordered and unordered items
+- **Areas** and **floors** both follow the Home Assistant order. Linus does not sort them by name or by floor level.
+- Devices with no area are grouped in an unassigned area, and areas with no floor in an unassigned floor. Both always come last.
 
 ### Use Cases
 
 #### Prioritize Frequently Used Areas
-Put your living room, kitchen, and bedroom at the top, even though they might come later alphabetically.
+Put your living room, kitchen, and bedroom at the top.
 
 #### Custom Floor Navigation
-Have a basement, ground floor, and attic? Order them however makes sense for your home, regardless of numeric levels.
+Have a basement, ground floor, and attic? Order them however makes sense for your home, regardless of their level.
 
 #### Guest vs. Private Spaces
-Organize areas by privacy level or access frequency rather than alphabetical order.
+Organize areas by privacy level or access frequency.
 
 #### Seasonal Adjustments
 Reorder rooms based on seasonal use (e.g., move "Patio" higher in summer).
 
-### Backward Compatibility
+### Home Assistant Versions
 
-Linus Dashboard works seamlessly across Home Assistant versions:
+Linus Dashboard applies the same rule on every Home Assistant version it supports (2025.5.0 or newer):
 
-| HA Version | Area Sorting | Floor Sorting |
-|------------|--------------|---------------|
-| < 2025.1 | Alphabetical | Numeric level → Alphabetical |
-| ≥ 2025.1 without custom order | Alphabetical | Numeric level → Alphabetical |
-| ≥ 2025.1 with custom order | **Manual order** | **Manual order** → Numeric level → Alphabetical |
+| Home Assistant | Area Order | Floor Order |
+|----------------|------------|-------------|
+| With the "Reorder" option | The order you saved | The order you saved |
+| Without the "Reorder" option | The order Home Assistant lists them in | The order Home Assistant lists them in |
 
 ### Tips & Best Practices
 
@@ -98,13 +72,10 @@ Reordering is easy! Experiment to find what works best for your household.
 #### Order Not Updating in Linus?
 - Refresh your browser
 - Check that you saved the order in Home Assistant settings
-- Verify you're running HA 2025.1 or newer for manual ordering
+- Check that your Home Assistant version has the **"Reorder"** option
 
-#### Some Areas Still Alphabetical?
-This is normal! Only areas with a custom order value will be prioritized. Areas without custom order appear alphabetically after ordered areas.
-
-#### Floor Order Seems Wrong?
-Check the numeric level values in Home Assistant. Manual order takes precedence, then numeric level, then alphabetical.
+#### An Area or Floor Is Always Last?
+This is the unassigned area or floor. Assign an area to your devices, and a floor to your areas, in Home Assistant.
 
 ---
 
@@ -112,84 +83,58 @@ Check the numeric level values in Home Assistant. Manual order takes precedence,
 
 ### Aperçu
 
-À partir de **Home Assistant 2025.1**, vous pouvez réorganiser manuellement les zones et étages par glisser-déposer. Linus Dashboard supporte pleinement cette fonctionnalité tout en maintenant une compatibilité totale avec les versions antérieures.
-
-### Qu'est-ce qui a changé ?
-
-Auparavant :
-- Les **zones** étaient triées par ordre alphabétique
-- Les **étages** étaient triés par niveau numérique (sous-sol=-1, rez-de-chaussée=0, premier=1, etc.)
-
-Maintenant avec HA 2025.1+ :
-- **Glissez-déposez** pour réorganiser les zones et étages
-- **Priorisez** vos pièces les plus utilisées
-- **Personnalisez** l'ordre des étages indépendamment du niveau numérique
-- **Personnalisez** la navigation selon votre disposition spécifique
+Linus Dashboard affiche vos pièces et vos étages dans l'ordre où Home Assistant les liste. Quand vous les réorganisez dans Home Assistant, Linus suit votre ordre.
 
 ### Comment utiliser
 
 #### Réorganiser dans Home Assistant
 
-1. Allez dans **Paramètres > Zones, étiquettes et zones** dans Home Assistant
-2. Cliquez sur **"Réorganiser les étages et les zones"**
-3. **Glissez-déposez** pour arranger dans votre ordre préféré
-4. **Enregistrez** vos modifications
+1. Allez dans **Paramètres > Pièces, étiquettes et zones** dans Home Assistant
+2. Ouvrez le menu **⋮** à côté d'un étage, ou à côté de la liste des pièces si vous n'avez pas d'étage, et sélectionnez **« Réorganiser »**. Sur certaines versions, ce menu est en haut à droite de la page et le nom de l'option mentionne aussi les étages et les pièces
+3. Dans la fenêtre qui s'ouvre, **glissez-déposez** les étages et les pièces par leur poignée
+4. Sélectionnez **« Enregistrer »**
 
-#### Linus Dashboard se met à jour automatiquement
+La présence de cette option dépend de votre version de Home Assistant. Si vous ne la voyez dans aucun de ces menus, Linus suit quand même l'ordre dans lequel Home Assistant liste vos pièces et vos étages.
 
-Linus Dashboard respectera immédiatement votre ordre personnalisé. Aucune configuration supplémentaire nécessaire !
+#### Recharger Linus Dashboard
 
-### Priorité de tri
+Linus Dashboard lit l'ordre à son chargement : vos changements apparaissent au rechargement du tableau de bord. Rafraîchissez la page dans votre navigateur. Aucune configuration supplémentaire nécessaire !
 
-Linus Dashboard utilise un système de tri intelligent qui fonctionne sur toutes les versions de Home Assistant :
+### Ordre de tri
 
-#### Pour les zones
-
-1. **Ordre manuel** (si défini dans HA 2025.1+)
-2. **Alphabétique** (repli pour les versions antérieures ou zones sans ordre personnalisé)
-
-#### Pour les étages
-
-1. **Ordre manuel** (si défini dans HA 2025.1+)
-2. **Niveau numérique** (traditionnel : sous-sol=-1, rez-de-chaussée=0, premier=1, etc.)
-3. **Alphabétique** (repli final)
-
-Cette approche multi-niveaux garantit :
-- ✅ L'ordre manuel est respecté quand défini
-- ✅ Compatibilité avec les anciennes versions HA
-- ✅ Comportement cohérent en mélangeant éléments ordonnés et non ordonnés
+- Les **pièces** et les **étages** suivent l'ordre de Home Assistant. Linus ne les trie ni par nom ni par niveau d'étage.
+- Les appareils sans pièce sont regroupés dans une pièce non assignée, et les pièces sans étage dans un étage non assigné. Les deux passent toujours en dernier.
 
 ### Cas d'usage
 
-#### Prioriser les zones fréquemment utilisées
-Placez votre salon, cuisine et chambre en haut, même si elles viennent plus tard alphabétiquement.
+#### Prioriser les pièces fréquemment utilisées
+Placez votre salon, cuisine et chambre en haut.
 
 #### Navigation d'étages personnalisée
-Vous avez un sous-sol, rez-de-chaussée et grenier ? Organisez-les comme bon vous semble, indépendamment des niveaux numériques.
+Vous avez un sous-sol, rez-de-chaussée et grenier ? Organisez-les comme bon vous semble, indépendamment de leur niveau.
 
 #### Espaces invités vs. privés
-Organisez les zones par niveau de confidentialité ou fréquence d'accès plutôt que par ordre alphabétique.
+Organisez les pièces par niveau de confidentialité ou fréquence d'accès.
 
 #### Ajustements saisonniers
 Réorganisez les pièces selon l'usage saisonnier (ex: montez "Terrasse" en été).
 
-### Compatibilité ascendante
+### Versions de Home Assistant
 
-Linus Dashboard fonctionne parfaitement sur toutes les versions de Home Assistant :
+Linus Dashboard applique la même règle sur toutes les versions de Home Assistant prises en charge (2025.5.0 ou plus récente) :
 
-| Version HA | Tri des zones | Tri des étages |
-|------------|---------------|----------------|
-| < 2025.1 | Alphabétique | Niveau numérique → Alphabétique |
-| ≥ 2025.1 sans ordre personnalisé | Alphabétique | Niveau numérique → Alphabétique |
-| ≥ 2025.1 avec ordre personnalisé | **Ordre manuel** | **Ordre manuel** → Niveau numérique → Alphabétique |
+| Home Assistant | Ordre des pièces | Ordre des étages |
+|----------------|------------------|------------------|
+| Avec l'option « Réorganiser » | L'ordre que vous avez enregistré | L'ordre que vous avez enregistré |
+| Sans l'option « Réorganiser » | L'ordre dans lequel Home Assistant les liste | L'ordre dans lequel Home Assistant les liste |
 
 ### Conseils & Bonnes pratiques
 
 #### Commencez par vos espaces les plus utilisés
-Placez les zones que vous consultez le plus fréquemment en haut de votre navigation.
+Placez les pièces que vous consultez le plus fréquemment en haut de votre navigation.
 
-#### Regroupez les zones liées
-Placez les zones fonctionnellement liées ensemble (ex: toutes les chambres ensemble).
+#### Regroupez les pièces liées
+Placez les pièces fonctionnellement liées ensemble (ex: toutes les chambres ensemble).
 
 #### Pensez à la navigation mobile
 Rappelez-vous que votre ordre affecte la navigation sur mobile avec un espace d'écran limité.
@@ -202,10 +147,7 @@ La réorganisation est facile ! Expérimentez pour trouver ce qui fonctionne le 
 #### L'ordre ne se met pas à jour dans Linus ?
 - Rafraîchissez votre navigateur
 - Vérifiez que vous avez enregistré l'ordre dans les paramètres Home Assistant
-- Vérifiez que vous utilisez HA 2025.1 ou plus récent pour l'ordre manuel
+- Vérifiez que votre version de Home Assistant propose l'option **« Réorganiser »**
 
-#### Certaines zones restent alphabétiques ?
-C'est normal ! Seules les zones avec une valeur d'ordre personnalisé seront priorisées. Les zones sans ordre personnalisé apparaissent alphabétiquement après les zones ordonnées.
-
-#### L'ordre des étages semble incorrect ?
-Vérifiez les valeurs de niveau numérique dans Home Assistant. L'ordre manuel a priorité, puis le niveau numérique, puis l'ordre alphabétique.
+#### Une pièce ou un étage reste toujours en dernier ?
+C'est la pièce ou l'étage non assigné. Attribuez une pièce à vos appareils, et un étage à vos pièces, dans Home Assistant.

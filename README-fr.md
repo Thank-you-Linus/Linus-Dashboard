@@ -258,12 +258,12 @@ Après l’installation, suivez ces étapes :
 
 **Q: Mes appareils ne s'affichent pas**
 
-- ✅ Vérifiez que l'appareil est assigné à une zone (Paramètres → Zones)
+- ✅ Vérifiez que l'appareil est assigné à une pièce (Paramètres → Pièces, étiquettes et zones)
 - ✅ Vérifiez que l'appareil n'est pas dans les domaines exclus (Paramètres → Configuration Linus Dashboard)
-- ✅ Certaines entités sont intentionnellement cachées (non disponibles, entités de configuration)
+- ✅ Les entités indisponibles restent visibles et passent en dernier. La vue des entités indisponibles regroupe celles des cartes de pièce, sauf les entités de configuration
 
 **Q: Comment réorganiser mes pièces ?**
-Avec Home Assistant 2025.1+, vous pouvez glisser-déposer les pièces directement dans les paramètres HA (Paramètres → Pièces, étiquettes et zones). Linus respecte automatiquement votre ordre manuel.
+Si votre version de Home Assistant propose l'option « Réorganiser », glissez-déposez les pièces dans les paramètres HA (Paramètres → Pièces, étiquettes et zones). Linus suit l'ordre de Home Assistant au rechargement du tableau de bord.
 [En savoir plus →](docs/MANUAL_ORDERING.md)
 
 ### Fonctionnalités & Compatibilité

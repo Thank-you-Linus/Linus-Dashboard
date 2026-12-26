@@ -93,7 +93,7 @@ Try to match your custom dashboard's theme and card styles with Linus for a cohe
 - Reconfigure Linus Dashboard integration to refresh the list
 
 #### Changes Not Reflected?
-- Custom dashboard edits appear immediately
+- Custom dashboard edits appear the next time Linus Dashboard is reloaded
 - If you add/remove views, reconfigure the integration
 
 #### Views in Wrong Order?
@@ -172,7 +172,7 @@ Sélectionnez simplement celles que vous souhaitez intégrer, et elles apparaît
 ### Conseils & Bonnes pratiques
 
 #### Gardez Linus pour l'organisation automatique
-Laissez Linus gérer vos zones, pièces et appareils automatiquement. Utilisez les tableaux de bord intégrés uniquement pour des vues spécifiques nécessitant des dispositions personnalisées.
+Laissez Linus gérer vos pièces et appareils automatiquement. Utilisez les tableaux de bord intégrés uniquement pour des vues spécifiques nécessitant des dispositions personnalisées.
 
 #### Utilisez des noms descriptifs
 Donnez à vos tableaux de bord personnalisés des noms clairs pour qu'ils soient faciles à identifier dans l'interface Linus.
@@ -191,7 +191,7 @@ Essayez de faire correspondre le thème et les styles de cartes de votre tableau
 - Reconfigurez l'intégration Linus Dashboard pour rafraîchir la liste
 
 #### Les modifications ne sont pas reflétées ?
-- Les modifications de tableau de bord personnalisé apparaissent immédiatement
+- Les modifications de tableau de bord personnalisé apparaissent au rechargement de Linus Dashboard
 - Si vous ajoutez/supprimez des vues, reconfigurez l'intégration
 
 #### Les vues sont dans le mauvais ordre ?

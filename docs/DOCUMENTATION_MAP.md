@@ -96,7 +96,7 @@
 | **[Activity Detection](ACTIVITY_DETECTION.md)**                       | Automatic sensor detection & troubleshooting | Users      | ⭐ Core Feature |
 | [Embedded Dashboards](EMBEDDED_DASHBOARDS.md)                         | Integrate custom Lovelace dashboards         | Users      | ⭐ Popular     |
 | [Switching to Linus Dashboard](SWITCHING_TO_LINUS.md)                 | What you keep, what to check, how to go back | Users      | 🔄 Switching   |
-| [Manual Ordering](MANUAL_ORDERING.md)                                 | HA 2025.1+ room ordering                     | Users      | 📖 HA 2025.1+  |
+| [Manual Ordering](MANUAL_ORDERING.md)                                 | Room and floor ordering                      | Users      | 📖 Ordering    |
 | [Area Specific Entities](AREA_SPECIFIC_ENTITIES.md)                   | Temperature/humidity per area                | Users/Devs | 📖 Advanced    |
 
 ### 🤖 AI & Automation
@@ -151,7 +151,7 @@ linus-dashboard/
 │   ├── EMBEDDED_DASHBOARDS.md          # Custom dashboards integration
 │   ├── SWITCHING_TO_LINUS.md           # Coming from another dashboard (EN)
 │   ├── SWITCHING_TO_LINUS-fr.md        # Coming from another dashboard (FR)
-│   ├── MANUAL_ORDERING.md              # HA 2025.1+ room ordering
+│   ├── MANUAL_ORDERING.md              # Room and floor ordering
 │   ├── AREA_SPECIFIC_ENTITIES.md       # Temperature/humidity per area
 │   ├── DASHBOARD_ENHANCEMENTS.md       # Feature architecture
 │   ├── DOCUMENTATION_MAP.md            # This file (NEW)

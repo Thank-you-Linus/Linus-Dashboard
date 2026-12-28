@@ -27,6 +27,7 @@ only applies at that level.
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import ATTR_ENTITY_ID, STATE_UNAVAILABLE
@@ -51,7 +52,13 @@ from .aggregate import (
     resolve_active_states,
 )
 from .const import (
+    CONF_GROUP_SCOPES,
+    CONF_SKIP_SINGLE_MEMBER_GROUPS,
     DOMAIN,
+    GROUP_SCOPE_AREA,
+    GROUP_SCOPE_FLOOR,
+    GROUP_SCOPE_GLOBAL,
+    GROUP_SCOPES,
     get_area_device_info,
     get_floor_device_info,
     get_global_device_info,
@@ -150,6 +157,103 @@ def _resolve_entity_area_id(
         if device:
             return device.area_id
     return None
+
+
+@dataclass(frozen=True)
+class GroupScopeConfig:
+    """
+    Which levels one kind of group is built at, read from the options.
+
+    `scopes`: the levels (area, floor, global) the user kept for this kind.
+    `skip_single_member`: also skip a group that would have a single member,
+    a plain duplicate of that member (a room with one thermostat).
+    """
+
+    scopes: frozenset[str] = frozenset(GROUP_SCOPES)
+    skip_single_member: bool = False
+
+    @classmethod
+    def from_config_entry(
+        cls, config_entry: ConfigEntry, kind: str
+    ) -> "GroupScopeConfig":
+        """Read `kind`'s levels; a kind the options never mention keeps all."""
+        options = config_entry.options
+        group_scopes = options.get(CONF_GROUP_SCOPES) or {}
+        scopes = group_scopes.get(kind)
+        if scopes is None:
+            scopes = GROUP_SCOPES
+        skipped = options.get(CONF_SKIP_SINGLE_MEMBER_GROUPS) or []
+        return cls(
+            scopes=frozenset(scopes) & frozenset(GROUP_SCOPES),
+            skip_single_member=kind in skipped,
+        )
+
+    def wants(self, scope: str, member_ids: list[str]) -> bool:
+        """Whether a group at `scope` with these members is built."""
+        if scope not in self.scopes or not member_ids:
+            return False
+        return not (self.skip_single_member and len(member_ids) < 2)
+
+
+def build_scoped_groups(
+    scope_config: GroupScopeConfig,
+    area_members: dict[str, list[str]],
+    floor_areas: dict[str, list[str]],
+    *,
+    make_area: Callable[[str, list[str]], Any],
+    make_floor: Callable[[str, list[str]], Any],
+    make_global: Callable[[list[str]], Any],
+) -> list:
+    """
+    Build the area > floor > global hierarchy of one kind of group.
+
+    `area_members`: area_id -> raw member entity_ids. `floor_areas`: floor_id
+    -> area_ids on that floor. Each `make_*` builds (or reuses) one group and
+    returns it; this function only decides which groups exist and who their
+    members are.
+
+    A level that is not built hands its members up to the next one: with the
+    area groups off, a floor group contains the raw entities of its areas;
+    with the floor groups off too, the global group contains them all. The
+    same holds for a group skipped for having a single member. With every
+    level on, floor groups contain the area groups and the global group the
+    floor groups, as always. As before, the global group only covers areas
+    that are on a floor.
+    """
+    entities: list = []
+
+    # area_id -> what stands for that area one level up
+    area_level: dict[str, list[str]] = {}
+    for area_id, member_ids in area_members.items():
+        if not member_ids:
+            continue
+        if scope_config.wants(GROUP_SCOPE_AREA, member_ids):
+            entity = make_area(area_id, list(member_ids))
+            entities.append(entity)
+            area_level[area_id] = [entity.entity_id]
+        else:
+            area_level[area_id] = list(member_ids)
+
+    global_members: list[str] = []
+    for floor_id, areas_on_floor in floor_areas.items():
+        member_ids = [
+            entity_id
+            for area_id in areas_on_floor
+            for entity_id in area_level.get(area_id, [])
+        ]
+        if not member_ids:
+            continue
+        if scope_config.wants(GROUP_SCOPE_FLOOR, member_ids):
+            entity = make_floor(floor_id, member_ids)
+            entities.append(entity)
+            global_members.append(entity.entity_id)
+        else:
+            global_members.extend(member_ids)
+
+    if scope_config.wants(GROUP_SCOPE_GLOBAL, global_members):
+        entities.append(make_global(global_members))
+
+    return entities
 
 
 def domain_is_excluded(domain: str, exclusions: ExclusionConfig) -> bool:
@@ -591,7 +695,8 @@ async def build_nested_domain_groups(
     member_entity_ids)` must construct and return one group entity; this
     function only handles scanning, exclusion, and nesting — not the
     domain-specific control behavior (turn_on/turn_off/...), which stays in
-    each platform's entity class.
+    each platform's entity class. The levels built follow the `domain` kind
+    of the group scope options (see build_scoped_groups).
     """
     if domain_is_excluded(domain, exclusions):
         return []
@@ -600,60 +705,50 @@ async def build_nested_domain_groups(
         hass, domain=domain, device_class=None, exclusions=exclusions
     )
     entry_id = config_entry.entry_id
-    entities: list = []
-    area_group_ids: dict[str, str] = {}
 
-    for area_id, member_ids in scoped.area_entities.items():
-        if not member_ids:
-            continue
+    def make_area(area_id: str, member_ids: list[str]):
         area_device_info = get_area_device_info(
             entry_id, area_id, scoped.area_names[area_id]
         )
         ensure_area_device_placed(hass, entry_id, area_id, area_device_info)
-        unique_id = f"{unique_id_prefix}_area_{area_id}"
-        entity = entity_factory(
+        return entity_factory(
             hass,
-            unique_id,
+            f"{unique_id_prefix}_area_{area_id}",
             translation_key,
             {"name": scoped.area_names[area_id]},
             area_device_info,
             member_ids,
         )
-        entities.append(entity)
-        area_group_ids[area_id] = entity.entity_id
 
-    floor_group_ids: list[str] = []
-    for floor_id, areas_on_floor in scoped.floor_areas.items():
-        member_ids = [area_group_ids[a] for a in areas_on_floor if a in area_group_ids]
-        if not member_ids:
-            continue
-        unique_id = f"{unique_id_prefix}_floor_{floor_id}"
-        entity = entity_factory(
+    def make_floor(floor_id: str, member_ids: list[str]):
+        floor_name = scoped.floor_names.get(floor_id, floor_id)
+        return entity_factory(
             hass,
-            unique_id,
+            f"{unique_id_prefix}_floor_{floor_id}",
             translation_key,
-            {"name": scoped.floor_names.get(floor_id, floor_id)},
-            get_floor_device_info(
-                entry_id, floor_id, scoped.floor_names.get(floor_id, floor_id)
-            ),
+            {"name": floor_name},
+            get_floor_device_info(entry_id, floor_id, floor_name),
             member_ids,
         )
-        entities.append(entity)
-        floor_group_ids.append(entity.entity_id)
 
-    if floor_group_ids:
-        unique_id = f"{unique_id_prefix}_global"
-        entity = entity_factory(
+    def make_global(member_ids: list[str]):
+        return entity_factory(
             hass,
-            unique_id,
+            f"{unique_id_prefix}_global",
             translation_key_global,
             None,
             get_global_device_info(entry_id),
-            floor_group_ids,
+            member_ids,
         )
-        entities.append(entity)
 
-    return entities
+    return build_scoped_groups(
+        GroupScopeConfig.from_config_entry(config_entry, domain),
+        scoped.area_entities,
+        scoped.floor_areas,
+        make_area=make_area,
+        make_floor=make_floor,
+        make_global=make_global,
+    )
 
 
 def discover_device_classes(
@@ -716,71 +811,71 @@ async def build_nested_device_class_groups(
     HA falls back to its own core per-device_class entity name combined
     with the device's own name — see binary_sensor.py's
     BinarySensorDeviceClassGroup for why that's preferred over a hand-
-    rolled placeholder string.
+    rolled placeholder string. The levels built follow the `domain` kind of
+    the group scope options (see build_scoped_groups).
     """
     entry_id = config_entry.entry_id
+    scope_config = GroupScopeConfig.from_config_entry(config_entry, domain)
     entities: list = []
 
     for device_class in discover_device_classes(hass, domain, exclusions):
         scoped = scan_domain_members(
             hass, domain=domain, device_class=device_class, exclusions=exclusions
         )
-        area_group_ids: dict[str, str] = {}
 
-        for area_id, member_ids in scoped.area_entities.items():
-            if not member_ids:
-                continue
+        def make_area(
+            area_id: str, member_ids: list[str], *, scoped=scoped, dc=device_class
+        ):
             area_device_info = get_area_device_info(
                 entry_id, area_id, scoped.area_names[area_id]
             )
             ensure_area_device_placed(hass, entry_id, area_id, area_device_info)
-            unique_id = f"{unique_id_prefix}_{device_class}_area_{area_id}"
-            entity = entity_factory(
+            return entity_factory(
                 hass,
-                unique_id,
+                f"{unique_id_prefix}_{dc}_area_{area_id}",
                 None,
                 None,
                 area_device_info,
                 member_ids,
-                device_class,
+                dc,
             )
-            entities.append(entity)
-            area_group_ids[area_id] = entity.entity_id
 
-        floor_group_ids: list[str] = []
-        for floor_id, areas_on_floor in scoped.floor_areas.items():
-            member_ids = [
-                area_group_ids[a] for a in areas_on_floor if a in area_group_ids
-            ]
-            if not member_ids:
-                continue
-            unique_id = f"{unique_id_prefix}_{device_class}_floor_{floor_id}"
-            entity = entity_factory(
+        def make_floor(
+            floor_id: str, member_ids: list[str], *, scoped=scoped, dc=device_class
+        ):
+            return entity_factory(
                 hass,
-                unique_id,
+                f"{unique_id_prefix}_{dc}_floor_{floor_id}",
                 None,
                 None,
                 get_floor_device_info(
                     entry_id, floor_id, scoped.floor_names.get(floor_id, floor_id)
                 ),
                 member_ids,
-                device_class,
+                dc,
             )
-            entities.append(entity)
-            floor_group_ids.append(entity.entity_id)
 
-        if floor_group_ids:
-            unique_id = f"{unique_id_prefix}_{device_class}_global"
-            entity = entity_factory(
+        def make_global(member_ids: list[str], *, dc=device_class):
+            return entity_factory(
                 hass,
-                unique_id,
+                f"{unique_id_prefix}_{dc}_global",
                 None,
                 None,
                 get_global_device_info(entry_id),
-                floor_group_ids,
-                device_class,
+                member_ids,
+                dc,
             )
-            entities.append(entity)
+
+        entities.extend(
+            build_scoped_groups(
+                scope_config,
+                scoped.area_entities,
+                scoped.floor_areas,
+                make_area=make_area,
+                make_floor=make_floor,
+                make_global=make_global,
+            )
+        )
 
     return entities
 

@@ -33,7 +33,7 @@ def make_sensor(mock_hass, tracked_entity_ids, nested=False):
         translation_placeholders={"name": "Test"},
         device_info={},
         tracked_entity_ids=tracked_entity_ids,
-        nested=nested,
+        nested_entity_ids=tracked_entity_ids if nested else (),
     )
 
 

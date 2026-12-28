@@ -61,9 +61,9 @@ Keep your energy dashboard, camera views, or any custom view alongside Linus's a
 
 [📖 Complete guide](EMBEDDED_DASHBOARDS.md)
 
-### Reorder Rooms (HA 2025.1+)
+### Reorder Rooms
 
-Drag & drop rooms in Home Assistant settings to prioritize your most-used spaces.
+Drag & drop rooms in Home Assistant settings, if your version has the option, to prioritize your most-used spaces.
 
 [📖 Learn more](MANUAL_ORDERING.md)
 
@@ -91,9 +91,9 @@ Understand room occupancy and activity with automatic sensor detection.
 
 ### My devices aren't showing up
 
-- Ensure devices are assigned to an area (Settings → Areas)
+- Ensure devices are assigned to an area (Settings → Areas, labels & zones)
 - Check excluded domains in Linus Dashboard configuration
-- Some entities are intentionally hidden (unavailable, configuration entities)
+- Unavailable entities stay visible and are listed last. The Unavailable view gathers those shown on room cards, except configuration entities
 
 ### I see a timeout or red error
 
@@ -167,9 +167,9 @@ Gardez votre tableau de bord énergie, vues caméras, ou toute vue personnalisé
 
 [📖 Guide complet](EMBEDDED_DASHBOARDS.md)
 
-### Réorganiser les Pièces (HA 2025.1+)
+### Réorganiser les Pièces
 
-Glissez-déposez les pièces dans les paramètres Home Assistant pour prioriser vos espaces les plus utilisés.
+Glissez-déposez les pièces dans les paramètres Home Assistant, si votre version propose l'option, pour prioriser vos espaces les plus utilisés.
 
 [📖 En savoir plus](MANUAL_ORDERING.md)
 
@@ -191,9 +191,9 @@ Ajoutez la détection d'activité par IA et l'automatisation avancée.
 
 ### Mes appareils ne s'affichent pas
 
-- Assurez-vous que les appareils sont assignés à une zone (Paramètres → Zones)
+- Assurez-vous que les appareils sont assignés à une pièce (Paramètres → Pièces, étiquettes et zones)
 - Vérifiez les domaines exclus dans la configuration Linus Dashboard
-- Certaines entités sont intentionnellement cachées (non disponibles, entités de configuration)
+- Les entités indisponibles restent visibles et passent en dernier. La vue des entités indisponibles regroupe celles des cartes de pièce, sauf les entités de configuration
 
 ### Je vois une erreur timeout ou rouge
 

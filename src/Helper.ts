@@ -305,10 +305,8 @@ class Helper {
   /**
    * Get the entities from Home Assistant's floor registry.
    *
-   * Sorting priority:
-   * 1. Manual order (HA 2025.1+) - if both areas have 'order' property
-   * 2. Areas with order come before areas without order
-   * 3. Alphabetical by name (fallback for backward compatibility)
+   * Home Assistant registry order: `order` is the index in the registry list (see initialize()).
+   * Only the synthetic unassigned area has no order, and it comes last.
    *
    * @returns {StrategyArea[]}
    * @static
@@ -502,11 +500,8 @@ class Helper {
   /**
    * Get the entities from Home Assistant's floor registry.
    *
-   * Sorting priority:
-   * 1. Manual order (HA 2025.1+) - if both floors have 'order' property
-   * 2. Floors with order come before floors without order
-   * 3. Numeric level (legacy behavior for backward compatibility)
-   * 4. Alphabetical by name (final fallback)
+   * Home Assistant registry order: `order` is the index in the registry list (see initialize()).
+   * Only the synthetic unassigned floor has no order, and it comes last.
    *
    * @returns {StrategyFloor[]}
    * @static
@@ -727,8 +722,8 @@ class Helper {
     const [entities, devices, areas, floors, labelsList, entity_component_icons, services_icons, linus_dashboard_config] = homeAssistantRegistries as [any[], any[], any[], any[], any[], { resources: any }, { resources: any }, LinusDashboardConfig];
 
     // Preserve HA ordering: the array index returned by config/area_registry/list and
-    // config/floor_registry/list reflects the user-defined order (drag & drop in HA Settings).
-    // Assign it to the `order` field so the existing sort logic uses it correctly.
+    // config/floor_registry/list is the order Home Assistant shows, the user's own order included.
+    // Assign it to the `order` field of every area and floor: the sorts below rely on it.
     areas.forEach((area: any, index: number) => {
       area.order = index;
     });
@@ -1023,13 +1018,13 @@ class Helper {
         ...floor,
         areas_slug: areasInFloor
           .sort((a, b) => {
-            // Sort by order property first (if defined), then alphabetically by name
+            // Registry order; only the synthetic unassigned area has no order and comes last
             if (a.order !== undefined && b.order !== undefined) {
               return a.order - b.order;
             }
             if (a.order !== undefined) return -1;  // a has order, b doesn't → a comes first
             if (b.order !== undefined) return 1;   // b has order, a doesn't → b comes first
-            return a.name.localeCompare(b.name);   // Neither has order → alphabetical
+            return a.name.localeCompare(b.name);   // Never two real areas: they all have an order
           })
           .map(area => area.slug),
       };

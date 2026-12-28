@@ -371,7 +371,7 @@ Additional features unlocked:
 
 - [Quick Start Guide](QUICK_START.md) - Get Linus Dashboard running in 5 minutes
 - [Embedded Dashboards](EMBEDDED_DASHBOARDS.md) - Integrate custom Lovelace views
-- [Manual Ordering](MANUAL_ORDERING.md) - HA 2025.1+ room ordering
+- [Manual Ordering](MANUAL_ORDERING.md) - Room and floor ordering
 - [Main README](../README.md) - Full project documentation
 
 ---

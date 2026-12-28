@@ -122,7 +122,7 @@ linus-dashboard/
 └── docs/                               # Documentation
     ├── QUICK_START.md                  # 5-minute user guide
     ├── EMBEDDED_DASHBOARDS.md          # Custom dashboard integration
-    ├── MANUAL_ORDERING.md              # HA 2025.1+ room ordering
+    ├── MANUAL_ORDERING.md              # Room and floor ordering
     └── development/                    # Developer docs
         ├── ARCHITECTURE_OVERVIEW.md    # This file
         └── CHIP_SYSTEM_ARCHITECTURE.md # Detailed chip system docs
@@ -279,7 +279,7 @@ For detailed architecture of specific subsystems:
 
 ### Features
 - **[Embedded Dashboards](../EMBEDDED_DASHBOARDS.md)** - How to integrate custom Lovelace dashboards
-- **[Manual Ordering](../MANUAL_ORDERING.md)** - HA 2025.1+ drag & drop room ordering (Linus respects it automatically)
+- **[Manual Ordering](../MANUAL_ORDERING.md)** - Room and floor ordering (Linus follows the Home Assistant order)
 - **[Area Specific Entities](../AREA_SPECIFIC_ENTITIES.md)** - Temperature/humidity per area
 
 ### Development

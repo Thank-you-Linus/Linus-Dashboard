@@ -1,1 +1,0 @@
-../../../sapiens/commands/quality-check.md

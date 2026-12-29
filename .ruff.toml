@@ -7,8 +7,7 @@ target-version = "py312"
 preview = true
 docstring-code-format = true
 quote-style = "double"
-# Ruff 0.16+ formats Python blocks in Markdown by default: documentation stays as written,
-# and .sapiens/command/sapiens-*.md are dangling symlinks the formatter cannot read.
+# Ruff 0.16+ formats Python blocks in Markdown by default: documentation stays as written.
 exclude = ["*.md"]
 
 [lint]

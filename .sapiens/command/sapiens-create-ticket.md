@@ -1,1 +1,0 @@
-../../../sapiens/commands/create-ticket.md

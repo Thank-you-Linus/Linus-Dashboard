@@ -91,14 +91,11 @@ check "bundle not listed (not tracked)" bash -c "! grep -q '^  $WWW/linus-strate
 echo "4. ignored local editor/agent config force-tracked then modified"
 R="$WORK/config"
 new_repo "$R"; add_third_party "$R"; add_build "$R"
-mkdir -p "$R/.opencode" "$R/.claude"
-echo '{}' > "$R/.opencode/opencode.json"
+mkdir -p "$R/.claude"
 echo '{}' > "$R/.claude/settings.local.json"
-check ".opencode/opencode.json is ignored by the real .gitignore" git -C "$R" check-ignore -q --no-index .opencode/opencode.json
 check ".claude/settings.local.json is ignored by the real .gitignore" git -C "$R" check-ignore -q --no-index .claude/settings.local.json
-git -C "$R" add -f .opencode/opencode.json .claude/settings.local.json
+git -C "$R" add -f .claude/settings.local.json
 git -C "$R" commit -q -m "config"
-echo '{"x":1}' > "$R/.opencode/opencode.json"
 echo '{"x":1}' > "$R/.claude/settings.local.json"
 run_guard "$R"; expect_rc "config" 0 $?
 

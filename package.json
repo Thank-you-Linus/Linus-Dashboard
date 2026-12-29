@@ -1,6 +1,6 @@
 {
   "name": "hearth",
-  "version": "2.0.2-beta.1",
+  "version": "0.0.0",
   "type": "module",
   "description": "An automatic, room-first Home Assistant dashboard.",
   "keywords": [
@@ -73,14 +73,6 @@
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
-    "test:watch": "vitest --watch",
-    "test:smoke": "bash scripts/smoke-tests.sh",
-    "test:ci": "bash scripts/ci-local.sh",
-    "test:release": "bash tests/release/generate-changelog.test.sh && bash tests/release/stable-announcement.test.sh && bash tests/release/release-writing.test.sh",
-    "release:check": "bash scripts/check-release-ready.sh",
-    "release:changelog": "bash scripts/generate-changelog.sh",
-    "release:notes": "bash scripts/generate-release-notes.sh",
-    "forums:open": "bash scripts/open-forums.sh",
-    "update:ha": "bash scripts/update-ha-version.sh"
+    "test:watch": "vitest --watch"
   }
 }

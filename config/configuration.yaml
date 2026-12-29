@@ -1,15 +1,15 @@
-# Configuration manuelle au lieu de default_config pour éviter go2rtc
+# Integrations are listed by hand instead of default_config, to leave out go2rtc.
 # https://www.home-assistant.io/integrations/homeassistant/
 homeassistant:
   debug: true
   packages: !include_dir_named packages
 
-# Composants essentiels (remplace default_config sans go2rtc)
+# What default_config would load, minus go2rtc
 # automation: !include automations.yaml
 # script: !include scripts.yaml
 scene: !include scenes.yaml
 
-# Intégrations de base
+# Core integrations
 frontend:
 config:
 http:
@@ -45,15 +45,11 @@ tag:
 timer:
 zeroconf:
 
-# Configuration démo désactivée pour éviter les erreurs d'image_processing
-# demo:
-
 # https://www.home-assistant.io/integrations/logger/
 logger:
   default: info
   logs:
     custom_components.hearth: debug
-    # Réduire les erreurs de image_processing
     homeassistant.components.image_processing: warning
     # homeassistant.helpers.translation: debug
 
@@ -73,10 +69,3 @@ alarm_control_panel:
     armed_home:
       arming_time: 0
       delay_time: 0
-
-# L'ancien bloc media_player_template a été retiré : composant custom non
-# installé (Integration 'media_player_template' not found au démarrage),
-# et de toute façon obsolète depuis que config/packages/fake_house.yaml
-# fournit ses propres media_player natifs (platform: universal, ex.
-# media_player.tv_salon) — sa cible switch.decorative_lights n'existe même
-# plus.

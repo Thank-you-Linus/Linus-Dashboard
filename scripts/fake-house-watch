@@ -23,9 +23,9 @@ echo "[fake-house-watch] waiting for HA at $HA_URL (up to ${MAX_WAIT}s)..."
 while [ "$elapsed" -lt "$MAX_WAIT" ]; do
   if curl -sf "$HA_URL/api/onboarding" >/dev/null 2>&1; then
     echo "[fake-house-watch] HA is up — bootstrapping account/token and provisioning the fake house..."
-    if HA_URL="$HA_URL" ./ha-env/bin/python config/bootstrap_ha_onboarding.py \
+    if HA_URL="$HA_URL" ./.venv/bin/python config/bootstrap_ha_onboarding.py \
       && set -a && . ./.env && set +a \
-      && HA_URL="$HA_URL" ./ha-env/bin/python config/setup_fake_house_full.py; then
+      && HA_URL="$HA_URL" ./.venv/bin/python config/setup_fake_house_full.py; then
       echo "[fake-house-watch] done."
       exit 0
     fi

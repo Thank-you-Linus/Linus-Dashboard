@@ -1,77 +1,70 @@
-# Hearth - Minimal Development Commands
+# Hearth development commands. Run `make` to list them.
 
-.PHONY: help dev build build-watch build-prod clean lint install bootstrap fake-house
+VENV      := .venv
+PY        := $(VENV)/bin/python
+INT_VENV  := .venv-integration
+# Exports the variables in .env, if there is one.
+LOAD_ENV  := set -a; [ ! -f .env ] || . ./.env; set +a;
+# Keep in step with requirements.txt's homeassistant pin and the CI workflow.
+PHCC      := pytest-homeassistant-custom-component==0.13.321
 
-# Default help
-help:
-	@echo "🎯 Hearth Commands"
-	@echo ""
-	@echo "   dev         Start Home Assistant development server"
-	@echo "   build       Build frontend"
-	@echo "   build-watch Build frontend in watch mode"
-	@echo "   build-prod  Build frontend (production)"
-	@echo "   clean       Remove generated files from www/"
-	@echo "   lint        Run linting and formatting"
-	@echo "   install     Install dependencies"
-	@echo "   bootstrap   Create the HA admin account + HA_TOKEN, no browser needed"
-	@echo "   fake-house  Provision the fake house test entities (bootstraps first if needed)"
-	@echo ""
+.DEFAULT_GOAL := help
+.PHONY: help setup dev watch build check lint format test test-python test-frontend \
+        test-integration bootstrap fake-house clean
 
-# Start Home Assistant
-dev:
-	@echo "📄 Loading environment..."
-	@if [ ! -e config/custom_components ]; then \
-		echo "🔗 Linking custom_components into config..."; \
-		ln -s ../custom_components config/custom_components; \
-	else \
-		echo "🔗 config/custom_components already exists, skipping symlink"; \
-	fi
-	@if [ ! -f custom_components/hearth/www/hearth-strategy.js ]; then \
-		echo "📦 No frontend build yet, building..."; \
-		npm run build; \
-	fi
-	@echo "🐍 Activating Python virtual environment..."
-	@echo "🚀 Starting Home Assistant on http://localhost:8123"
-	@. ./.env 2>/dev/null || true; \
-	./ha-env/bin/hass --config ./config
+help: ## List the commands
+	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-17s %s\n", $$1, $$2}'
 
-# Build frontend
-build:
-	npm run build
+setup: ## Install everything: Python venv, Home Assistant, test tools, npm packages
+	@command -v uv >/dev/null || { echo "uv is required: https://docs.astral.sh/uv/"; exit 1; }
+	uv venv --allow-existing -p 3.14 $(VENV)
+	uv pip install --python $(PY) -r requirements.txt -r requirements_test.txt
+	$(PY) scripts/install_component_requirements.py
+	npm ci
+	@test -f .env || cp .env.example .env
 
-build-watch:
+dev: build ## Build the frontend, then run Home Assistant on http://localhost:8123
+	@test -e config/custom_components || ln -s ../custom_components config/custom_components
+	@$(LOAD_ENV) $(VENV)/bin/hass --config ./config
+
+watch: ## Rebuild the frontend on every change (run next to `make dev`)
 	npm run build:dev
 
-build-prod:
-	npm run build:prod
+build: ## Build the frontend into custom_components/hearth/www/
+	npm run build
 
-# Remove generated files from www/ (old chunks pile up across builds)
-clean:
+check: lint test ## Everything CI checks, except the real-Home-Assistant tests
+	npm run type-check
+	npm run build
+
+lint: ## Lint Python and TypeScript, without changing files
+	$(PY) -m ruff check .
+	$(PY) -m ruff format . --check
+	npm run lint:check
+
+format: ## Fix formatting and auto-fixable lint problems
+	$(PY) -m ruff format .
+	$(PY) -m ruff check . --fix
+	npm run lint
+
+test: test-python test-frontend ## Python and frontend unit tests
+
+test-python: ## Python unit tests
+	$(PY) -m pytest tests/python --ignore=tests/python/integration
+
+test-frontend: ## Frontend unit tests (Vitest)
+	npx vitest run
+
+test-integration: ## Python tests against a real Home Assistant, in their own venv
+	uv venv --allow-existing -p 3.14 $(INT_VENV)
+	uv pip install --python $(INT_VENV)/bin/python $(PHCC)
+	$(INT_VENV)/bin/python -m pytest tests/python/integration
+
+bootstrap: ## Create the Home Assistant admin account and an HA_TOKEN in .env
+	@$(LOAD_ENV) $(PY) config/bootstrap_ha_onboarding.py
+
+fake-house: bootstrap ## Add the fake test house (rooms, floors, devices) to the running Home Assistant
+	@$(LOAD_ENV) $(PY) config/setup_fake_house_full.py
+
+clean: ## Delete the frontend build output
 	git clean -fdX custom_components/hearth/www
-
-# Linting
-lint:
-	./ha-env/bin/ruff check . || true
-	./ha-env/bin/ruff format . || true
-	npx eslint src/ --fix || true
-
-# Install dependencies
-install:
-	./ha-env/bin/pip install -r requirements.txt
-	npm install
-
-# Create the HA admin account and a long-lived HA_TOKEN in .env, entirely via
-# the API (same one HA's own onboarding wizard uses) — no browser needed.
-# Safe to re-run: no-ops immediately if .env already has a working HA_TOKEN.
-bootstrap:
-	@set -a; . ./.env 2>/dev/null || true; set +a; \
-	HA_URL=$${HA_URL:-http://localhost:8123} ./ha-env/bin/python config/bootstrap_ha_onboarding.py
-
-# Provision the fake house test entities (areas, floors, random sensors).
-# Bootstraps first if .env has no working HA_TOKEN yet, so this is the one
-# command that takes a fresh `make dev` all the way to a populated fake
-# house — no browser, no manual token creation. Safe to re-run (idempotent).
-fake-house: bootstrap
-	@set -a; . ./.env 2>/dev/null || true; set +a; \
-	HA_URL=$${HA_URL:-http://localhost:8123} ./ha-env/bin/python config/setup_fake_house_full.py
-

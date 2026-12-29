@@ -47,7 +47,7 @@ dmypy.json
 .ha_admin_credentials
 
 # Node.js
-node_modules/
+node_modules
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -68,7 +68,6 @@ config/*
 !config/bootstrap_ha_onboarding.py
 
 # Python virtual environment
-ha-env/
 venv/
 ENV/
 env/

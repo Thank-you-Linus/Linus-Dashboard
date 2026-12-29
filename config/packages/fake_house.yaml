@@ -11,79 +11,79 @@ input_boolean:
   # YAML null/empty-dict when merging config/packages/*.yaml, which was
   # making all 21 of these (and the lights/covers/fans/climate depending on
   # them) never actually get created (unavailable at startup).
-  fake_salon_principal:
+  fake_living_room_main:
     initial: off
-  fake_salon_deco:
+  fake_living_room_decor:
     initial: off
-  fake_salon_lampe:
+  fake_living_room_lamp:
     initial: off
-  fake_chambre:
+  fake_bedroom:
     initial: off
-  fake_chambre_chevet:
+  fake_bedroom_bedside:
     initial: off
-  fake_cuisine:
+  fake_kitchen:
     initial: off
-  fake_cuisine_plan:
+  fake_kitchen_plan:
     initial: off
-  fake_bureau:
+  fake_office:
     initial: off
-  fake_bureau_bureau:
+  fake_office_desk:
     initial: off
-  fake_salle_de_bain:
+  fake_bathroom:
     initial: off
-  fake_entree:
+  fake_hallway:
     initial: off
   # Covers (backing)
-  fake_salon_volet:
+  fake_living_room_shutter:
     initial: off
-  fake_chambre_volet:
+  fake_bedroom_shutter:
     initial: off
-  fake_cuisine_volet:
+  fake_kitchen_shutter:
     initial: off
-  fake_bureau_volet:
+  fake_office_shutter:
     initial: off
   # Covers with a non-shutter device_class — exercises the
   # getDomainTranslationKey device_class label bug (gate/garage were falling
-  # back to the generic "Opening"/"Ouverture" name instead of "Portail"/
+  # back to the generic "Opening" name instead of "Gate"/
   # "Garage").
-  fake_entree_portail:
+  fake_hallway_gate:
     initial: off
-  fake_entree_garage:
+  fake_hallway_garage:
     initial: off
   # Fans (backing)
-  fake_bureau_fan:
+  fake_office_fan:
     initial: off
-  fake_sdb_fan:
+  fake_bathroom_fan:
     initial: off
   # Climate heaters (backing for generic_thermostat)
-  fake_salon_heater:
+  fake_living_room_heater:
     initial: off
-  fake_chambre_heater:
+  fake_bedroom_heater:
     initial: off
   # Switches
-  fake_cuisine_lave_vaisselle:
+  fake_kitchen_dishwasher:
     initial: off
-  fake_cuisine_hotte:
+  fake_kitchen_hood:
     initial: off
 
 input_number:
   # Fan speeds
-  fake_bureau_fan_speed:
+  fake_office_fan_speed:
     min: 0
     max: 100
     step: 25
     initial: 0
-  fake_sdb_fan_speed:
+  fake_bathroom_fan_speed:
     min: 0
     max: 100
     step: 25
     initial: 0
   # Light brightness — every other fake light is plain on/off, which meant
   # the light group's brightness/color aggregation (light.py) had nothing to
-  # aggregate in this test environment. salon_principal gets a real
+  # aggregate in this test environment. living_room_main gets a real
   # brightness_template so that path is actually exercised, not just
   # code-reviewed.
-  fake_salon_principal_brightness:
+  fake_living_room_main_brightness:
     min: 0
     max: 255
     step: 1
@@ -91,20 +91,20 @@ input_number:
 
 input_select:
   # Media players
-  fake_salon_tv:
+  fake_living_room_tv:
     options: ["off", "idle", "playing", "paused"]
     initial: "off"
-  fake_salon_speaker:
+  fake_living_room_speaker:
     options: ["off", "idle", "playing", "paused"]
     initial: "off"
-  fake_chambre_speaker:
+  fake_bedroom_speaker:
     options: ["off", "idle", "playing", "paused"]
     initial: "off"
-  fake_bureau_screen:
+  fake_office_screen:
     options: ["off", "idle", "playing", "paused"]
     initial: "off"
   # device_class: receiver — no existing media_player exercises this class
-  fake_salon_ampli:
+  fake_living_room_amplifier:
     options: ["off", "idle", "playing", "paused"]
     initial: "off"
 
@@ -114,18 +114,18 @@ input_select:
 template:
   - light:
       # SALON
-      - name: "Salon Principal"
-        unique_id: "fake_light_salon_principal"
-        state: "{{ is_state('input_boolean.fake_salon_principal', 'on') }}"
-        level: "{{ states('input_number.fake_salon_principal_brightness') | int }}"
+      - name: "Living Room Main"
+        unique_id: "fake_light_living_room_main"
+        state: "{{ is_state('input_boolean.fake_living_room_main', 'on') }}"
+        level: "{{ states('input_number.fake_living_room_main_brightness') | int }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_salon_principal
+              entity_id: input_boolean.fake_living_room_main
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_salon_principal
+              entity_id: input_boolean.fake_living_room_main
         # HA's template light calls set_level *instead of* turn_on when
         # brightness is passed to turn_on (not both) — set_level is fully
         # responsible for turning the light on in that case, turn_on above
@@ -133,127 +133,127 @@ template:
         set_level:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_salon_principal
+              entity_id: input_boolean.fake_living_room_main
           - action: input_number.set_value
             target:
-              entity_id: input_number.fake_salon_principal_brightness
+              entity_id: input_number.fake_living_room_main_brightness
             data:
               value: "{{ brightness }}"
-      - name: "Salon Deco"
-        unique_id: "fake_light_salon_deco"
-        state: "{{ is_state('input_boolean.fake_salon_deco', 'on') }}"
+      - name: "Living Room Decor"
+        unique_id: "fake_light_living_room_decor"
+        state: "{{ is_state('input_boolean.fake_living_room_decor', 'on') }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_salon_deco
+              entity_id: input_boolean.fake_living_room_decor
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_salon_deco
-      - name: "Salon Lampe"
-        unique_id: "fake_light_salon_lampe"
-        state: "{{ is_state('input_boolean.fake_salon_lampe', 'on') }}"
+              entity_id: input_boolean.fake_living_room_decor
+      - name: "Living Room Lamp"
+        unique_id: "fake_light_living_room_lamp"
+        state: "{{ is_state('input_boolean.fake_living_room_lamp', 'on') }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_salon_lampe
+              entity_id: input_boolean.fake_living_room_lamp
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_salon_lampe
+              entity_id: input_boolean.fake_living_room_lamp
       # CHAMBRE
-      - name: "Chambre Lumiere"
-        unique_id: "fake_light_chambre"
-        state: "{{ is_state('input_boolean.fake_chambre', 'on') }}"
+      - name: "Bedroom Light"
+        unique_id: "fake_light_bedroom"
+        state: "{{ is_state('input_boolean.fake_bedroom', 'on') }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_chambre
+              entity_id: input_boolean.fake_bedroom
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_chambre
-      - name: "Chambre Chevet"
-        unique_id: "fake_light_chambre_chevet"
-        state: "{{ is_state('input_boolean.fake_chambre_chevet', 'on') }}"
+              entity_id: input_boolean.fake_bedroom
+      - name: "Bedroom Bedside"
+        unique_id: "fake_light_bedroom_bedside"
+        state: "{{ is_state('input_boolean.fake_bedroom_bedside', 'on') }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_chambre_chevet
+              entity_id: input_boolean.fake_bedroom_bedside
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_chambre_chevet
+              entity_id: input_boolean.fake_bedroom_bedside
       # CUISINE
-      - name: "Cuisine Lumiere"
-        unique_id: "fake_light_cuisine"
-        state: "{{ is_state('input_boolean.fake_cuisine', 'on') }}"
+      - name: "Kitchen Light"
+        unique_id: "fake_light_kitchen"
+        state: "{{ is_state('input_boolean.fake_kitchen', 'on') }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_cuisine
+              entity_id: input_boolean.fake_kitchen
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_cuisine
-      - name: "Cuisine Plan de Travail"
-        unique_id: "fake_light_cuisine_plan"
-        state: "{{ is_state('input_boolean.fake_cuisine_plan', 'on') }}"
+              entity_id: input_boolean.fake_kitchen
+      - name: "Kitchen Worktop"
+        unique_id: "fake_light_kitchen_plan"
+        state: "{{ is_state('input_boolean.fake_kitchen_plan', 'on') }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_cuisine_plan
+              entity_id: input_boolean.fake_kitchen_plan
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_cuisine_plan
+              entity_id: input_boolean.fake_kitchen_plan
       # BUREAU
-      - name: "Bureau Lumiere"
-        unique_id: "fake_light_bureau"
-        state: "{{ is_state('input_boolean.fake_bureau', 'on') }}"
+      - name: "Office Light"
+        unique_id: "fake_light_office"
+        state: "{{ is_state('input_boolean.fake_office', 'on') }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_bureau
+              entity_id: input_boolean.fake_office
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_bureau
-      - name: "Bureau Lampe de Bureau"
-        unique_id: "fake_light_bureau_bureau"
-        state: "{{ is_state('input_boolean.fake_bureau_bureau', 'on') }}"
+              entity_id: input_boolean.fake_office
+      - name: "Office Desk Lamp"
+        unique_id: "fake_light_office_office"
+        state: "{{ is_state('input_boolean.fake_office_desk', 'on') }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_bureau_bureau
+              entity_id: input_boolean.fake_office_desk
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_bureau_bureau
+              entity_id: input_boolean.fake_office_desk
       # SALLE DE BAIN
-      - name: "Salle de Bain"
-        unique_id: "fake_light_salle_de_bain"
-        state: "{{ is_state('input_boolean.fake_salle_de_bain', 'on') }}"
+      - name: "Bathroom"
+        unique_id: "fake_light_bathroom"
+        state: "{{ is_state('input_boolean.fake_bathroom', 'on') }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_salle_de_bain
+              entity_id: input_boolean.fake_bathroom
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_salle_de_bain
+              entity_id: input_boolean.fake_bathroom
       # ENTREE
-      - name: "Entree Lumiere"
-        unique_id: "fake_light_entree"
-        state: "{{ is_state('input_boolean.fake_entree', 'on') }}"
+      - name: "Hallway Light"
+        unique_id: "fake_light_hallway"
+        state: "{{ is_state('input_boolean.fake_hallway', 'on') }}"
         turn_on:
           - action: input_boolean.turn_on
             target:
-              entity_id: input_boolean.fake_entree
+              entity_id: input_boolean.fake_hallway
         turn_off:
           - action: input_boolean.turn_off
             target:
-              entity_id: input_boolean.fake_entree
+              entity_id: input_boolean.fake_hallway
 
 # NOTE: temperature/humidity/illuminance sensors and motion/door binary_sensors
 # are provisioned as native HA "Random" helper entities (config_entries), not
@@ -267,94 +267,94 @@ template:
 # ─────────────────────────────────────────────
 media_player:
   - platform: universal
-    name: "TV Salon"
-    unique_id: "fake_mp_tv_salon"
+    name: "TV Living Room"
+    unique_id: "fake_mp_tv_living_room"
     device_class: "tv"
-    state_template: "{{ states('input_select.fake_salon_tv') }}"
+    state_template: "{{ states('input_select.fake_living_room_tv') }}"
     commands:
       turn_on:
         action: input_select.select_option
         target:
-          entity_id: input_select.fake_salon_tv
+          entity_id: input_select.fake_living_room_tv
         data:
           option: "idle"
       turn_off:
         action: input_select.select_option
         target:
-          entity_id: input_select.fake_salon_tv
+          entity_id: input_select.fake_living_room_tv
         data:
           option: "off"
   - platform: universal
-    name: "Enceinte Salon"
-    unique_id: "fake_mp_enceinte_salon"
+    name: "Speaker Living Room"
+    unique_id: "fake_mp_speaker_living_room"
     device_class: "speaker"
-    state_template: "{{ states('input_select.fake_salon_speaker') }}"
+    state_template: "{{ states('input_select.fake_living_room_speaker') }}"
     commands:
       turn_on:
         action: input_select.select_option
         target:
-          entity_id: input_select.fake_salon_speaker
+          entity_id: input_select.fake_living_room_speaker
         data:
           option: "idle"
       turn_off:
         action: input_select.select_option
         target:
-          entity_id: input_select.fake_salon_speaker
+          entity_id: input_select.fake_living_room_speaker
         data:
           option: "off"
   - platform: universal
-    name: "Enceinte Chambre"
-    unique_id: "fake_mp_enceinte_chambre"
+    name: "Speaker Bedroom"
+    unique_id: "fake_mp_speaker_bedroom"
     device_class: "speaker"
-    state_template: "{{ states('input_select.fake_chambre_speaker') }}"
+    state_template: "{{ states('input_select.fake_bedroom_speaker') }}"
     commands:
       turn_on:
         action: input_select.select_option
         target:
-          entity_id: input_select.fake_chambre_speaker
+          entity_id: input_select.fake_bedroom_speaker
         data:
           option: "idle"
       turn_off:
         action: input_select.select_option
         target:
-          entity_id: input_select.fake_chambre_speaker
+          entity_id: input_select.fake_bedroom_speaker
         data:
           option: "off"
   - platform: universal
-    name: "Ecran Bureau"
-    unique_id: "fake_mp_ecran_bureau"
+    name: "Screen Office"
+    unique_id: "fake_mp_screen_office"
     device_class: "tv"
-    state_template: "{{ states('input_select.fake_bureau_screen') }}"
+    state_template: "{{ states('input_select.fake_office_screen') }}"
     commands:
       turn_on:
         action: input_select.select_option
         target:
-          entity_id: input_select.fake_bureau_screen
+          entity_id: input_select.fake_office_screen
         data:
           option: "idle"
       turn_off:
         action: input_select.select_option
         target:
-          entity_id: input_select.fake_bureau_screen
+          entity_id: input_select.fake_office_screen
         data:
           option: "off"
   # device_class: receiver — no existing media_player exercised this class
   - platform: universal
-    name: "Ampli Salon"
-    unique_id: "fake_mp_ampli_salon"
+    name: "Amplifier Living Room"
+    unique_id: "fake_mp_amplifier_living_room"
     device_class: "receiver"
-    state_template: "{{ states('input_select.fake_salon_ampli') }}"
+    state_template: "{{ states('input_select.fake_living_room_amplifier') }}"
     commands:
       turn_on:
         action: input_select.select_option
         target:
-          entity_id: input_select.fake_salon_ampli
+          entity_id: input_select.fake_living_room_amplifier
         data:
           option: "idle"
       turn_off:
         action: input_select.select_option
         target:
-          entity_id: input_select.fake_salon_ampli
+          entity_id: input_select.fake_living_room_amplifier
         data:
           option: "off"
 
@@ -364,117 +364,117 @@ media_player:
 cover:
   - platform: template
     covers:
-      volet_salon:
-        friendly_name: "Volet Salon"
-        unique_id: "fake_cover_salon"
+      shutter_living_room:
+        friendly_name: "Shutter Living Room"
+        unique_id: "fake_cover_living_room"
         device_class: "shutter"
-        value_template: "{{ is_state('input_boolean.fake_salon_volet', 'on') }}"
+        value_template: "{{ is_state('input_boolean.fake_living_room_shutter', 'on') }}"
         open_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_salon_volet
+            entity_id: input_boolean.fake_living_room_shutter
         close_cover:
           action: input_boolean.turn_off
           target:
-            entity_id: input_boolean.fake_salon_volet
+            entity_id: input_boolean.fake_living_room_shutter
         stop_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_salon_volet
-        position_template: "{{ 100 if is_state('input_boolean.fake_salon_volet', 'on') else 0 }}"
-      volet_chambre:
-        friendly_name: "Volet Chambre"
-        unique_id: "fake_cover_chambre"
+            entity_id: input_boolean.fake_living_room_shutter
+        position_template: "{{ 100 if is_state('input_boolean.fake_living_room_shutter', 'on') else 0 }}"
+      shutter_bedroom:
+        friendly_name: "Shutter Bedroom"
+        unique_id: "fake_cover_bedroom"
         device_class: "shutter"
-        value_template: "{{ is_state('input_boolean.fake_chambre_volet', 'on') }}"
+        value_template: "{{ is_state('input_boolean.fake_bedroom_shutter', 'on') }}"
         open_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_chambre_volet
+            entity_id: input_boolean.fake_bedroom_shutter
         close_cover:
           action: input_boolean.turn_off
           target:
-            entity_id: input_boolean.fake_chambre_volet
+            entity_id: input_boolean.fake_bedroom_shutter
         stop_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_chambre_volet
-        position_template: "{{ 100 if is_state('input_boolean.fake_chambre_volet', 'on') else 0 }}"
-      volet_cuisine:
-        friendly_name: "Volet Cuisine"
-        unique_id: "fake_cover_cuisine"
+            entity_id: input_boolean.fake_bedroom_shutter
+        position_template: "{{ 100 if is_state('input_boolean.fake_bedroom_shutter', 'on') else 0 }}"
+      shutter_kitchen:
+        friendly_name: "Shutter Kitchen"
+        unique_id: "fake_cover_kitchen"
         device_class: "shutter"
-        value_template: "{{ is_state('input_boolean.fake_cuisine_volet', 'on') }}"
+        value_template: "{{ is_state('input_boolean.fake_kitchen_shutter', 'on') }}"
         open_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_cuisine_volet
+            entity_id: input_boolean.fake_kitchen_shutter
         close_cover:
           action: input_boolean.turn_off
           target:
-            entity_id: input_boolean.fake_cuisine_volet
+            entity_id: input_boolean.fake_kitchen_shutter
         stop_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_cuisine_volet
-        position_template: "{{ 100 if is_state('input_boolean.fake_cuisine_volet', 'on') else 0 }}"
-      volet_bureau:
-        friendly_name: "Volet Bureau"
-        unique_id: "fake_cover_bureau"
+            entity_id: input_boolean.fake_kitchen_shutter
+        position_template: "{{ 100 if is_state('input_boolean.fake_kitchen_shutter', 'on') else 0 }}"
+      shutter_office:
+        friendly_name: "Shutter Office"
+        unique_id: "fake_cover_office"
         device_class: "shutter"
-        value_template: "{{ is_state('input_boolean.fake_bureau_volet', 'on') }}"
+        value_template: "{{ is_state('input_boolean.fake_office_shutter', 'on') }}"
         open_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_bureau_volet
+            entity_id: input_boolean.fake_office_shutter
         close_cover:
           action: input_boolean.turn_off
           target:
-            entity_id: input_boolean.fake_bureau_volet
+            entity_id: input_boolean.fake_office_shutter
         stop_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_bureau_volet
-        position_template: "{{ 100 if is_state('input_boolean.fake_bureau_volet', 'on') else 0 }}"
+            entity_id: input_boolean.fake_office_shutter
+        position_template: "{{ 100 if is_state('input_boolean.fake_office_shutter', 'on') else 0 }}"
       # device_class: gate / garage — neither existed before; both were
-      # falling back to the generic "Opening"/"Ouverture" name (this
-      # session's bug report) instead of "Portail"/"Garage".
-      portail:
-        friendly_name: "Portail"
-        unique_id: "fake_cover_portail"
+      # falling back to the generic "Opening" name (this
+      # session's bug report) instead of "Gate"/"Garage".
+      gate:
+        friendly_name: "Gate"
+        unique_id: "fake_cover_gate"
         device_class: "gate"
-        value_template: "{{ is_state('input_boolean.fake_entree_portail', 'on') }}"
+        value_template: "{{ is_state('input_boolean.fake_hallway_gate', 'on') }}"
         open_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_entree_portail
+            entity_id: input_boolean.fake_hallway_gate
         close_cover:
           action: input_boolean.turn_off
           target:
-            entity_id: input_boolean.fake_entree_portail
+            entity_id: input_boolean.fake_hallway_gate
         stop_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_entree_portail
-        position_template: "{{ 100 if is_state('input_boolean.fake_entree_portail', 'on') else 0 }}"
-      porte_de_garage:
-        friendly_name: "Porte de Garage"
+            entity_id: input_boolean.fake_hallway_gate
+        position_template: "{{ 100 if is_state('input_boolean.fake_hallway_gate', 'on') else 0 }}"
+      garage_door:
+        friendly_name: "Garage Door"
         unique_id: "fake_cover_garage"
         device_class: "garage"
-        value_template: "{{ is_state('input_boolean.fake_entree_garage', 'on') }}"
+        value_template: "{{ is_state('input_boolean.fake_hallway_garage', 'on') }}"
         open_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_entree_garage
+            entity_id: input_boolean.fake_hallway_garage
         close_cover:
           action: input_boolean.turn_off
           target:
-            entity_id: input_boolean.fake_entree_garage
+            entity_id: input_boolean.fake_hallway_garage
         stop_cover:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_entree_garage
-        position_template: "{{ 100 if is_state('input_boolean.fake_entree_garage', 'on') else 0 }}"
+            entity_id: input_boolean.fake_hallway_garage
+        position_template: "{{ 100 if is_state('input_boolean.fake_hallway_garage', 'on') else 0 }}"
 
 # ─────────────────────────────────────────────
 # FANS
@@ -482,42 +482,42 @@ cover:
 fan:
   - platform: template
     fans:
-      ventilateur_bureau:
-        friendly_name: "Ventilateur Bureau"
-        unique_id: "fake_fan_bureau"
-        value_template: "{{ is_state('input_boolean.fake_bureau_fan', 'on') }}"
+      fan_office:
+        friendly_name: "Fan Office"
+        unique_id: "fake_fan_office"
+        value_template: "{{ is_state('input_boolean.fake_office_fan', 'on') }}"
         turn_on:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_bureau_fan
+            entity_id: input_boolean.fake_office_fan
         turn_off:
           action: input_boolean.turn_off
           target:
-            entity_id: input_boolean.fake_bureau_fan
-        percentage_template: "{{ states('input_number.fake_bureau_fan_speed') | int }}"
+            entity_id: input_boolean.fake_office_fan
+        percentage_template: "{{ states('input_number.fake_office_fan_speed') | int }}"
         set_percentage:
           action: input_number.set_value
           target:
-            entity_id: input_number.fake_bureau_fan_speed
+            entity_id: input_number.fake_office_fan_speed
           data:
             value: "{{ percentage }}"
-      extraction_sdb:
-        friendly_name: "Extraction Salle de Bain"
-        unique_id: "fake_fan_sdb"
-        value_template: "{{ is_state('input_boolean.fake_sdb_fan', 'on') }}"
+      extractor_bathroom:
+        friendly_name: "Extractor Bathroom"
+        unique_id: "fake_fan_bathroom"
+        value_template: "{{ is_state('input_boolean.fake_bathroom_fan', 'on') }}"
         turn_on:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_sdb_fan
+            entity_id: input_boolean.fake_bathroom_fan
         turn_off:
           action: input_boolean.turn_off
           target:
-            entity_id: input_boolean.fake_sdb_fan
-        percentage_template: "{{ states('input_number.fake_sdb_fan_speed') | int }}"
+            entity_id: input_boolean.fake_bathroom_fan
+        percentage_template: "{{ states('input_number.fake_bathroom_fan_speed') | int }}"
         set_percentage:
           action: input_number.set_value
           target:
-            entity_id: input_number.fake_sdb_fan_speed
+            entity_id: input_number.fake_bathroom_fan_speed
           data:
             value: "{{ percentage }}"
 
@@ -526,20 +526,20 @@ fan:
 # ─────────────────────────────────────────────
 climate:
   - platform: generic_thermostat
-    name: "Thermostat Salon"
-    unique_id: "fake_climate_salon"
-    heater: input_boolean.fake_salon_heater
-    target_sensor: sensor.temperature_salon
+    name: "Thermostat Living Room"
+    unique_id: "fake_climate_living_room"
+    heater: input_boolean.fake_living_room_heater
+    target_sensor: sensor.temperature_living_room
     min_temp: 16
     max_temp: 26
     target_temp: 21
     cold_tolerance: 0.5
     hot_tolerance: 0.5
   - platform: generic_thermostat
-    name: "Thermostat Chambre"
-    unique_id: "fake_climate_chambre"
-    heater: input_boolean.fake_chambre_heater
-    target_sensor: sensor.temperature_chambre
+    name: "Thermostat Bedroom"
+    unique_id: "fake_climate_bedroom"
+    heater: input_boolean.fake_bedroom_heater
+    target_sensor: sensor.temperature_bedroom
     min_temp: 16
     max_temp: 26
     target_temp: 19
@@ -552,27 +552,27 @@ climate:
 switch:
   - platform: template
     switches:
-      lave_vaisselle:
-        friendly_name: "Lave-vaisselle"
-        unique_id: "fake_switch_lave_vaisselle"
-        value_template: "{{ is_state('input_boolean.fake_cuisine_lave_vaisselle', 'on') }}"
+      dishwasher:
+        friendly_name: "Dishwasher"
+        unique_id: "fake_switch_dishwasher"
+        value_template: "{{ is_state('input_boolean.fake_kitchen_dishwasher', 'on') }}"
         turn_on:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_cuisine_lave_vaisselle
+            entity_id: input_boolean.fake_kitchen_dishwasher
         turn_off:
           action: input_boolean.turn_off
           target:
-            entity_id: input_boolean.fake_cuisine_lave_vaisselle
-      hotte_cuisine:
-        friendly_name: "Hotte Cuisine"
-        unique_id: "fake_switch_hotte_cuisine"
-        value_template: "{{ is_state('input_boolean.fake_cuisine_hotte', 'on') }}"
+            entity_id: input_boolean.fake_kitchen_dishwasher
+      hood_kitchen:
+        friendly_name: "Hood Kitchen"
+        unique_id: "fake_switch_hood_kitchen"
+        value_template: "{{ is_state('input_boolean.fake_kitchen_hood', 'on') }}"
         turn_on:
           action: input_boolean.turn_on
           target:
-            entity_id: input_boolean.fake_cuisine_hotte
+            entity_id: input_boolean.fake_kitchen_hood
         turn_off:
           action: input_boolean.turn_off
           target:
-            entity_id: input_boolean.fake_cuisine_hotte
+            entity_id: input_boolean.fake_kitchen_hood

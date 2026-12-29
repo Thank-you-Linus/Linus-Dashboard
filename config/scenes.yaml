@@ -1,5 +1,5 @@
 - id: '1745265916834'
-  name: Nouvelle scène 1
+  name: Test scene 1
   entities:
     light.bed_light:
       min_color_temp_kelvin: 2000
@@ -32,7 +32,7 @@
       state: 'on'
   metadata: {}
 - id: '1745265989942'
-  name: Nouvelle scène
+  name: Test scene
   entities:
     light.bed_light:
       min_color_temp_kelvin: 2000

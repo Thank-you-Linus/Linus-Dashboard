@@ -1,6 +1,6 @@
 {
   "include": ["src/**/*", "webpack.*.ts"],
-  "exclude": ["node_modules", "dist", "custom_components/hearth/www", "ha-env"],
+  "exclude": ["node_modules", "dist", "custom_components/hearth/www", ".venv"],
   "compilerOptions": {
     /* Visit https://aka.ms/tsconfig to read more about this file */
 
@@ -65,7 +65,7 @@
       "node_modules",
       "dist",
       "custom_components/hearth/www",
-      "ha-env"
+      ".venv"
     ]
   }
 }

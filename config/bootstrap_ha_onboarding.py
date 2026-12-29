@@ -51,7 +51,7 @@ from pathlib import Path
 
 import websockets
 
-HA_URL = os.environ.get("HA_URL", "http://homeassistant:8123").rstrip("/")
+HA_URL = os.environ.get("HA_URL", "http://localhost:8123").rstrip("/")
 HA_WS_URL = (
     HA_URL.replace("https://", "wss://").replace("http://", "ws://") + "/api/websocket"
 )

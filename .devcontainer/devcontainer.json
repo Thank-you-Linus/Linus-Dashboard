@@ -3,33 +3,20 @@
   "build": {
     "dockerfile": "Dockerfile"
   },
-
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
-      "version": "20"
+      "version": "24"
     },
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-
-  "onCreateCommand": [
-    "bash",
-    "-c",
-    "rm -rf ha-env && uv venv ha-env && uv pip install --python ha-env/bin/python -r requirements.txt && npm install"
-  ],
-
-  "postStartCommand": [
-    "bash", "-c",
-    "echo '🚀 Hearth ready!' && echo '   Start: make dev' && echo '   URL: http://localhost:8123' && chmod +x scripts/fake-house-watch && (nohup scripts/fake-house-watch >/tmp/fake-house-watch.log 2>&1 & disown)"
-  ],
-
+  "onCreateCommand": "make setup",
+  // Once Home Assistant answers (after `make dev`), create the admin account and add the fake house.
+  "postStartCommand": "nohup scripts/fake-house-watch > /tmp/fake-house-watch.log 2>&1 &",
   "customizations": {
     "vscode": {
       "settings": {
-        "python.defaultInterpreterPath": "./ha-env/bin/python",
-        "python.analysis.extraPaths": [
-          "./ha-env/lib/python3.14/site-packages",
-          "./custom_components"
-        ],
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+        "python.analysis.extraPaths": ["${containerWorkspaceFolder}/custom_components"],
         "python.analysis.typeCheckingMode": "basic",
         "editor.formatOnSave": true,
         "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -39,17 +26,14 @@
       },
       "extensions": [
         "ms-python.python",
-        "charliermarsh.ruff",
         "ms-python.debugpy",
+        "charliermarsh.ruff",
+        "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
-        "@typescript-eslint/typescript-eslint",
-        "ms-vscode.vscode-typescript-next",
-        "GitHub.copilot",
-        "GitHub.copilot-chat"
+        "vitest.explorer"
       ]
     }
   },
-
   "forwardPorts": [8123],
   "portsAttributes": {
     "8123": {
@@ -57,6 +41,5 @@
       "onAutoForward": "notify"
     }
   },
-
   "remoteUser": "vscode"
 }

@@ -97,7 +97,13 @@ def harness(mock_hass, monkeypatch):
     async def fake_noop(*_args, **_kwargs):
         return {}
 
+    async def fake_should_skip(_hass, _filename, _own_base_url):
+        return None
+
     monkeypatch.setattr(integration.utils, "init_resource", fake_init_resource)
+    monkeypatch.setattr(
+        integration.utils, "should_skip_vendored_resource", fake_should_skip
+    )
     monkeypatch.setattr(integration, "_register_panel", fake_register_panel)
     monkeypatch.setattr(integration.frontend, "async_remove_panel", fake_remove_panel)
     monkeypatch.setattr(integration, "LovelaceYAML", MagicMock())

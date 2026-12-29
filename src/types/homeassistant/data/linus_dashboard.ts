@@ -38,5 +38,6 @@ export interface LinusDashboardConfig {
     show_lights_on_area_cards?: boolean;
     /** Entities hidden from this non-admin user, groups containing one included (absent for an admin) */
     hidden_entity_ids?: string[];
+    show_all_devices?: boolean;
     debug?: boolean;
 }

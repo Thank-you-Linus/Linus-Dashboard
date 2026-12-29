@@ -42,7 +42,7 @@ class LightSettings extends AbstractPopup {
       browser_mod: {
         service: "browser_mod.popup",
         data: {
-          title: "Configurer l'éclairage adaptatif",
+          title: Helper.localize("component.hearth.entity.text.light_settings_popup.name"),
           content: {
             type: "vertical-stack",
             cards: [
@@ -131,7 +131,7 @@ class LightSettings extends AbstractPopup {
                   graph_span: "15h",
                   header: {
                     show: true,
-                    title: "Luminosité en fonction du temps",
+                    title: Helper.localize("component.hearth.entity.text.light_settings_popup.state.brightness_by_time"),
                     show_states: true,
                     colorize_states: true
                   },
@@ -158,7 +158,7 @@ class LightSettings extends AbstractPopup {
                       entity: aggregate_illuminance?.entity_id,
                       yaxis_id: "illuminance",
                       color: "orange",
-                      name: "Luminosité ambiante (lx)",
+                      name: Helper.localize("component.hearth.entity.text.light_settings_popup.state.ambient_illuminance"),
                       type: "line",
                       group_by: {
                         func: "last",
@@ -173,7 +173,7 @@ class LightSettings extends AbstractPopup {
                         in_header: false
                       },
                       color: "blue",
-                      name: "Zone d'éclairage adaptatif",
+                      name: Helper.localize("component.hearth.entity.text.light_settings_popup.state.adaptive_zone"),
                       unit: "lx",
                       transform: `return parseInt(hass.states['${maximum_lighting_level?.entity_id}'].state) + ${OPTIONS_ADAPTIVE_LIGHTING_RANGE[adaptive_lighting_range_state]};`,
                       group_by: {
@@ -184,7 +184,7 @@ class LightSettings extends AbstractPopup {
                       entity: maximum_lighting_level?.entity_id,
                       type: "area",
                       yaxis_id: "illuminance",
-                      name: "Zone d'éclairage à 100%",
+                      name: Helper.localize("component.hearth.entity.text.light_settings_popup.state.full_brightness_zone"),
                       color: "red",
                       show: {
                         in_header: false

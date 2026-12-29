@@ -19,7 +19,7 @@ export const configurationDefaults: StrategyDefaults = {
       slug: UNDISCLOSED,
       aliases: [],
       area_id: UNDISCLOSED,
-      name: "Non assigné",
+      name: "Unassigned",
       picture: null,
       hidden: false,
       domains: {},
@@ -31,7 +31,7 @@ export const configurationDefaults: StrategyDefaults = {
     undisclosed: {
       aliases: [],
       floor_id: UNDISCLOSED,
-      name: "Non assigné",
+      name: "Unassigned",
       hidden: false,
       areas_slug: [UNDISCLOSED]
     }

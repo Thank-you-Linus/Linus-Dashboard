@@ -60,7 +60,7 @@ class SettingsPopup extends AbstractPopup {
                 }
               },
 
-              // Statistiques avec chips minimalistes
+              // Statistics, as small chips
               {
                 type: "custom:mushroom-chips-card",
                 chips: [
@@ -304,7 +304,7 @@ class SettingsPopup extends AbstractPopup {
                 ]
               },
 
-              // Séparateur minimal
+              // Minimal separator
               {
                 type: "custom:mushroom-template-card",
                 primary: "",
@@ -369,7 +369,7 @@ class SettingsPopup extends AbstractPopup {
                 ]
               },
 
-              // Message d'encouragement à mettre une étoile
+              // Invitation to star the repository
               {
                 type: "custom:mushroom-template-card",
                 primary: Helper.localize("component.hearth.entity.text.settings_popup.state.thank_you"),

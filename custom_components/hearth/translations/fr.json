@@ -141,7 +141,19 @@
         }
       },
       "area_state_popup": {
-        "name": "Capteurs utilisés pour la détection de présence :"
+        "name": "Capteurs utilisés pour la détection de présence :",
+        "state": {
+          "presence": "Présence",
+          "reload_area": "Recharger la pièce",
+          "area_configuration": "Configuration de la pièce :",
+          "floor": "Étage",
+          "clear_timeout": "Délai pièce vide",
+          "update_interval": "Intervalle de mise à jour",
+          "adjoining_areas": "Pièces adjacentes",
+          "not_set": "Non défini",
+          "presence_states": "Présence détectée pour les états :",
+          "features": "Fonctionnalités disponibles :"
+        }
       },
       "greeting": {
         "name": "Salutation",
@@ -429,6 +441,26 @@
         "state": {
           "all_good_title": "Tout va bien",
           "all_good_subtitle": "Aucune entité indisponible"
+        }
+      },
+      "weather_popup": {
+        "name": "Météo"
+      },
+      "light_settings_popup": {
+        "name": "Configurer l'éclairage adaptatif",
+        "state": {
+          "brightness_by_time": "Luminosité en fonction du moment de la journée",
+          "ambient_illuminance": "Luminosité ambiante (lx)",
+          "adaptive_zone": "Zone d'éclairage adaptatif",
+          "full_brightness_zone": "Zone d'éclairage à 100 %"
+        }
+      },
+      "scene_settings_popup": {
+        "name": "Configurer les scènes",
+        "state": {
+          "use_current_lighting": "Utiliser l'éclairage actuel",
+          "add_scene": "Ajouter une nouvelle scène",
+          "add_scene_hint": "Ouvre la page des scènes"
         }
       }
     },

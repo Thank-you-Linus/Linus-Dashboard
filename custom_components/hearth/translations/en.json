@@ -141,7 +141,19 @@
         }
       },
       "area_state_popup": {
-        "name": "Sensors used for presence detection:"
+        "name": "Sensors used for presence detection:",
+        "state": {
+          "presence": "Presence",
+          "reload_area": "Reload the room",
+          "area_configuration": "Room configuration:",
+          "floor": "Floor",
+          "clear_timeout": "Empty-room delay",
+          "update_interval": "Update interval",
+          "adjoining_areas": "Adjoining rooms",
+          "not_set": "Not set",
+          "presence_states": "Presence detected for the states:",
+          "features": "Available features:"
+        }
       },
       "greeting": {
         "name": "Greeting",
@@ -429,6 +441,26 @@
         "state": {
           "all_good_title": "Everything is fine",
           "all_good_subtitle": "No unavailable entities"
+        }
+      },
+      "weather_popup": {
+        "name": "Weather"
+      },
+      "light_settings_popup": {
+        "name": "Set up adaptive lighting",
+        "state": {
+          "brightness_by_time": "Brightness by time of day",
+          "ambient_illuminance": "Ambient illuminance (lx)",
+          "adaptive_zone": "Adaptive lighting range",
+          "full_brightness_zone": "Full brightness range"
+        }
+      },
+      "scene_settings_popup": {
+        "name": "Set up scenes",
+        "state": {
+          "use_current_lighting": "Use the current lighting",
+          "add_scene": "Add a new scene",
+          "add_scene_hint": "Opens the scenes page"
         }
       }
     },

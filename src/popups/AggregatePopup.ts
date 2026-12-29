@@ -286,7 +286,7 @@ class AggregatePopup extends AbstractPopup {
 
     // Domain-specific state translations - use our translations with (s) for plurals
     if (domain === 'cover') {
-      // "ouvert(s)" / "fermé(s)"
+      // "open" / "closed"
       return {
         active: Helper.localize('component.hearth.entity.text.aggregate_popup.state.state_open') || 'open',
         inactive: Helper.localize('component.hearth.entity.text.aggregate_popup.state.state_closed') || 'closed'
@@ -321,7 +321,7 @@ class AggregatePopup extends AbstractPopup {
     // Get the "on" state label
     const labels = this.getStatusLabels(config);
 
-    // Format: "5/6 allumé(s)" or "5/6 on"
+    // Format: "5/6 on"
     return {
       type: "markdown",
       content: `
@@ -736,8 +736,8 @@ class AggregatePopup extends AbstractPopup {
    * @returns Array of cards [heading only]
    */
   protected buildUndisclosedSeparator(): any[] {
-    // Get translation for "Non assigné" / "Unassigned"
-    const undisclosedLabel = Helper.localize("ui.card.area.area_not_found") || "Non assigné";
+    // Home Assistant's own "area not found" label, in the user's language
+    const undisclosedLabel = Helper.localize("ui.card.area.area_not_found") || "Unassigned";
 
     // Use SectionBuilder to create heading only (no badge, not clickable)
     const { SectionBuilder } = require("../builders/SectionBuilder");

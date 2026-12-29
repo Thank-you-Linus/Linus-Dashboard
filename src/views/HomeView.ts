@@ -90,7 +90,7 @@ class HomeView {
     if (alarmEntityIds.length > 0 && hideGreeting) {
       try {
         const badgeModule = await import("../badges/AlarmBadge");
-        // Créer un chip pour chaque alarme
+        // One chip per alarm
         for (const alarmEntityId of alarmEntityIds) {
           if (alarmEntityId) {
             const alarmBadge = new badgeModule.AlarmBadge(alarmEntityId);

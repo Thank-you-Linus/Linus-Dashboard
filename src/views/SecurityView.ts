@@ -76,7 +76,7 @@ class SecurityView {
 
     const chips: LovelaceChipConfig[] = [];
 
-    // Multi-alarmes : affiche un chip pour chaque alarme
+    // Several alarms: one chip per alarm
     const alarmEntityIds = Helper.hearth_config?.alarm_entity_ids || [];
     if (Array.isArray(alarmEntityIds) && alarmEntityIds.length > 0) {
       try {
@@ -131,7 +131,7 @@ class SecurityView {
       }
     }
 
-    // Unavailable chip - CRITIQUE pour sécurité
+    // Unavailable chip: critical for security
     const unavailableChip = new UnavailableChip().getChip();
     if (unavailableChip) chips.push(unavailableChip);
 
@@ -139,7 +139,7 @@ class SecurityView {
     const refreshChip = new RefreshChip();
     chips.push(refreshChip.getChip());
 
-    // Settings chip - cohérence avec HomeView
+    // Settings chip, as on the home view
     const settingsChip = new SettingsChip({
       tap_action: new SettingsPopup().getPopup()
     });
@@ -164,7 +164,7 @@ class SecurityView {
       cards: []
     };
 
-    // Security Status Card - Vue d'ensemble du statut de sécurité
+    // Security status card: overview of the security state
     const statusCard = new SecurityStatusCard();
     globalSection.cards.push(await statusCard.getCard());
 
@@ -338,7 +338,7 @@ class SecurityView {
       globalSection.cards.push(activityCardConfig);
     }
 
-    // Multi-alarmes : affiche une carte pour chaque alarme
+    // Several alarms: one card per alarm
     const alarmEntityIds = Helper.hearth_config?.alarm_entity_ids || [];
     if (Array.isArray(alarmEntityIds) && alarmEntityIds.length > 0) {
       globalSection.cards.push({

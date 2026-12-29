@@ -675,7 +675,6 @@ class HearthEditFlow(config_entries.OptionsFlow):
             vol.Optional(
                 CONF_WEATHER_ENTITY,
                 default=current_options.get(CONF_WEATHER_ENTITY, ""),
-                description={"name": "Entité Météo"},
             ): NullableEntitySelector(EntitySelectorConfig(domain="weather")),
             vol.Optional(
                 CONF_HIDE_GREETING,
@@ -687,14 +686,10 @@ class HearthEditFlow(config_entries.OptionsFlow):
                 default=current_options.get(
                     CONF_HIDE_GROUPS_FROM_VOICE_ASSISTANTS, True
                 ),
-                description={
-                    "name": "Masquer les groupes de zone/étage des assistants vocaux"
-                },
             ): BooleanSelector(),
             vol.Optional(
                 CONF_SHOW_LIGHTS_ON_AREA_CARDS,
                 default=current_options.get(CONF_SHOW_LIGHTS_ON_AREA_CARDS, True),
-                description={"name": "Afficher les lumières sur les cartes de pièce"},
             ): BooleanSelector(),
             vol.Optional(
                 CONF_SHOW_ALL_DEVICES,

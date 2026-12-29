@@ -66,7 +66,7 @@ export function isAggregatableEntity(
  * Groups the elements of an array based on a provided function
  * @param {T[]} array - The array to group
  * @param {(item: T) => K} fn - The function to determine the group key for each element
- * @returns {Record<K, T[]>} - An object where the keys are the group identifiers et the values sont arrays of grouped elements
+ * @returns {Record<K, T[]>} - An object where the keys are the group identifiers and the values are arrays of grouped elements
  */
 export const groupBy = memoize(function groupBy<T, K extends string | number | symbol>(array: T[], fn: (item: T) => K): Record<K, T[]> {
     return array.reduce((result, item) => {
@@ -186,7 +186,7 @@ export function groupEntitiesByDomain(entity_ids: string[]): Record<string, stri
         return acc;
     }, {});
 
-    // Trier chaque groupe pour placer les entités unavailable/unknown à la fin
+    // Sort each group so unavailable/unknown entities come last
     Object.keys(grouped).forEach(domainTag => {
         const entities = grouped[domainTag];
         if (entities) {

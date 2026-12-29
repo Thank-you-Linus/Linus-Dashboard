@@ -19,17 +19,11 @@ declare global {
 }
 
 /**
- * Hearth Strategy.<br>
- * <br>
- * Hearth strategy provides a strategy for Home-Assistant to create a dashboard automatically.<br>
- * The strategy makes use of Mushroom and Mini Graph cards to represent your entities.<br>
- * <br>
- * Features:<br>
- *     🛠 Automatically create a dashboard with minimal configuration.<br>
- *     😍 Built-in views for several standard domains.<br>
- *     🎨 Many options to customize to your needs.<br>
- * <br>
- * Check the [Repository]{@link https://github.com/AalianKhan/hearth-strategy} for more information.
+ * The Hearth dashboard strategy (custom:hearth-strategy).
+ *
+ * Home Assistant calls generateDashboard when the dashboard opens and generateView for each view,
+ * and the strategy builds them from the area, floor, device and entity registries.
+ * See https://github.com/flatline-84/Hearth and docs/architecture.md.
  */
 class HearthStrategy extends HTMLTemplateElement {
   /**

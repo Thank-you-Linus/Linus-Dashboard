@@ -832,7 +832,7 @@ class Helper {
 
     const entityKey = PerformanceProfiler.start('Helper.initialize.entities');
     this.#entities = entities.reduce((acc: any, entity: any) => {
-      // Exclusion par entité
+      // Excluded entities
       if (!(entity.entity_id in this.#hassStates) || entity.hidden_by) return acc;
       const effectiveAreaId = entity.area_id ?? deviceAreaMap.get(entity.device_id ?? "");
 
@@ -848,13 +848,13 @@ class Helper {
       if (this.#excludedEntityIds.has(entity.entity_id)) return acc;
       if (entity.device_id && this.#excludedDeviceIds.has(entity.device_id)) return acc;
 
-      // Exclusion par intégration
+      // Excluded integrations
       if (excludedIntegrations.size > 0) {
         if (excludedIntegrations.has(entity.platform)) return acc;
       }
 
-      // // Exclusion des entités Linus Brain (entités de contrôle, pas des vraies entités à afficher)
-      // // On filtre toutes les entités dont le nom contient "linus_brain" car ce sont des entités de contrôle
+      // // Leave out Linus Brain's entities (control entities, not real ones to display)
+      // // Every entity whose name contains "linus_brain" is a control entity
       // if (entity.entity_id.includes('linus_brain')) {
       //   return acc;
       // }
@@ -873,10 +873,10 @@ class Helper {
 
       if (!this.#domains[domainTag]) this.#domains[domainTag] = [];
 
-      // Exclusion par domaine
+      // Excluded domains
       if (excludedDomains.has(domain)) return acc;
 
-      // Exclusion par classe de dispositif
+      // Excluded device classes
       if (device_class && excludedDeviceClasses.has(device_class)) return acc;
 
       // Use Map.get() for O(1) lookups (faster than Object property access)
@@ -1315,10 +1315,10 @@ class Helper {
       if (magic_entity) {
         entities = [magic_entity.entity_id];
       } else if (slug === "global") {
-        // Mode global : récupérer toutes les entités sauf undisclosed
+        // Global mode: every entity except undisclosed ones
         entities = getGlobalEntitiesExceptUndisclosed('sensor', device_class);
       } else {
-        // Vérifier si on a une entité spécifique pour cette area
+        // Use the sensor chosen for this area in Home Assistant, if any
         const area = this.#areas[slug];
         if (area) {
           if (device_class === 'temperature' && this.#isVisibleEntity(area.temperature_entity_id)) {
@@ -1326,7 +1326,7 @@ class Helper {
           } else if (device_class === 'humidity' && this.#isVisibleEntity(area.humidity_entity_id)) {
             entities = [area.humidity_entity_id!];
           } else {
-            // Fallback vers toutes les entités du device_class dans l'area
+            // Otherwise every entity of the device_class in the area
             entities = area.domains?.[`sensor:${device_class}`]
               ?.filter((entity_id) => this.#entities[entity_id] === undefined || isAggregatableEntity(this.#entities[entity_id]!));
           }
@@ -1367,7 +1367,7 @@ class Helper {
       }
       // device_class with a specific value: entities WITH this device_class
       else if (device_class) {
-        // Vérifier si on a une entité spécifique pour cette area
+        // Use the sensor chosen for this area in Home Assistant, if any
         if (domain === 'sensor') {
           if (device_class === 'temperature' && this.#isVisibleEntity(area.temperature_entity_id)) {
             return [this.#entities[area.temperature_entity_id!]].filter(Boolean) as StrategyEntity[];
@@ -1691,21 +1691,21 @@ class Helper {
       console.warn("Helper class should be initialized before calling this method!");
     }
 
-    // Si le domaine est "all", on traite tous les domaines directement pour optimiser les performances
+    // For "all", handle every domain at once: it is faster
     if (domain === "all") {
       const areaSlugs = Array.isArray(area_slug) ? area_slug : [area_slug];
 
       for (const slug of areaSlugs) {
         if (slug) {
-          // Pour chaque area, récupérer toutes les entités de tous les domaines
+          // For each area, every entity of every domain
           if (slug === "global") {
-            // Mode global : récupérer toutes les entités sauf undisclosed
+            // Global mode: every entity except undisclosed ones
             for (const cardDomain of ALL_HOME_ASSISTANT_DOMAINS) {
               if (device_class) {
                 const entities = getGlobalEntitiesExceptUndisclosed(cardDomain, device_class);
                 if (entities) results.push(...entities.map(transformer));
               } else {
-                // Récupérer toutes les device classes pour ce domaine
+                // Every device class of this domain
                 const domainTags = Object.keys(this.#domains).filter(tag => tag.startsWith(`${cardDomain}:`));
                 if (domainTags.length > 0) {
                   for (const domainTag of domainTags) {
@@ -1719,11 +1719,11 @@ class Helper {
               }
             }
           } else {
-            // Mode area spécifique : récupérer toutes les entités de l'area pour tous les domaines
+            // Single-area mode: every entity of the area, for every domain
             const area = this.#areas[slug];
             if (area?.domains) {
               for (const domainKey of Object.keys(area.domains)) {
-                // Filtrer par device_class si spécifié
+                // Filter by device_class when one is given
                 if (!device_class || domainKey === device_class || domainKey.endsWith(`:${device_class}`)) {
                   const entities = area.domains[domainKey];
                   if (entities) results.push(...entities.map(transformer));
@@ -1732,13 +1732,13 @@ class Helper {
             }
           }
         } else {
-          // Mode toutes les areas : récupérer toutes les entités de toutes les areas pour tous les domaines
+          // All-areas mode: every entity of every area, for every domain
           for (const area of Object.values(this.#areas)) {
             if (area.area_id === UNDISCLOSED) continue;
 
             if (area.domains) {
               for (const domainKey of Object.keys(area.domains)) {
-                // Filtrer par device_class si spécifié
+                // Filter by device_class when one is given
                 if (!device_class || domainKey === device_class || domainKey.endsWith(`:${device_class}`)) {
                   const entities = area.domains[domainKey];
                   if (entities) results.push(...entities.map(transformer));
@@ -1773,10 +1773,10 @@ class Helper {
           if (magic_entity) {
             entities = [magic_entity.entity_id];
           } else if (slug === "global") {
-            // Mode global : récupérer toutes les entités sauf undisclosed
+            // Global mode: every entity except undisclosed ones
             entities = getGlobalEntitiesExceptUndisclosed(domain, device_class);
           } else {
-            // Vérifier si on a une entité spécifique pour cette area
+            // Use the sensor chosen for this area in Home Assistant, if any
             const area = this.#areas[slug];
             if (area && domain === 'sensor') {
               if (device_class === 'temperature' && this.#isVisibleEntity(area.temperature_entity_id)) {
@@ -1784,11 +1784,11 @@ class Helper {
               } else if (device_class === 'humidity' && this.#isVisibleEntity(area.humidity_entity_id)) {
                 entities = [area.humidity_entity_id!];
               } else {
-                // Fallback vers toutes les entités du device_class dans l'area
+                // Otherwise every entity of the device_class in the area
                 entities = area.domains?.[createDomainTag(domain, device_class)];
               }
             } else {
-              // Pour les autres domaines, utiliser la logique normale
+              // Other domains take the usual path
               entities = this.#areas[slug]?.domains?.[createDomainTag(domain, device_class)];
             }
           }

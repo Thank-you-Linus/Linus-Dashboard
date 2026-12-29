@@ -30,7 +30,7 @@ class SceneSettings extends AbstractPopup {
       browser_mod: {
         service: "browser_mod.popup",
         data: {
-          title: "Configurer les scènes",
+          title: Helper.localize("component.hearth.entity.text.scene_settings_popup.name"),
           content: {
             type: "vertical-stack",
             cards: [
@@ -69,7 +69,7 @@ class SceneSettings extends AbstractPopup {
                       ],
                       card: {
                         type: "custom:mushroom-template-card",
-                        secondary: "Utiliser l'éclairage actuel",
+                        secondary: Helper.localize("component.hearth.entity.text.scene_settings_popup.state.use_current_lighting"),
                         multiline_secondary: true,
                         icon: "mdi:pencil",
                         layout: "vertical",
@@ -87,8 +87,8 @@ class SceneSettings extends AbstractPopup {
                 }
               )) : [{
                 type: "custom:mushroom-template-card",
-                primary: "Ajouter une nouvelle scène",
-                secondary: `Cliquer ici pour vous rendre sur la page des scènes`,
+                primary: Helper.localize("component.hearth.entity.text.scene_settings_popup.state.add_scene"),
+                secondary: Helper.localize("component.hearth.entity.text.scene_settings_popup.state.add_scene_hint"),
                 multiline_secondary: true,
                 icon: `mdi:palette`,
                 tap_action: {

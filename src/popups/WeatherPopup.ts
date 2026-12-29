@@ -1,3 +1,4 @@
+import { Helper } from "../Helper";
 import { PopupActionConfig } from "../types/homeassistant/data/lovelace";
 
 import { AbstractPopup } from "./AbstractPopup";
@@ -16,7 +17,7 @@ class WeatherPopup extends AbstractPopup {
       browser_mod: {
         service: "browser_mod.popup",
         data: {
-          title: "Météo",
+          title: Helper.localize("component.hearth.entity.text.weather_popup.name"),
           content: {
             type: "vertical-stack",
             cards: [

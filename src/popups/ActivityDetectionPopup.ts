@@ -83,7 +83,7 @@ import { AbstractPopup } from "./AbstractPopup";
  * Value: Proactive help to optimize smart home
  * 
  * 
- * 📊 PRIORITY 4 - Comparaison Contextualisée
+ * 📊 PRIORITY 4 - Contextual comparison
  * -------------------------------------------
  * Compare with other days/rooms:
  * 
@@ -118,7 +118,7 @@ import { AbstractPopup } from "./AbstractPopup";
  * Value: Security and awareness
  * 
  * 
- * 🏠 PRIORITY 6 - Mode Comparaison Multi-Pièces
+ * 🏠 PRIORITY 6 - Multi-room comparison
  * ----------------------------------------------
  * Consolidated view of all rooms:
  * 

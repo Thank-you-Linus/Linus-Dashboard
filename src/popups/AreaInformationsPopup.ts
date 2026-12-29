@@ -49,7 +49,7 @@ class AreaInformations extends AbstractPopup {
                                     {
                                         type: "custom:mushroom-entity-card",
                                         entity: area_state?.entity_id,
-                                        name: "Présence",
+                                        name: Helper.localize("component.hearth.entity.text.area_state_popup.state.presence"),
                                         secondary_info: "last-changed",
                                         color: "red",
                                         tap_action: device?.id ? {
@@ -73,7 +73,7 @@ class AreaInformations extends AbstractPopup {
                                     },
                                     {
                                         type: "custom:mushroom-template-card",
-                                        primary: "Recharger la pièce",
+                                        primary: Helper.localize("component.hearth.entity.text.area_state_popup.state.reload_area"),
                                         icon: "mdi:refresh",
                                         icon_color: "blue",
                                         tap_action: {
@@ -87,7 +87,7 @@ class AreaInformations extends AbstractPopup {
                             ...(!minimalist ? [
                                 {
                                     type: "custom:mushroom-template-card",
-                                    primary: `Configuration de la pièce :`,
+                                    primary: Helper.localize("component.hearth.entity.text.area_state_popup.state.area_configuration"),
                                     card_mod: {
                                         style: `ha-card {padding: 4px 12px!important;}`
                                     }
@@ -113,7 +113,7 @@ class AreaInformations extends AbstractPopup {
                                         {
                                             type: "template",
                                             entity: area_state?.entity_id,
-                                            content: `Étage : {{ state_attr('${area_state?.entity_id}', 'floor') }}`,
+                                            content: `${Helper.localize("component.hearth.entity.text.area_state_popup.state.floor")}: {{ state_attr('${area_state?.entity_id}', 'floor') }}`,
                                             icon: `
                                           {% set floor = state_attr('${area_state?.entity_id}', 'floor') %}
                                           {% if floor == "third" %}
@@ -134,19 +134,19 @@ class AreaInformations extends AbstractPopup {
                                         {
                                             type: "template",
                                             entity: area_state?.entity_id,
-                                            content: `Délai pièce vide : {{ state_attr('${area_state?.entity_id}', 'clear_timeout') }}s`,
+                                            content: `${Helper.localize("component.hearth.entity.text.area_state_popup.state.clear_timeout")}: {{ state_attr('${area_state?.entity_id}', 'clear_timeout') }}s`,
                                             icon: `mdi:camera-timer`,
                                         },
                                         {
                                             type: "template",
                                             entity: area_state?.entity_id,
-                                            content: `Interval mise à jour : {{ state_attr('${area_state?.entity_id}', 'update_interval') }}s`,
+                                            content: `${Helper.localize("component.hearth.entity.text.area_state_popup.state.update_interval")}: {{ state_attr('${area_state?.entity_id}', 'update_interval') }}s`,
                                             icon: `mdi:update`,
                                         },
                                         {
                                             type: "template",
                                             entity: area_state?.entity_id,
-                                            content: `Pièces adjacentes : ${adjoining_areas?.length ? adjoining_areas.join(' ') : 'Non défini'}`,
+                                            content: `${Helper.localize("component.hearth.entity.text.area_state_popup.state.adjoining_areas")}: ${adjoining_areas?.length ? adjoining_areas.join(' ') : Helper.localize("component.hearth.entity.text.area_state_popup.state.not_set")}`,
                                             icon: `mdi:view-dashboard-variant`,
                                         },
                                     ],
@@ -190,7 +190,7 @@ class AreaInformations extends AbstractPopup {
                             ...(!minimalist ? [
                                 {
                                     type: "custom:mushroom-template-card",
-                                    primary: `Présence détecté pour les états :`,
+                                    primary: Helper.localize("component.hearth.entity.text.area_state_popup.state.presence_states"),
                                     card_mod: {
                                         style: `ha-card {padding: 4px 12px!important;}`
                                     }
@@ -207,7 +207,7 @@ class AreaInformations extends AbstractPopup {
                                 },
                                 {
                                     type: "custom:mushroom-template-card",
-                                    primary: `Fonctionnalitées disponibles :`,
+                                    primary: Helper.localize("component.hearth.entity.text.area_state_popup.state.features"),
                                     card_mod: {
                                         style: `ha-card {padding: 4px 12px!important;}`
                                     }

@@ -22,7 +22,7 @@ Whichever it is, the steps below are the same: install Linus next to it, check a
 
 ## What Linus reads, what it adds
 
-- **Your areas, floors, devices and entities are read, never changed.** Linus never changes your areas, floors, devices or entities. It adds its own group devices and entities (one device per area, one per floor and one for the whole house, with "Linus Dashboard" as manufacturer). Excluding a domain in the integration options also stops Linus from creating the group entities of that domain.
+- **Your areas, floors, devices and entities are read, never changed.** Linus never changes your areas, floors, devices or entities. It adds its own group devices and entities (one device per area, one per floor and one for the whole house, with "Linus Dashboard" as manufacturer). The **Group entities** step of the integration options chooses the levels each kind of group is created at, or turns a kind off; excluding a domain also stops Linus from creating the group entities of that domain.
 - **Excluded and hidden items stay out.** Domains, device classes, entities, devices, areas, floors and labels you exclude in the Linus options do not appear, and neither do entities you have hidden in Home Assistant.
 - **Unavailable entities stay visible.** They are listed last and gathered in the Unavailable view, so you can fix them.
 - **Devices with no area are grouped in an unassigned area**, labelled "Area not found." (Home Assistant's own text, in your language). Assign them an area in Home Assistant to place them in the right room.

@@ -7,7 +7,7 @@
 
 ## 📋 Overview
 
-The **Chip System** in Linus Dashboard provides compact, interactive controls that appear next to titles throughout the interface. Chips allow users to quickly control groups of entities (e.g., "turn on all lights in living room") without opening detailed views.
+The **Chip System** in Hearth provides compact, interactive controls that appear next to titles throughout the interface. Chips allow users to quickly control groups of entities (e.g., "turn on all lights in living room") without opening detailed views.
 
 ### Key Concepts
 
@@ -791,4 +791,4 @@ console.log("UNDISCLOSED entities:", Helper.areas[UNDISCLOSED]?.domains);
 
 ---
 
-**This document is the definitive guide for understanding and modifying the chip system in Linus Dashboard.**
+**This document is the definitive guide for understanding and modifying the chip system in Hearth.**

@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 /**
  * generateView routing and devices subview registration (TK-62).
  *
- * Single import of src/linus-strategy on purpose: it calls
+ * Single import of src/hearth-strategy on purpose: it calls
  * `customElements.define`, which throws if the module is re-evaluated (see
  * settingsPopupImport.test.ts). The strategy class is not exported, so it is
  * reached through `customElements.get`.
@@ -29,7 +29,7 @@ vi.mock('../../src/Helper', () => ({
     awaitDeferredInit: vi.fn(async () => undefined),
     debug: false,
     get strategyOptions() { return { areas: {}, domains: {}, views: { devices: { hidden: false } } }; },
-    linus_dashboard_config: {},
+    hearth_config: {},
     get orderedAreas() { return [salon, orphans]; },
     get orderedFloors() { return [rdc]; },
     get areas() { return { salon, undisclosed: orphans }; },
@@ -70,13 +70,13 @@ vi.mock('../../src/views/DevicesView', () => ({
   },
 }));
 
-import '../../src/linus-strategy';
+import '../../src/hearth-strategy';
 import { devicesViewPath } from '../../src/utils/deviceSelector';
 
-const strategy = customElements.get('ll-strategy-linus-strategy') as any;
+const strategy = customElements.get('ll-strategy-hearth-strategy') as any;
 
 function generateView(options: Record<string, unknown>) {
-  return strategy.generateView({ view: { strategy: { type: 'custom:linus-strategy', options } }, hass: {} });
+  return strategy.generateView({ view: { strategy: { type: 'custom:hearth-strategy', options } }, hass: {} });
 }
 
 beforeEach(() => {

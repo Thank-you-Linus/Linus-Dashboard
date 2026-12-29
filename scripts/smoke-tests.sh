@@ -54,24 +54,24 @@ run_test() {
     fi
 }
 
-echo -e "${BLUE}🧪 Running Smoke Tests for Linus Dashboard${NC}"
+echo -e "${BLUE}🧪 Running Smoke Tests for Hearth${NC}"
 echo ""
 
 # Test 1: Check if build output exists
 print_step "Build Output Tests"
-run_test "Build output exists" "test -f custom_components/linus_dashboard/www/linus-strategy.js"
-run_test "Build output is not empty" "test -s custom_components/linus_dashboard/www/linus-strategy.js"
+run_test "Build output exists" "test -f custom_components/hearth/www/hearth-strategy.js"
+run_test "Build output is not empty" "test -s custom_components/hearth/www/hearth-strategy.js"
 
 # Test 2: Check manifest.json
 print_step "Manifest Tests"
-run_test "manifest.json exists" "test -f custom_components/linus_dashboard/manifest.json"
-run_test "manifest.json is valid JSON" "python3 -m json.tool custom_components/linus_dashboard/manifest.json"
+run_test "manifest.json exists" "test -f custom_components/hearth/manifest.json"
+run_test "manifest.json is valid JSON" "python3 -m json.tool custom_components/hearth/manifest.json"
 
 # Test 3: Check version consistency
 print_step "Version Consistency Tests"
 PACKAGE_VERSION=$(node -p "require('./package.json').version" 2>/dev/null)
-MANIFEST_VERSION=$(python3 -c "import json; print(json.load(open('custom_components/linus_dashboard/manifest.json'))['version'])" 2>/dev/null)
-CONST_VERSION=$(python3 -c "import sys; sys.path.insert(0, 'custom_components/linus_dashboard'); from const import VERSION; print(VERSION)" 2>/dev/null || echo "")
+MANIFEST_VERSION=$(python3 -c "import json; print(json.load(open('custom_components/hearth/manifest.json'))['version'])" 2>/dev/null)
+CONST_VERSION=$(python3 -c "import sys; sys.path.insert(0, 'custom_components/hearth'); from const import VERSION; print(VERSION)" 2>/dev/null || echo "")
 
 if [ "$PACKAGE_VERSION" = "$MANIFEST_VERSION" ] && [ "$PACKAGE_VERSION" = "$CONST_VERSION" ]; then
     print_success "Version consistency (all $PACKAGE_VERSION)"
@@ -87,7 +87,7 @@ run_test "README.md exists" "test -f README.md"
 run_test "README-fr.md exists" "test -f README-fr.md"
 run_test "LICENSE exists" "test -f LICENSE"
 run_test "hacs.json exists" "test -f hacs.json"
-run_test "__init__.py exists" "test -f custom_components/linus_dashboard/__init__.py"
+run_test "__init__.py exists" "test -f custom_components/hearth/__init__.py"
 
 # Test 5: Check hacs.json
 print_step "HACS Configuration Tests"
@@ -96,7 +96,7 @@ run_test "hacs.json is valid JSON" "python3 -m json.tool hacs.json"
 # Test 6: Basic JavaScript syntax check
 print_step "JavaScript Syntax Tests"
 if command -v node &> /dev/null; then
-    if node -c custom_components/linus_dashboard/www/linus-strategy.js 2>/dev/null; then
+    if node -c custom_components/hearth/www/hearth-strategy.js 2>/dev/null; then
         print_success "JavaScript syntax check"
         PASSED_TESTS=$((PASSED_TESTS + 1))
     else
@@ -113,7 +113,7 @@ fi
 print_step "Code Quality Tests"
 
 # Check for console.log in production build
-if grep -q "console\\.log" custom_components/linus_dashboard/www/linus-strategy.js 2>/dev/null; then
+if grep -q "console\\.log" custom_components/hearth/www/hearth-strategy.js 2>/dev/null; then
     print_warning "console.log found in build (consider removing for production)"
 else
     print_success "No console.log in production build"
@@ -121,7 +121,7 @@ else
 fi
 
 # Check build size (should be reasonable)
-BUILD_SIZE=$(stat -f%z custom_components/linus_dashboard/www/linus-strategy.js 2>/dev/null || stat -c%s custom_components/linus_dashboard/www/linus-strategy.js 2>/dev/null || echo "0")
+BUILD_SIZE=$(stat -f%z custom_components/hearth/www/hearth-strategy.js 2>/dev/null || stat -c%s custom_components/hearth/www/hearth-strategy.js 2>/dev/null || echo "0")
 if [ "$BUILD_SIZE" -gt 1000 ] && [ "$BUILD_SIZE" -lt 10000000 ]; then
     print_success "Build size is reasonable ($(numfmt --to=iec $BUILD_SIZE 2>/dev/null || echo "${BUILD_SIZE} bytes"))"
     PASSED_TESTS=$((PASSED_TESTS + 1))
@@ -142,9 +142,9 @@ fi
 
 # Test 9: Check ZIP creation (if it exists)
 print_step "Package Tests"
-if [ -f "custom_components/linus_dashboard/linus_dashboard.zip" ]; then
-    run_test "ZIP file exists" "test -f custom_components/linus_dashboard/linus_dashboard.zip"
-    run_test "ZIP file is valid" "unzip -t custom_components/linus_dashboard/linus_dashboard.zip"
+if [ -f "custom_components/hearth/hearth.zip" ]; then
+    run_test "ZIP file exists" "test -f custom_components/hearth/hearth.zip"
+    run_test "ZIP file is valid" "unzip -t custom_components/hearth/hearth.zip"
 else
     print_info "ZIP file not created yet (will be created during release)"
 fi
@@ -155,7 +155,7 @@ SENSITIVE_PATTERNS=("password" "api_key" "secret" "token" "private_key")
 FOUND_SENSITIVE=false
 
 for pattern in "${SENSITIVE_PATTERNS[@]}"; do
-    if grep -ri "$pattern" custom_components/linus_dashboard/www/linus-strategy.js 2>/dev/null | grep -v "// " | grep -v "/\*" > /dev/null; then
+    if grep -ri "$pattern" custom_components/hearth/www/hearth-strategy.js 2>/dev/null | grep -v "// " | grep -v "/\*" > /dev/null; then
         print_warning "Potential sensitive data pattern found: $pattern (please verify manually)"
         FOUND_SENSITIVE=true
     fi

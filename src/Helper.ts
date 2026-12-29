@@ -15,7 +15,7 @@ import {
   referenceUnit,
 } from "./utils/numericAggregate";
 import { IconResources } from "./types/homeassistant/data/frontend";
-import { LinusDashboardConfig } from "./types/homeassistant/data/linus_dashboard";
+import { HearthConfig } from "./types/homeassistant/data/hearth";
 import { LabelRegistryEntry } from "./types/homeassistant/data/label_registry";
 import { PerformanceProfiler } from "./utils/performanceProfiler";
 
@@ -205,10 +205,10 @@ class Helper {
   /**
    * Set to true for more verbose information in the console.
    *
-   * @type {LinusDashboardConfig}
+   * @type {HearthConfig}
    * @private
    */
-  static #linus_dashboard_config: LinusDashboardConfig;
+  static #hearth_config: HearthConfig;
   /** Areas holding a camera hidden from this (non-admin) user. */
   static #areasWithHiddenCamera = new Set<string>();
   /** Entities hidden from this (non-admin) user; empty for an admin. */
@@ -612,9 +612,9 @@ class Helper {
   }
 
   /**
-   * Get the linus_dashboard_config from Home Assistant's frontend.
+   * Get the hearth_config from Home Assistant's frontend.
    *
-   * @returns {LinusDashboardConfig}
+   * @returns {HearthConfig}
    * @static
    */
   /**
@@ -632,8 +632,8 @@ class Helper {
     return this.#areasWithHiddenCamera.has(areaId);
   }
 
-  static get linus_dashboard_config(): LinusDashboardConfig {
-    return this.#linus_dashboard_config;
+  static get hearth_config(): HearthConfig {
+    return this.#hearth_config;
   }
 
   /**
@@ -710,7 +710,7 @@ class Helper {
         info.hass.callWS({ type: "config/label_registry/list" }),
         info.hass.callWS({ type: "frontend/get_icons", category: "entity_component" }),
         info.hass.callWS({ type: "frontend/get_icons", category: "services" }),
-        info.hass.callWS({ type: "linus_dashboard/get_config" }),
+        info.hass.callWS({ type: "hearth/get_config" }),
       ]);
     } catch (e) {
       Helper.logError("An error occurred while querying Home assistant's registries!", e);
@@ -719,7 +719,7 @@ class Helper {
       PerformanceProfiler.end(wsKey, { registryCount: 8 });
     }
 
-    const [entities, devices, areas, floors, labelsList, entity_component_icons, services_icons, linus_dashboard_config] = homeAssistantRegistries as [any[], any[], any[], any[], any[], { resources: any }, { resources: any }, LinusDashboardConfig];
+    const [entities, devices, areas, floors, labelsList, entity_component_icons, services_icons, hearth_config] = homeAssistantRegistries as [any[], any[], any[], any[], any[], { resources: any }, { resources: any }, HearthConfig];
 
     // Preserve HA ordering: the array index returned by config/area_registry/list and
     // config/floor_registry/list is the order Home Assistant shows, the user's own order included.
@@ -732,14 +732,14 @@ class Helper {
     });
 
     this.#icons = merge(entity_component_icons.resources, services_icons.resources);
-    this.#linus_dashboard_config = linus_dashboard_config;
+    this.#hearth_config = hearth_config;
 
     // Hidden from non-admin users (sent by the backend for a non-admin only;
     // display only, not a security boundary): these entities, and every
     // group containing one of them, are removed from the states the whole
     // dashboard is generated from, so no view, popup, chip or server-side
     // aggregate lookup can reach them.
-    const hiddenEntityIds = linus_dashboard_config?.hidden_entity_ids ?? [];
+    const hiddenEntityIds = hearth_config?.hidden_entity_ids ?? [];
     this.#hiddenEntityIds = new Set();
     this.#areasWithHiddenCamera = new Set();
     if (hiddenEntityIds.length > 0) {
@@ -770,12 +770,12 @@ class Helper {
       areas: areas.length,
       floors: floors.length,
       labels: Object.keys(this.#labels).length,
-      embedded_dashboards: linus_dashboard_config.embedded_dashboards?.length ?? 0
+      embedded_dashboards: hearth_config.embedded_dashboards?.length ?? 0
     });
 
     // Use backend debug setting if available, otherwise fall back to local config
-    if (typeof linus_dashboard_config.debug !== 'undefined') {
-      this.#debug = linus_dashboard_config.debug;
+    if (typeof hearth_config.debug !== 'undefined') {
+      this.#debug = hearth_config.debug;
     } else {
       // Fallback to local config for backward compatibility
       this.#debug = this.#strategyOptions.debug;
@@ -805,7 +805,7 @@ class Helper {
     });
 
     // Build exclusion Sets early for O(1) checks during entity processing
-    const initExcludedTargets = linus_dashboard_config?.excluded_targets;
+    const initExcludedTargets = hearth_config?.excluded_targets;
     this.#excludedEntityIds = new Set(initExcludedTargets?.entity_id ?? []);
     this.#excludedAreaIds = new Set(initExcludedTargets?.area_id ?? []);
     this.#excludedDeviceIds = new Set(initExcludedTargets?.device_id ?? []);
@@ -826,9 +826,9 @@ class Helper {
       for (const entity of entities) if (hasExcludedLabel(entity)) this.#excludedEntityIds.add(entity.entity_id);
     }
 
-    const excludedIntegrations = new Set(linus_dashboard_config?.excluded_integrations ?? []);
-    const excludedDomains = new Set(linus_dashboard_config?.excluded_domains ?? []);
-    const excludedDeviceClasses = new Set(linus_dashboard_config?.excluded_device_classes ?? []);
+    const excludedIntegrations = new Set(hearth_config?.excluded_integrations ?? []);
+    const excludedDomains = new Set(hearth_config?.excluded_domains ?? []);
+    const excludedDeviceClasses = new Set(hearth_config?.excluded_device_classes ?? []);
 
     const entityKey = PerformanceProfiler.start('Helper.initialize.entities');
     this.#entities = entities.reduce((acc: any, entity: any) => {
@@ -890,12 +890,12 @@ class Helper {
       acc[entity.entity_id] = enrichedEntity;
 
       // Exclude Magic Areas/Linus Brain's own aggregate entities (as before)
-      // and now also Linus Dashboard's own group entities — the same
+      // and now also Hearth's own group entities — the same
       // self-inclusion risk documented in entity_group.py's CRITICAL
       // PATTERN comment applies here too, now that area-scoped group
       // devices are actually placed in their real HA area (see
       // ensure_area_device_placed): without this, e.g.
-      // light.linus_dashboard_all_lights_area_salon would show up as an
+      // light.hearth_all_lights_area_salon would show up as an
       // extra "individual" tile in the Salon light popup, indistinguishable
       // from a real light.
       const isOwnAggregateEntity = OWN_AGGREGATE_PLATFORMS.has(entity.platform);
@@ -1091,15 +1091,15 @@ class Helper {
     // Generate extra_views from embedded_dashboards configuration
     // Note: The actual view metadata (title, icon, type) will be populated
     // by the strategy when loading the embedded dashboards
-    if (linus_dashboard_config.embedded_dashboards?.length) {
+    if (hearth_config.embedded_dashboards?.length) {
 
       if (!this.#strategyOptions.extra_views) {
         this.#strategyOptions.extra_views = [];
       }
 
-      for (const embedConfig of linus_dashboard_config.embedded_dashboards) {
+      for (const embedConfig of hearth_config.embedded_dashboards) {
         const embedCard: any = {
-          type: "linus.embed_view",
+          type: "hearth.embed_view",
           dashboard: embedConfig.dashboard,
           view_index: embedConfig.view_index,
         };
@@ -1183,7 +1183,7 @@ class Helper {
    */
   static async refresh(info: generic.DashBoardInfo): Promise<void> {
     if (this.#debug) {
-      console.warn('[Linus Dashboard] Refreshing registries...');
+      console.warn('[Hearth] Refreshing registries...');
     }
 
     try {
@@ -1194,12 +1194,12 @@ class Helper {
       await this.initialize(info);
 
       if (this.#debug) {
-        console.warn('[Linus Dashboard] Registries refreshed successfully');
+        console.warn('[Hearth] Registries refreshed successfully');
       }
 
       // Fire custom event to notify dashboard components
       if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('linus-dashboard-refreshed', {
+        window.dispatchEvent(new CustomEvent('hearth-refreshed', {
           detail: { timestamp: Date.now() }
         }));
       }
@@ -1510,7 +1510,7 @@ class Helper {
   static logDebug(message: string, ...args: unknown[]): void {
     if (Helper.debug) {
       // eslint-disable-next-line no-console
-      console.debug(`[Linus Dashboard] ${message}`, ...args);
+      console.debug(`[Hearth] ${message}`, ...args);
     }
   }
 
@@ -2263,20 +2263,20 @@ export { Helper };
 // Expose refresh function globally for browser_mod navigation and console access
 declare global {
   interface Window {
-    refreshLinusDashboard?: () => Promise<void>;
+    refreshHearth?: () => Promise<void>;
   }
 }
 
 // Make refresh callable from browser console or browser_mod
 if (typeof window !== 'undefined') {
-  window.refreshLinusDashboard = async (): Promise<void> => {
+  window.refreshHearth = async (): Promise<void> => {
     try {
       // Get current hass instance from home-assistant element
       const homeAssistant = document.querySelector('home-assistant') as any;
       const hass = homeAssistant?.hass;
 
       if (!hass) {
-        console.error('[Linus Dashboard] Cannot refresh: hass instance not found');
+        console.error('[Hearth] Cannot refresh: hass instance not found');
         return;
       }
 
@@ -2297,7 +2297,7 @@ if (typeof window !== 'undefined') {
       window.location.reload();
 
     } catch (error) {
-      console.error('[Linus Dashboard] Refresh failed:', error);
+      console.error('[Hearth] Refresh failed:', error);
 
       // Try to show error in Home Assistant logs
       const homeAssistant = document.querySelector('home-assistant') as any;
@@ -2305,7 +2305,7 @@ if (typeof window !== 'undefined') {
       if (hass) {
         try {
           await hass.callService('system_log', 'write', {
-            message: `[Linus Dashboard] Refresh failed: ${error}`,
+            message: `[Hearth] Refresh failed: ${error}`,
             level: 'error',
           });
         } catch (_) {

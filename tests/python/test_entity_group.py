@@ -1,7 +1,7 @@
 """Unit tests for entity_group.py's exclusion parsing and group-attribute helpers."""
 
-from custom_components.linus_dashboard.const import DOMAIN
-from custom_components.linus_dashboard.entity_group import (
+from custom_components.hearth.const import DOMAIN
+from custom_components.hearth.entity_group import (
     ExclusionConfig,
     compute_group_attributes,
     domain_is_excluded,
@@ -215,7 +215,7 @@ def set_sub_group(
     unavailable_entity_ids: list[str] | None = None,
     members: list[str] | None = None,
 ) -> None:
-    """Register a state shaped exactly like a Linus Dashboard group entity's."""
+    """Register a state shaped exactly like a Hearth group entity's."""
     fake_states.set(
         entity_id,
         state,
@@ -235,14 +235,14 @@ def test_floor_light_group_counts_lamps_not_rooms(mock_hass, fake_states):
     mock_hass.data[DOMAIN] = {"icons": LIGHT_ICONS}
     set_sub_group(
         fake_states,
-        "light.linus_dashboard_all_lights_area_salon",
+        "light.hearth_all_lights_area_salon",
         "on",
         active_entity_ids=["light.salon_1", "light.salon_2"],
         total=3,
     )
     set_sub_group(
         fake_states,
-        "light.linus_dashboard_all_lights_area_cuisine",
+        "light.hearth_all_lights_area_cuisine",
         "on",
         active_entity_ids=["light.cuisine_1"],
         total=2,
@@ -253,8 +253,8 @@ def test_floor_light_group_counts_lamps_not_rooms(mock_hass, fake_states):
         domain="light",
         device_class=None,
         member_entity_ids=[
-            "light.linus_dashboard_all_lights_area_salon",
-            "light.linus_dashboard_all_lights_area_cuisine",
+            "light.hearth_all_lights_area_salon",
+            "light.hearth_all_lights_area_cuisine",
         ],
     )
 
@@ -268,8 +268,8 @@ def test_floor_light_group_counts_lamps_not_rooms(mock_hass, fake_states):
     assert attrs["total"] == 5
     # ATTR_ENTITY_ID still lists DIRECT members — HA's more-info dialog needs it.
     assert attrs["entity_id"] == [
-        "light.linus_dashboard_all_lights_area_salon",
-        "light.linus_dashboard_all_lights_area_cuisine",
+        "light.hearth_all_lights_area_salon",
+        "light.hearth_all_lights_area_cuisine",
     ]
 
 
@@ -277,14 +277,14 @@ def test_floor_cover_group_counts_covers_not_rooms(mock_hass, fake_states):
     mock_hass.data[DOMAIN] = {"icons": COVER_ICONS}
     set_sub_group(
         fake_states,
-        "cover.linus_dashboard_all_covers_area_salon",
+        "cover.hearth_all_covers_area_salon",
         "open",
         active_entity_ids=["cover.salon_1", "cover.salon_2"],
         total=2,
     )
     set_sub_group(
         fake_states,
-        "cover.linus_dashboard_all_covers_area_chambre",
+        "cover.hearth_all_covers_area_chambre",
         "open",
         active_entity_ids=["cover.chambre_1"],
         total=4,
@@ -295,8 +295,8 @@ def test_floor_cover_group_counts_covers_not_rooms(mock_hass, fake_states):
         domain="cover",
         device_class=None,
         member_entity_ids=[
-            "cover.linus_dashboard_all_covers_area_salon",
-            "cover.linus_dashboard_all_covers_area_chambre",
+            "cover.hearth_all_covers_area_salon",
+            "cover.hearth_all_covers_area_chambre",
         ],
     )
 
@@ -462,8 +462,8 @@ def test_missing_leaf_in_area_group_propagates_to_floor_and_global(
     # unavailable at the area, the floor and the global scope.
     mock_hass.data[DOMAIN] = {"icons": LIGHT_ICONS}
     fake_states.set("light.salon_1", "on")
-    area_id = "light.linus_dashboard_all_lights_area_salon"
-    floor_id = "light.linus_dashboard_all_lights_floor_ground"
+    area_id = "light.hearth_all_lights_area_salon"
+    floor_id = "light.hearth_all_lights_floor_ground"
     area_members = ["light.salon_1", "light.salon_ghost"]
 
     area = compute_group_attributes(

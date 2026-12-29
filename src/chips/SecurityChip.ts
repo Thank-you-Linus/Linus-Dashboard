@@ -162,7 +162,7 @@ class SecurityChip extends AbstractChip {
       ...Helper.getEntityIds({ domain: "binary_sensor", device_class: "carbon_monoxide" })
     ];
 
-    const alarmEntityIds = Helper.linus_dashboard_config?.alarm_entity_ids || [];
+    const alarmEntityIds = Helper.hearth_config?.alarm_entity_ids || [];
 
     const accessIds = [
       ...Helper.getEntityIds({ domain: "binary_sensor", device_class: "door" }),

@@ -17,8 +17,8 @@ vi.mock('../../src/Helper', () => ({
     localize: (key: string) => {
       const table: Record<string, string> = {
         'state.default.unavailable': 'Unavailable',
-        'component.linus_dashboard.entity.text.unavailable_view.state.all_good_title': 'Everything is fine',
-        'component.linus_dashboard.entity.text.unavailable_view.state.all_good_subtitle': 'No unavailable entities',
+        'component.hearth.entity.text.unavailable_view.state.all_good_title': 'Everything is fine',
+        'component.hearth.entity.text.unavailable_view.state.all_good_subtitle': 'No unavailable entities',
       };
       return table[key] ?? '';
     },

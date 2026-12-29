@@ -26,7 +26,7 @@ class TagsView {
    * @private
    */
   config: views.ViewConfig = {
-    title: Helper.localize("component.linus_dashboard.entity.text.tags_view.state.title") || "Tags",
+    title: Helper.localize("component.hearth.entity.text.tags_view.state.title") || "Tags",
     icon: "mdi:tag-multiple",
     type: "sections",
     subview: false,
@@ -121,7 +121,7 @@ class TagsView {
     entityIds: string[]
   ): TemplateCardConfig {
     // Count entities text
-    const entitiesText = Helper.localize("component.linus_dashboard.entity.text.tags_view.state.entities") || "entities";
+    const entitiesText = Helper.localize("component.hearth.entity.text.tags_view.state.entities") || "entities";
 
     // Build secondary text: description (if exists) + entity count
     let secondaryText = `${entityIds.length} ${entitiesText}`;
@@ -176,8 +176,8 @@ class TagsView {
     const cards: any[] = [];
 
     // 1. Status card + "View All" button on same line (horizontal-stack)
-    const entitiesText = Helper.localize("component.linus_dashboard.entity.text.tags_view.state.entities") || "entities";
-    const viewLabel = Helper.localize("component.linus_dashboard.entity.text.aggregate_popup.state.view_all") || "View All";
+    const entitiesText = Helper.localize("component.hearth.entity.text.tags_view.state.entities") || "entities";
+    const viewLabel = Helper.localize("component.hearth.entity.text.aggregate_popup.state.view_all") || "View All";
     const currentPath = window.location.pathname;
 
     const statusCard = {
@@ -208,7 +208,7 @@ class TagsView {
 
     // 3. Separator "Individual Controls"
     if (entityIds.length > 1) {
-      const subtitle = Helper.localize("component.linus_dashboard.entity.text.aggregate_popup.state.individual_controls") || "Individual Controls";
+      const subtitle = Helper.localize("component.hearth.entity.text.aggregate_popup.state.individual_controls") || "Individual Controls";
       cards.push({
         type: "custom:mushroom-title-card",
         subtitle,
@@ -271,7 +271,7 @@ class TagsView {
     if (globalSection.cards.length === 0) {
       globalSection.cards.push({
         type: "custom:mushroom-template-card",
-        primary: Helper.localize("component.linus_dashboard.entity.text.tags_view.state.no_entities") || "No labels found",
+        primary: Helper.localize("component.hearth.entity.text.tags_view.state.no_entities") || "No labels found",
         icon: "mdi:tag-off",
         icon_color: "grey",
       } as TemplateCardConfig);

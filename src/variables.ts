@@ -1,18 +1,18 @@
 export const LINUS_BRAIN_DOMAIN = "linus_brain";
 export const MAGIC_AREAS_DOMAIN = "magic_areas";
 export const MAGIC_AREAS_NAME = "Magic Areas";
-export const LINUS_DASHBOARD_DOMAIN = "linus_dashboard";
+export const HEARTH_DOMAIN = "hearth";
 
 /**
  * Platforms whose entities are our own aggregates/groups (Magic Areas,
- * Linus Brain, Linus Dashboard) rather than "real" member entities.
+ * Linus Brain, Hearth) rather than "real" member entities.
  * Single source of truth for the self-inclusion guard: such entities must
  * never be listed as individual members of an area, domain or device.
  */
 export const OWN_AGGREGATE_PLATFORMS: ReadonlySet<string> = new Set([
   MAGIC_AREAS_DOMAIN,
   LINUS_BRAIN_DOMAIN,
-  LINUS_DASHBOARD_DOMAIN,
+  HEARTH_DOMAIN,
 ]);
 
 export const UNAVAILABLE = "unavailable";
@@ -151,7 +151,7 @@ export const MEDIA_SCREEN_INACTIVE_STATES = ["off", "standby", "unavailable", "u
  * section badge, aggregate icon).
  *
  * DUPLICATED ON PURPOSE, cross-language: this is an exact mirror of
- * `custom_components/linus_dashboard/aggregate.py`'s `DOMAIN_ACTIVE_STATES`,
+ * `custom_components/hearth/aggregate.py`'s `DOMAIN_ACTIVE_STATES`,
  * which is the authoritative table. A chip renders its count from the server
  * entity's `active_count`, while the popup opened from that same chip recounts
  * the same perimeter client-side from this table — so any divergence makes the

@@ -36,7 +36,7 @@ import StrategyFloor = generic.StrategyFloor;
 
 /**
  * Domains whose diagnostic/config entities are never aggregated as readings.
- * Mirror of CATEGORY_FILTERED_DOMAINS in custom_components/linus_dashboard/entity_group.py.
+ * Mirror of CATEGORY_FILTERED_DOMAINS in custom_components/hearth/entity_group.py.
  */
 const CATEGORY_FILTERED_DOMAINS = new Set(['sensor', 'binary_sensor']);
 
@@ -225,12 +225,12 @@ function shouldCreateItem(params: {
     const { domain, device_class, magic_device_id, area_slugs, domains } = params;
 
     // Check excluded domains
-    if (Helper.linus_dashboard_config?.excluded_domains?.includes(domain)) {
+    if (Helper.hearth_config?.excluded_domains?.includes(domain)) {
         return false;
     }
 
     // Check excluded device classes
-    if (device_class && Helper.linus_dashboard_config?.excluded_device_classes?.includes(device_class)) {
+    if (device_class && Helper.hearth_config?.excluded_device_classes?.includes(device_class)) {
         return false;
     }
 
@@ -469,12 +469,12 @@ export function createGlobalScopeChips(
         }
 
         // Check excluded domains
-        if (Helper.linus_dashboard_config?.excluded_domains?.includes(domain)) {
+        if (Helper.hearth_config?.excluded_domains?.includes(domain)) {
             continue;
         }
 
         // Check excluded device classes
-        if (device_class && Helper.linus_dashboard_config?.excluded_device_classes?.includes(device_class)) {
+        if (device_class && Helper.hearth_config?.excluded_device_classes?.includes(device_class)) {
             continue;
         }
 
@@ -539,12 +539,12 @@ export function createAreaScopeChips(
         }
 
         // Check excluded domains
-        if (Helper.linus_dashboard_config?.excluded_domains?.includes(domain)) {
+        if (Helper.hearth_config?.excluded_domains?.includes(domain)) {
             continue;
         }
 
         // Check excluded device classes
-        if (device_class && Helper.linus_dashboard_config?.excluded_device_classes?.includes(device_class)) {
+        if (device_class && Helper.hearth_config?.excluded_device_classes?.includes(device_class)) {
             continue;
         }
 
@@ -611,12 +611,12 @@ export function createFloorScopeChips(
         }
 
         // Check excluded domains
-        if (Helper.linus_dashboard_config?.excluded_domains?.includes(domain)) {
+        if (Helper.hearth_config?.excluded_domains?.includes(domain)) {
             continue;
         }
 
         // Check excluded device classes
-        if (device_class && Helper.linus_dashboard_config?.excluded_device_classes?.includes(device_class)) {
+        if (device_class && Helper.hearth_config?.excluded_device_classes?.includes(device_class)) {
             continue;
         }
 
@@ -661,9 +661,9 @@ export function createFloorScopeChips(
  */
 export const getDomainTranslationKey = memoize(function getDomainTranslationKey(domain: string, device_class?: string) {
     if (domain === 'scene') return 'ui.dialogs.quick-bar.commands.navigation.scene'
-    // "devices" is a Linus Dashboard view, not a Home Assistant domain. It must be
+    // "devices" is a Hearth view, not a Home Assistant domain. It must be
     // matched before the device_class test: view titles pass device_class "_".
-    if (domain === 'devices') return 'component.linus_dashboard.entity.text.devices_view.name'
+    if (domain === 'devices') return 'component.hearth.entity.text.devices_view.name'
     // Any domain can have a device_class-specific name (cover: gate/garage/...,
     // media_player: tv/speaker/..., not just binary_sensor/sensor) — gating this
     // on AGGREGATE_DOMAINS made every cover show HA's generic "Opening" name
@@ -728,7 +728,7 @@ export function getDevicesViewTitle(scopeName?: string): string {
  */
 export function getDevicesAreaName(area: StrategyArea): string {
     return area.area_id === UNDISCLOSED
-        ? localizeOr("component.linus_dashboard.entity.text.devices_view.state.no_area", "No area")
+        ? localizeOr("component.hearth.entity.text.devices_view.state.no_area", "No area")
         : getAreaName(area);
 }
 
@@ -772,7 +772,7 @@ export const getStateTranslationKey = memoize(function getStateTranslationKey(st
  * @returns {string} - The floor name.
  */
 export const getFloorName = memoize(function getFloorName(floor: StrategyFloor): string {
-    return floor.floor_id === UNDISCLOSED ? (Helper.localize("component.linus_dashboard.entity.text.common_labels.state.other_areas") || "Other areas") : floor.name
+    return floor.floor_id === UNDISCLOSED ? (Helper.localize("component.hearth.entity.text.common_labels.state.other_areas") || "Other areas") : floor.name
 }, { name: 'getFloorName', maxSize: 50 });
 
 /**
@@ -1066,8 +1066,8 @@ export async function processEntitiesForAreaOrFloorView({
     }
 
     // Pre-compute excluded sets for O(1) lookup in inner loop
-    const excludedDomains = new Set(Helper.linus_dashboard_config?.excluded_domains ?? []);
-    const excludedDeviceClasses = new Set(Helper.linus_dashboard_config?.excluded_device_classes ?? []);
+    const excludedDomains = new Set(Helper.hearth_config?.excluded_domains ?? []);
+    const excludedDeviceClasses = new Set(Helper.hearth_config?.excluded_device_classes ?? []);
 
     for (const area of areas) {
         if (!area) continue;
@@ -1246,7 +1246,7 @@ export async function processEntitiesForAreaOrFloorView({
 
             const titleCard = {
                 type: "heading",
-                heading: Helper.localize("component.linus_dashboard.entity.text.common_labels.state.other_devices") || "Other devices",
+                heading: Helper.localize("component.hearth.entity.text.common_labels.state.other_devices") || "Other devices",
                 heading_style: "title",
                 icon: "mdi:dots-horizontal",
                 badges: [],

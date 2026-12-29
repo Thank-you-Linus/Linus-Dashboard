@@ -31,8 +31,8 @@ Pull requests are the best way to propose changes to the codebase.
 #### 1. Clone and open the project
 
 ```bash
-git clone https://github.com/Thank-you-Linus/Linus-Dashboard.git
-cd Linus-Dashboard
+git clone https://github.com/flatline-84/Hearth.git
+cd Hearth
 code .
 ```
 
@@ -118,13 +118,13 @@ and set `HA_TOKEN` in `.env` yourself from a token created in the UI
 ### 📁 Project Structure
 
 ```
-/workspaces/Linus-Dashboard/
+/workspaces/Hearth/
 ├── .devcontainer.json          # Dev container configuration
 ├── .vscode/
 │   ├── launch.json            # Debug configurations
 │   └── tasks.json             # VS Code tasks
 ├── config/                    # Home Assistant configuration
-├── custom_components/         # Linus Dashboard component
+├── custom_components/         # Hearth component
 ├── src/                       # TypeScript source code
 ├── scripts/                   # Utility scripts
 └── package.json              # Node.js dependencies
@@ -139,7 +139,7 @@ and set `HA_TOKEN` in `.env` yourself from a token created in the UI
 5. **Update** documentation if necessary
 6. **Submit** your pull request!
 
-Do not commit the frontend build: `npm run build` output in `custom_components/linus_dashboard/www/` is ignored by git, and CI builds every pull request. Two CI checks must be green before a merge into `main`: the frontend tests (Vitest) and the committed build guard. GitHub does not block the merge on them yet, so the maintainer reads them first; formatting (`ruff format --check`) is not required yet. See [AGENTS.md](AGENTS.md) for the checks to run and the rules that come up in review. It is written for AI coding agents, and it applies to everyone.
+Do not commit the frontend build: `npm run build` output in `custom_components/hearth/www/` is ignored by git, and CI builds every pull request. Two CI checks must be green before a merge into `main`: the frontend tests (Vitest) and the committed build guard. GitHub does not block the merge on them yet, so the maintainer reads them first; formatting (`ruff format --check`) is not required yet. See [AGENTS.md](AGENTS.md) for the checks to run and the rules that come up in review. It is written for AI coding agents, and it applies to everyone.
 
 ## 🐛 Report bugs
 
@@ -166,7 +166,7 @@ Report a bug by [opening a new issue](../../issues/new/choose)!
 
 ## 🧪 Test your code
 
-This custom component is based on the [Linus Dashboard template](https://github.com/Thank-you-Linus/Linus-Dashboard).
+This custom component is based on the [Hearth template](https://github.com/flatline-84/Hearth).
 
 The containerized development environment provides:
 - A standalone Home Assistant instance
@@ -209,8 +209,8 @@ Les pull requests sont la meilleure façon de proposer des modifications au code
 #### 1. Cloner et ouvrir le projet
 
 ```bash
-git clone https://github.com/Thank-you-Linus/Linus-Dashboard.git
-cd Linus-Dashboard
+git clone https://github.com/flatline-84/Hearth.git
+cd Hearth
 code .
 ```
 
@@ -297,13 +297,13 @@ créé dans l'interface (**Profil → Sécurité → Jetons**) — voir `.env.ex
 ### 📁 Structure du projet
 
 ```
-/workspaces/Linus-Dashboard/
+/workspaces/Hearth/
 ├── .devcontainer.json          # Configuration du conteneur de dev
 ├── .vscode/
 │   ├── launch.json            # Configurations de debug
 │   └── tasks.json             # Tâches VS Code
 ├── config/                    # Configuration Home Assistant
-├── custom_components/         # Composant Linus Dashboard
+├── custom_components/         # Composant Hearth
 ├── src/                       # Code source TypeScript
 ├── scripts/                   # Scripts utilitaires
 └── package.json              # Dépendances Node.js
@@ -318,7 +318,7 @@ créé dans l'interface (**Profil → Sécurité → Jetons**) — voir `.env.ex
 5. **Mettre à jour** la documentation si nécessaire
 6. **Soumettre** votre pull request !
 
-Ne commitez pas le build du frontend : le résultat de `npm run build` dans `custom_components/linus_dashboard/www/` est ignoré par git, et la CI construit chaque pull request. Deux vérifications de la CI doivent être vertes avant un merge dans `main` : les tests frontend (Vitest) et la garde de build commité. GitHub ne bloque pas encore le merge sur elles : le mainteneur les lit avant ; le formatage (`ruff format --check`) n'est pas encore exigé. Voir [AGENTS.md](AGENTS.md) pour les vérifications à lancer et les règles qui reviennent en revue. Il est écrit pour les agents IA, et il vaut pour tout le monde.
+Ne commitez pas le build du frontend : le résultat de `npm run build` dans `custom_components/hearth/www/` est ignoré par git, et la CI construit chaque pull request. Deux vérifications de la CI doivent être vertes avant un merge dans `main` : les tests frontend (Vitest) et la garde de build commité. GitHub ne bloque pas encore le merge sur elles : le mainteneur les lit avant ; le formatage (`ruff format --check`) n'est pas encore exigé. Voir [AGENTS.md](AGENTS.md) pour les vérifications à lancer et les règles qui reviennent en revue. Il est écrit pour les agents IA, et il vaut pour tout le monde.
 
 ## 🐛 Signaler des bugs
 
@@ -345,7 +345,7 @@ Signaler un bug en [ouvrant une nouvelle issue](../../issues/new/choose) !
 
 ## 🧪 Tester votre code
 
-Ce composant personnalisé est basé sur le [template Linus Dashboard](https://github.com/Thank-you-Linus/Linus-Dashboard).
+Ce composant personnalisé est basé sur le [template Hearth](https://github.com/flatline-84/Hearth).
 
 L'environnement de développement en conteneur fournit :
 - Une instance Home Assistant autonome

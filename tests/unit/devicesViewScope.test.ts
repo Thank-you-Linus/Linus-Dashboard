@@ -32,8 +32,8 @@ vi.mock('../../src/Helper', () => ({
     isDeviceExcluded: (id: string) => excludedDevices.has(id),
     logError: vi.fn(),
     localize: (key: string) => ({
-      'component.linus_dashboard.entity.text.devices_view.name': 'Appareils',
-      'component.linus_dashboard.entity.text.devices_view.state.no_devices': 'Aucun appareil trouvé',
+      'component.hearth.entity.text.devices_view.name': 'Appareils',
+      'component.hearth.entity.text.devices_view.state.no_devices': 'Aucun appareil trouvé',
     } as Record<string, string>)[key] ?? 'translation not found',
   },
 }));

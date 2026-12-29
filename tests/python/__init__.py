@@ -1,1 +1,1 @@
-"""Backend unit tests for the Linus Dashboard custom component."""
+"""Backend unit tests for the Hearth custom component."""

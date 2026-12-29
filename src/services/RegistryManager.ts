@@ -12,7 +12,7 @@ import type { DeviceRegistryEntry } from "../types/homeassistant/data/device_reg
 import type { AreaRegistryEntry } from "../types/homeassistant/data/area_registry";
 import type { FloorRegistryEntry } from "../types/homeassistant/data/floor_registry";
 import { generic } from "../types/strategy/generic";
-import { LinusDashboardConfig } from "../types/homeassistant/data/linus_dashboard";
+import { HearthConfig } from "../types/homeassistant/data/hearth";
 import { createDomainTag } from "../utils/domainTagHelper";
 import { groupEntitiesByDomain, slugify } from "../utils";
 import { UNDISCLOSED } from "../variables";
@@ -35,7 +35,7 @@ export interface RegistryInitInfo {
     [key: string]: any; // For HomeAssistant object methods
   };
   config: generic.StrategyConfig;
-  linus_dashboard_config: LinusDashboardConfig;
+  hearth_config: HearthConfig;
 }
 
 /**
@@ -50,7 +50,7 @@ export class RegistryManager {
   private static areas: Record<string, StrategyArea> = {};
   private static floors: Record<string, StrategyFloor> = {};
   private static hassStates: HassEntities;
-  private static linusDashboardConfig: LinusDashboardConfig;
+  private static hearthConfig: HearthConfig;
   private static strategyOptions: generic.StrategyConfig;
   private static entityResolver: any;
   private static initialized = false;
@@ -63,7 +63,7 @@ export class RegistryManager {
   static async initialize(info: RegistryInitInfo): Promise<void> {
     this.hassStates = info.hass.states;
     this.strategyOptions = info.config;
-    this.linusDashboardConfig = info.linus_dashboard_config;
+    this.hearthConfig = info.hearth_config;
 
     // Initialize registries
     await this.#initializeEntities(info);
@@ -268,10 +268,10 @@ export class RegistryManager {
   }
 
   /**
-   * Get Linus Dashboard config
+   * Get Hearth config
    */
-  static getLinusDashboardConfig(): LinusDashboardConfig {
-    return this.linusDashboardConfig;
+  static getHearthConfig(): HearthConfig {
+    return this.hearthConfig;
   }
 
   /**

@@ -110,9 +110,9 @@ class CoverPopup extends AggregatePopup {
     const icons = CoverPopup.COVER_ICONS[device_class || 'default'] || CoverPopup.COVER_ICONS.default;
 
     // Use translations for buttons
-    const openAllLabel = Helper.localize('component.linus_dashboard.entity.text.cover_popup.state.open_all')
+    const openAllLabel = Helper.localize('component.hearth.entity.text.cover_popup.state.open_all')
       || 'Open All';
-    const closeAllLabel = Helper.localize('component.linus_dashboard.entity.text.cover_popup.state.close_all')
+    const closeAllLabel = Helper.localize('component.hearth.entity.text.cover_popup.state.close_all')
       || 'Close All';
 
     return {

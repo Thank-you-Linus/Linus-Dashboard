@@ -72,10 +72,10 @@ class HomeView {
     const badges: LovelaceBadgeConfig[] = [];
     const chipOptions = Helper.strategyOptions.chips;
 
-    const hideGreeting = Helper.linus_dashboard_config.hide_greeting;
+    const hideGreeting = Helper.hearth_config.hide_greeting;
 
     // Weather chip.
-    const weatherEntityId = Helper.linus_dashboard_config?.weather_entity_id;
+    const weatherEntityId = Helper.hearth_config?.weather_entity_id;
     if (weatherEntityId && hideGreeting) {
       try {
         const weatherChip = new WeatherChip(weatherEntityId);
@@ -86,7 +86,7 @@ class HomeView {
     }
 
     // Alarm chips.
-    const alarmEntityIds = Helper.linus_dashboard_config?.alarm_entity_ids || [];
+    const alarmEntityIds = Helper.hearth_config?.alarm_entity_ids || [];
     if (alarmEntityIds.length > 0 && hideGreeting) {
       try {
         const badgeModule = await import("../badges/AlarmBadge");
@@ -172,8 +172,8 @@ class HomeView {
     chips.push(refreshChip.getChip());
 
     // Settings chip.
-    const linusSettings = new SettingsChip({ tap_action: new SettingsPopup().getPopup() });
-    chips.push(linusSettings.getChip());
+    const settingsChip = new SettingsChip({ tap_action: new SettingsPopup().getPopup() });
+    chips.push(settingsChip.getChip());
 
     return [...badges, ...chips.map(chip => ({
       type: "custom:mushroom-chips-card",
@@ -205,7 +205,7 @@ class HomeView {
     } as LovelaceGridCardConfig;
 
     // Add WelcomeCard with clock, greeting, weather, alarms, and person chips
-    if (!Helper.linus_dashboard_config?.hide_greeting) {
+    if (!Helper.hearth_config?.hide_greeting) {
       const clockWelcomeCard = new WelcomeCard();
       firstSection.cards.push(await clockWelcomeCard.getCard());
     }
@@ -319,8 +319,8 @@ class HomeView {
         if (floor.floor_id === UNDISCLOSED) {
           floorSection.cards.push({
             type: "custom:mushroom-template-card",
-            primary: Helper.localize("component.linus_dashboard.entity.button.add_new_area.state.on"),
-            secondary: Helper.localize("component.linus_dashboard.entity.button.add_new_area.state.off"),
+            primary: Helper.localize("component.hearth.entity.button.add_new_area.state.on"),
+            secondary: Helper.localize("component.hearth.entity.button.add_new_area.state.off"),
             multiline_secondary: true,
             icon: "mdi:view-dashboard-variant",
             fill_container: true,

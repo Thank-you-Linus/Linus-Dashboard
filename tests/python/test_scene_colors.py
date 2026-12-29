@@ -12,13 +12,13 @@ import pytest
 from homeassistant.components.homeassistant.scene import SceneConfig
 from homeassistant.core import State
 
-import custom_components.linus_dashboard as integration
-from custom_components.linus_dashboard import config_flow, utils
-from custom_components.linus_dashboard.config_flow import (
-    LinusDashboardEditFlow,
+import custom_components.hearth as integration
+from custom_components.hearth import config_flow, utils
+from custom_components.hearth.config_flow import (
+    HearthEditFlow,
     merge_scene_color_overrides,
 )
-from custom_components.linus_dashboard.const import (
+from custom_components.hearth.const import (
     CONF_GROUP_SCOPES,
     CONF_SCENE_COLOR_OVERRIDES,
     CONF_SKIP_SINGLE_MEMBER_GROUPS,
@@ -226,7 +226,7 @@ def _get_config(mock_hass, *, is_admin: bool) -> dict:
     connection.send_message = sent.append
 
     integration.websocket_get_entities(
-        mock_hass, connection, {"id": 1, "type": "linus_dashboard/get_config"}
+        mock_hass, connection, {"id": 1, "type": "hearth/get_config"}
     )
     for task in tasks:
         asyncio.run(task)
@@ -305,7 +305,7 @@ def flow(mock_hass, mock_config_entry, fake_states, entity_reg, monkeypatch):
             "scene.removed_from_ha": [0, 255, 0],
         },
     }
-    edit_flow = LinusDashboardEditFlow(mock_config_entry)
+    edit_flow = HearthEditFlow(mock_config_entry)
     edit_flow.hass = mock_hass
 
     async def fake_views():
@@ -410,12 +410,12 @@ def test_flow_without_reset_keeps_saved_colors_unchanged(flow, fake_states):
     }
 
 
-def test_flow_hides_scenes_of_linus_and_magic_areas(flow, fake_states, entity_reg):
+def test_flow_hides_scenes_of_hearth_and_magic_areas(flow, fake_states, entity_reg):
     fake_states.set("scene.salon", "scening")
     for entity_id, platform in [
         ("scene.magic", "magic_areas"),
         ("scene.brain", "linus_brain"),
-        ("scene.dashboard", "linus_dashboard"),
+        ("scene.dashboard", "hearth"),
         ("scene.hue", "hue"),
     ]:
         fake_states.set(entity_id, "scening")

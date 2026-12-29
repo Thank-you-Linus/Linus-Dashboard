@@ -1,5 +1,5 @@
 """
-Regression tests for TK-157 (Linus-Dashboard#198): numeric aggregates averaged
+Regression tests for TK-157 (Hearth#198): numeric aggregates averaged
 members reporting different units (V and mV in one voltage aggregate) and
 labelled the result with the first member's unit. They now convert every
 member to one reference unit per device_class, and leave out (and report) a
@@ -15,8 +15,8 @@ import itertools
 
 import pytest
 
-from custom_components.linus_dashboard import sensor
-from custom_components.linus_dashboard.aggregate import (
+from custom_components.hearth import sensor
+from custom_components.hearth.aggregate import (
     convert_member_value,
     resolve_reference_unit,
 )
@@ -116,7 +116,7 @@ def _add_member(
     fake_states.set(entity_id, value, attributes)
 
 
-def _publish(fake_states, entity: sensor.LinusDashboardNumericAggregateSensor):
+def _publish(fake_states, entity: sensor.HearthNumericAggregateSensor):
     """Write the aggregate's computed state like HA would (native unit)."""
     fake_states.set(
         entity.entity_id,
@@ -151,7 +151,7 @@ def test_garage_mixed_v_and_mv_gives_one_true_unit(
 ):
     _garage(entity_reg, fake_states)
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_voltage_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_voltage_area_salon"]
     area._update_state()
 
     unit = area._attr_native_unit_of_measurement
@@ -181,10 +181,10 @@ def test_floor_and_global_follow_the_area_unit(
         area_id="chambre",
     )
     _setup(mock_hass, mock_config_entry, platform)
-    salon = sensor._NUMERIC_SENSORS["linus_dashboard_voltage_area_salon"]
-    chambre = sensor._NUMERIC_SENSORS["linus_dashboard_voltage_area_chambre"]
-    floor = sensor._NUMERIC_SENSORS["linus_dashboard_voltage_floor_ground"]
-    glob = sensor._NUMERIC_SENSORS["linus_dashboard_voltage_global"]
+    salon = sensor._NUMERIC_SENSORS["hearth_voltage_area_salon"]
+    chambre = sensor._NUMERIC_SENSORS["hearth_voltage_area_chambre"]
+    floor = sensor._NUMERIC_SENSORS["hearth_voltage_floor_ground"]
+    glob = sensor._NUMERIC_SENSORS["hearth_voltage_global"]
     for area in (salon, chambre):
         area._update_state()
     # Same unit at every level, whatever each room holds.
@@ -225,7 +225,7 @@ def test_power_mixed_w_and_kw_averages_after_conversion(
         entity_reg, fake_states, "sensor.c_power", "2", "kW", device_class="power"
     )
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_power_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_power_area_salon"]
     area._update_state()
     assert area._attr_native_unit_of_measurement == "W"
     assert area._attr_native_value == pytest.approx((1500 + 500 + 2000) / 3, abs=0.1)
@@ -249,7 +249,7 @@ def test_energy_mixed_wh_and_kwh_sums_after_conversion(
             state_class="total_increasing",
         )
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_energy_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_energy_area_salon"]
     area._update_state()
     assert area._mode == "sum"
     assert area._attr_native_unit_of_measurement == "Wh"
@@ -269,7 +269,7 @@ def test_temperature_mixed_c_and_f_averages_after_conversion(
         entity_reg, fake_states, "sensor.c_temp", "68", "°F", device_class="temperature"
     )
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_temperature_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_temperature_area_salon"]
     area._update_state()
     assert area._attr_native_unit_of_measurement == "°C"
     assert area._attr_native_value == pytest.approx(round((20 + 22 + 20) / 3, 1))
@@ -298,7 +298,7 @@ def test_unconvertible_members_are_left_out_and_listed(
         entity_reg, fake_states, "sensor.off_v", "unknown", "V", device_class="voltage"
     )
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_voltage_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_voltage_area_salon"]
     area._update_state()
     assert area._attr_native_unit_of_measurement == "V"
     assert area._attr_native_value == pytest.approx(235.0)
@@ -322,7 +322,7 @@ def test_battery_keeps_percent_and_leaves_other_units_out(
         entity_reg, fake_states, "sensor.c_bat", "3", "V", device_class="battery"
     )
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_battery_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_battery_area_salon"]
     area._update_state()
     assert area._mode == "min"
     assert area._attr_native_unit_of_measurement == "%"
@@ -348,7 +348,7 @@ def test_official_area_sensor_in_another_unit_is_converted(
         device_class="temperature",
     )
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_temperature_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_temperature_area_salon"]
     area._official_entity_id = "sensor.off_temp"
     area._update_state()
     assert area._attr_native_value == pytest.approx(20.0)
@@ -365,9 +365,9 @@ def test_identity_is_unchanged_and_without_duplicates(
     added = [e for batch in platform.added for e in batch]
     unique_ids = [e.unique_id for e in added]
     assert sorted(unique_ids) == [
-        "linus_dashboard_voltage_area_salon",
-        "linus_dashboard_voltage_floor_ground",
-        "linus_dashboard_voltage_global",
+        "hearth_voltage_area_salon",
+        "hearth_voltage_floor_ground",
+        "hearth_voltage_global",
     ]
     assert len(set(unique_ids)) == len(unique_ids)
     assert {e.entity_id for e in added} == {f"sensor.{uid}" for uid in unique_ids}

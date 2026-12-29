@@ -1,5 +1,5 @@
 """
-Pytest fixtures for Linus Dashboard backend unit tests.
+Pytest fixtures for Hearth backend unit tests.
 
 Uses lightweight MagicMock(spec=HomeAssistant) fixtures rather than the full
 pytest-homeassistant-custom-component plugin (not installed in this repo's
@@ -26,8 +26,8 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import floor_registry as fr
 
-import custom_components.linus_dashboard as integration
-from custom_components.linus_dashboard import entity_group, group_manager, sensor
+import custom_components.hearth as integration
+from custom_components.hearth import entity_group, group_manager, sensor
 
 
 class FakeStates:

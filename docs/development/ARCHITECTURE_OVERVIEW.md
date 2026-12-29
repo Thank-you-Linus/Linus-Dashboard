@@ -32,7 +32,7 @@ graph TB
     CARDS -->|Interactive Controls| CHIPS
 ```
 
-**Key Concept:** Linus Dashboard is a Home Assistant **integration** (Python backend) + **strategy** (TypeScript frontend) that auto-generates dashboards from your existing entities.
+**Key Concept:** Hearth is a Home Assistant **integration** (Python backend) + **strategy** (TypeScript frontend) that auto-generates dashboards from your existing entities.
 
 ---
 
@@ -45,9 +45,9 @@ graph TB
 - **Static Resource Management** - Frontend bundle registration with cache-busting
 
 **Key Files:**
-- [custom_components/linus_dashboard/\_\_init\_\_.py](../../custom_components/linus_dashboard/__init__.py) - Integration entry point
-- [custom_components/linus_dashboard/config_flow.py](../../custom_components/linus_dashboard/config_flow.py) - Configuration UI
-- [custom_components/linus_dashboard/manifest.json](../../custom_components/linus_dashboard/manifest.json) - Integration metadata
+- [custom_components/hearth/\_\_init\_\_.py](../../custom_components/hearth/__init__.py) - Integration entry point
+- [custom_components/hearth/config_flow.py](../../custom_components/hearth/config_flow.py) - Configuration UI
+- [custom_components/hearth/manifest.json](../../custom_components/hearth/manifest.json) - Integration metadata
 
 ### Frontend (TypeScript)
 
@@ -75,8 +75,8 @@ graph TB
 ## 📁 Project Structure
 
 ```
-linus-dashboard/
-├── custom_components/linus_dashboard/  # Backend (Python)
+hearth/
+├── custom_components/hearth/  # Backend (Python)
 │   ├── __init__.py                     # Integration setup & resource registration
 │   ├── config_flow.py                  # Configuration UI (weather, alarm selection)
 │   ├── const.py                        # Constants (DOMAIN, version, paths)
@@ -86,7 +86,7 @@ linus-dashboard/
 │       └── fr.json                     # French translations
 │
 ├── src/                                # Frontend (TypeScript)
-│   ├── linus-strategy.ts               # Main strategy engine (entry point)
+│   ├── hearth-strategy.ts               # Main strategy engine (entry point)
 │   ├── chips/                          # Chip components (interactive controls)
 │   │   ├── AbstractChip.ts             # Base chip class
 │   │   ├── ControlChip.ts              # Device control chips (lights, covers, etc.)
@@ -148,13 +148,13 @@ sequenceDiagram
 
     User->>HA: Install Linus via HACS
     HA->>INT: Load integration (__init__.py)
-    INT->>HA: Register static resources (/linus-strategy.js?v=1.4.0)
+    INT->>HA: Register static resources (/hearth-strategy.js?v=1.4.0)
 
-    User->>HA: Add Linus Dashboard integration
+    User->>HA: Add Hearth integration
     INT->>INT: Run config flow
     INT->>HA: Save configuration (weather, alarm entities)
 
-    User->>HA: Open Linus Dashboard
+    User->>HA: Open Hearth
     HA->>FE: Load frontend bundle
     FE->>REG: Request entities via hass.states
     REG->>HA: Fetch all entities
@@ -298,7 +298,7 @@ For detailed architecture of specific subsystems:
 2. **Understand decisions** → Read [Memory Bank](../.aidriven/memorybank.md) for architecture rationale
 3. **Learn the UI system** → Study [Chip System Architecture](CHIP_SYSTEM_ARCHITECTURE.md)
 4. **Setup environment** → Follow [CONTRIBUTING.md](../../CONTRIBUTING.md)
-5. **First contribution** → Pick a [good first issue](https://github.com/Thank-you-Linus/Linus-Dashboard/labels/good%20first%20issue)
+5. **First contribution** → Pick a [good first issue](https://github.com/flatline-84/Hearth/labels/good%20first%20issue)
 
 **Estimated time:** 2 hours to understand core architecture → Ready to contribute
 
@@ -332,7 +332,7 @@ make lint          # ESLint + Prettier (MANDATORY before commit)
 ```
 
 **Cache-busting:**
-- Frontend bundle registered with version query: `/linus-strategy.js?v=1.4.0`
+- Frontend bundle registered with version query: `/hearth-strategy.js?v=1.4.0`
 - Version read from `manifest.json` on integration load
 - Ensures users always get latest JavaScript after updates
 
@@ -362,7 +362,7 @@ Found an architecture issue? Want to propose improvements?
 1. Check if it's documented in [Memory Bank](../.aidriven/memorybank.md)
 2. Review [CONTRIBUTING.md](../../CONTRIBUTING.md) for contribution process
 3. Use [AI-Driven Workflow](../.aidriven/README.md) for planning and implementation
-4. Open a discussion on [GitHub](https://github.com/Thank-you-Linus/Linus-Dashboard/discussions)
+4. Open a discussion on [GitHub](https://github.com/flatline-84/Hearth/discussions)
 
 ---
 
@@ -375,4 +375,4 @@ Found an architecture issue? Want to propose improvements?
 
 **Last updated:** 2025-12-31 (v1.4.0-beta.6)
 
-**Maintained by:** Linus Dashboard Core Team
+**Maintained by:** Hearth Core Team

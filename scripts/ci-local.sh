@@ -142,11 +142,11 @@ if [[ "$WORKFLOW" == "main-check" ]] || [[ "$WORKFLOW" == "main" ]] || [[ "$WORK
     
     # Verify build output
     run_check "Verify build output" '
-        if [ ! -f "custom_components/linus_dashboard/www/linus-strategy.js" ]; then
+        if [ ! -f "custom_components/hearth/www/hearth-strategy.js" ]; then
             echo "❌ Build output not found"
             exit 1
         fi
-        FILE_SIZE=$(stat -c%s "custom_components/linus_dashboard/www/linus-strategy.js" 2>/dev/null || stat -f%z "custom_components/linus_dashboard/www/linus-strategy.js" 2>/dev/null)
+        FILE_SIZE=$(stat -c%s "custom_components/hearth/www/hearth-strategy.js" 2>/dev/null || stat -f%z "custom_components/hearth/www/hearth-strategy.js" 2>/dev/null)
         echo "✅ Build output verified ($FILE_SIZE bytes)"
     ' || true
     

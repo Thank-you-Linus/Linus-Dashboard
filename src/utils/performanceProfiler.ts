@@ -1,5 +1,5 @@
 /**
- * Performance Profiler for Linus Dashboard
+ * Performance Profiler for Hearth
  *
  * Zero-cost abstraction when disabled. Provides hierarchical timing,
  * automatic summary statistics, and integration with console.time/timeEnd.

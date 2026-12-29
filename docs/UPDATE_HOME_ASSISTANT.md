@@ -1,10 +1,10 @@
 # Guide de mise à jour de Home Assistant
 
-Ce guide explique comment mettre à jour la version de Home Assistant utilisée dans Linus Dashboard.
+Ce guide explique comment mettre à jour la version de Home Assistant utilisée dans Hearth.
 
 ## Vue d'ensemble
 
-Le projet Linus Dashboard dépend de plusieurs packages issus du frontend Home Assistant. Lorsqu'une nouvelle version de Home Assistant est publiée, il est important de synchroniser les dépendances pour bénéficier des dernières fonctionnalités et corrections de bugs.
+Le projet Hearth dépend de plusieurs packages issus du frontend Home Assistant. Lorsqu'une nouvelle version de Home Assistant est publiée, il est important de synchroniser les dépendances pour bénéficier des dernières fonctionnalités et corrections de bugs.
 
 ## Processus automatisé
 
@@ -329,7 +329,7 @@ git revert <commit-hash>
 
 ## Packages ignorés
 
-Les packages suivants ne sont **pas** synchronisés avec Home Assistant car ils sont spécifiques à Linus Dashboard:
+Les packages suivants ne sont **pas** synchronisés avec Home Assistant car ils sont spécifiques à Hearth:
 
 - `@rspack/cli`, `@rspack/core`, `@rspack/dev-server` (build tools)
 - `version-bump-prompt` (release management)
@@ -363,6 +363,6 @@ Il est recommandé de mettre à jour:
 
 En cas de problème lors de la mise à jour:
 
-1. Consultez les [issues GitHub](https://github.com/Thank-you-Linus/Linus-Dashboard/issues)
+1. Consultez les [issues GitHub](https://github.com/flatline-84/Hearth/issues)
 2. Vérifiez les discussions sur Discord
 3. Créez une issue si le problème persiste

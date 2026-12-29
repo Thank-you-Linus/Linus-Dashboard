@@ -19,16 +19,16 @@ export interface EntityResolution {
  * Entity Resolver
  *
  * Resolves entities from Linus Brain when available, otherwise returns null
- * (for the two entities Brain still owns) or a Linus Dashboard-native entity
+ * (for the two entities Brain still owns) or a Hearth-native entity
  * (for the two that moved here — see below).
  *
  * **Entities still provided by Linus Brain (unchanged):**
  * - area_state → sensor.linus_brain_activity_{area}
  * - light_control → switch.linus_brain_feature_automatic_lighting_{area}
  *
- * **Entities now provided natively by Linus Dashboard (no Brain needed):**
- * - presence → binary_sensor.linus_dashboard_presence_detection_area_{area}
- * - all_lights → light.linus_dashboard_all_lights_area_{area}
+ * **Entities now provided natively by Hearth (no Brain needed):**
+ * - presence → binary_sensor.hearth_presence_detection_area_{area}
+ * - all_lights → light.hearth_all_lights_area_{area}
  *
  * Presence and all_lights used to be Brain-only (`source: "linus_brain"` with
  * a `null` fallback when Brain wasn't installed). They're mechanical
@@ -66,12 +66,12 @@ export class EntityResolver {
    */
   resolveAreaState(area_slug: string): EntityResolution {
     if (this.hasLinusBrain) {
-      const linusEntity = `sensor.linus_brain_activity_${area_slug}`;
-      if (this.hass.states[linusEntity]) {
-        const state = this.hass.states[linusEntity];
+      const hearthEntity = `sensor.linus_brain_activity_${area_slug}`;
+      if (this.hass.states[hearthEntity]) {
+        const state = this.hass.states[hearthEntity];
         if (state.state !== "unavailable" && state.state !== "unknown") {
           return {
-            entity_id: linusEntity,
+            entity_id: hearthEntity,
             source: "linus_brain",
             fallback: Helper.magicAreasDevices[area_slug]?.entities?.area_state?.entity_id
           };
@@ -90,7 +90,7 @@ export class EntityResolver {
   }
 
   /**
-   * Translates an area slug into the `area_id` the Linus Dashboard backend
+   * Translates an area slug into the `area_id` the Hearth backend
    * names its area-scope entities from.
    *
    * Areas are indexed here by a slug derived from the area *name*, while
@@ -119,7 +119,7 @@ export class EntityResolver {
   /**
    * Resolves the presence detection binary sensor for an area
    *
-   * Source: Linus Dashboard native (binary_sensor.linus_dashboard_presence_detection_area_{area_id}).
+   * Source: Hearth native (binary_sensor.hearth_presence_detection_area_{area_id}).
    * No Linus Brain fallback — see class docstring.
    *
    * @param area_slug - The area slug
@@ -131,7 +131,7 @@ export class EntityResolver {
       return { entity_id: null, source: "native" };
     }
 
-    const entity_id = `binary_sensor.linus_dashboard_presence_detection_area_${area_id}`;
+    const entity_id = `binary_sensor.hearth_presence_detection_area_${area_id}`;
     if (this.hass.states[entity_id]) {
       return { entity_id, source: "native" };
     }
@@ -150,7 +150,7 @@ export class EntityResolver {
    * @returns EntityResolution with the resolved entity
    */
   resolvePresenceSensorForFloor(floor_slug: string): EntityResolution {
-    const entity_id = `binary_sensor.linus_dashboard_presence_detection_floor_${floor_slug}`;
+    const entity_id = `binary_sensor.hearth_presence_detection_floor_${floor_slug}`;
     if (this.hass.states[entity_id]) {
       return { entity_id, source: "native" };
     }
@@ -167,12 +167,12 @@ export class EntityResolver {
    */
   resolveLightControlSwitch(area_slug: string): EntityResolution {
     if (this.hasLinusBrain) {
-      const linusEntity = `switch.linus_brain_feature_automatic_lighting_${area_slug}`;
-      if (this.hass.states[linusEntity]) {
-        const state = this.hass.states[linusEntity];
+      const hearthEntity = `switch.linus_brain_feature_automatic_lighting_${area_slug}`;
+      if (this.hass.states[hearthEntity]) {
+        const state = this.hass.states[hearthEntity];
         if (state.state !== "unavailable" && state.state !== "unknown") {
           return {
-            entity_id: linusEntity,
+            entity_id: hearthEntity,
             source: "linus_brain",
             fallback: Helper.magicAreasDevices[area_slug]?.entities?.light_control?.entity_id
           };
@@ -193,7 +193,7 @@ export class EntityResolver {
   /**
    * Resolves the all-lights group entity for an area
    *
-   * Priority: Linus Dashboard native (light.linus_dashboard_all_lights_area_{area_id})
+   * Priority: Hearth native (light.hearth_all_lights_area_{area_id})
    * > Magic Areas > native. No Linus Brain branch — see class docstring.
    *
    * The native entity is keyed on the area_id (see areaKey); the Magic Areas
@@ -208,7 +208,7 @@ export class EntityResolver {
     const area_id = this.areaKey(area_slug);
 
     if (area_id) {
-      const entity_id = `light.linus_dashboard_all_lights_area_${area_id}`;
+      const entity_id = `light.hearth_all_lights_area_${area_id}`;
       if (this.hass.states[entity_id]) {
         return { entity_id, source: "native" };
       }
@@ -227,7 +227,7 @@ export class EntityResolver {
   /**
    * Resolves the all-lights group entity for a floor
    *
-   * Linus Dashboard native only — Magic Areas has no floor concept.
+   * Hearth native only — Magic Areas has no floor concept.
    *
    * Deliberately no areaKey() equivalent — floors are already keyed by
    * HA's floor_id, so there is no name-derived slug to translate.
@@ -236,7 +236,7 @@ export class EntityResolver {
    * @returns EntityResolution with the resolved entity
    */
   resolveAllLightsForFloor(floor_slug: string): EntityResolution {
-    const entity_id = `light.linus_dashboard_all_lights_floor_${floor_slug}`;
+    const entity_id = `light.hearth_all_lights_floor_${floor_slug}`;
     if (this.hass.states[entity_id]) {
       return { entity_id, source: "native" };
     }
@@ -244,7 +244,7 @@ export class EntityResolver {
   }
 
   /**
-   * Resolves a Linus Dashboard native area-scope group entity for domains
+   * Resolves a Hearth native area-scope group entity for domains
    * with no Magic Areas equivalent (switch/fan/cover/siren — Magic Areas
    * only provides light/climate/media_player groups). One generic method
    * rather than one per domain since the resolution logic is identical;
@@ -262,7 +262,7 @@ export class EntityResolver {
       return { entity_id: null, source: "native" };
     }
 
-    const entity_id = `${domain}.linus_dashboard_${groupSlug}_area_${area_id}`;
+    const entity_id = `${domain}.hearth_${groupSlug}_area_${area_id}`;
     if (this.hass.states[entity_id]) {
       return { entity_id, source: "native" };
     }
@@ -288,8 +288,8 @@ export class EntityResolver {
   /**
    * Resolves the media player group entity
    *
-   * Priority: Magic Areas > native. Unlike climate, there IS a Linus
-   * Dashboard-native media_player group too (media_player.py) — but
+   * Priority: Magic Areas > native. Unlike climate, there IS a
+   * Hearth-native media_player group too (media_player.py) — but
    * AggregateChip's getAggregateSensorId already tries that one first, at
    * every scope, before this ever gets called (see AggregateChip's
    * getGroupEntity, area-scope only, secondary fallback for when the native

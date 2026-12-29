@@ -120,7 +120,7 @@ if npm run build >/dev/null 2>&1; then
     print_success "Build succeeded"
     
     # Check if build output exists
-    if [ -f "custom_components/linus_dashboard/www/linus-strategy.js" ]; then
+    if [ -f "custom_components/hearth/www/hearth-strategy.js" ]; then
         print_success "Build output verified"
     else
         print_error "Build output not found"
@@ -134,15 +134,15 @@ echo ""
 # Check 8: Version consistency
 echo -e "${BLUE}🔢 Checking version consistency...${NC}"
 PACKAGE_VERSION=$(node -p "require('./package.json').version")
-MANIFEST_VERSION=$(node -p "require('./custom_components/linus_dashboard/manifest.json').version")
+MANIFEST_VERSION=$(node -p "require('./custom_components/hearth/manifest.json').version")
 
 # Check if const.py uses _get_version() (dynamic version from package.json)
-if grep -q "VERSION = _get_version()" custom_components/linus_dashboard/const.py; then
+if grep -q "VERSION = _get_version()" custom_components/hearth/const.py; then
     CONST_VERSION="$PACKAGE_VERSION (dynamic from package.json)"
     CONST_VERSION_CHECK="$PACKAGE_VERSION"
 else
     # Legacy: extract static version
-    CONST_VERSION=$(grep '^VERSION = ' custom_components/linus_dashboard/const.py | sed 's/VERSION = "\(.*\)"/\1/')
+    CONST_VERSION=$(grep '^VERSION = ' custom_components/hearth/const.py | sed 's/VERSION = "\(.*\)"/\1/')
     CONST_VERSION_CHECK="$CONST_VERSION"
 fi
 
@@ -181,7 +181,7 @@ echo ""
 
 # Check 11: Check manifest.json validity
 echo -e "${BLUE}🔍 Validating manifest.json...${NC}"
-if python3 -m json.tool custom_components/linus_dashboard/manifest.json > /dev/null 2>&1; then
+if python3 -m json.tool custom_components/hearth/manifest.json > /dev/null 2>&1; then
     print_success "manifest.json is valid JSON"
     
     # Check required fields
@@ -189,7 +189,7 @@ if python3 -m json.tool custom_components/linus_dashboard/manifest.json > /dev/n
     MANIFEST_VALID=true
     
     for field in "${REQUIRED_FIELDS[@]}"; do
-        if ! grep -q "\"$field\"" custom_components/linus_dashboard/manifest.json; then
+        if ! grep -q "\"$field\"" custom_components/hearth/manifest.json; then
             print_error "manifest.json missing required field: $field"
             MANIFEST_VALID=false
         fi
@@ -220,9 +220,9 @@ echo ""
 echo -e "${BLUE}🔒 Checking for sensitive data patterns...${NC}"
 SENSITIVE_FOUND=false
 
-if [ -f "custom_components/linus_dashboard/www/linus-strategy.js" ]; then
+if [ -f "custom_components/hearth/www/hearth-strategy.js" ]; then
     # Check for common sensitive patterns (excluding comments)
-    if grep -i "password\|api_key\|secret\|token" custom_components/linus_dashboard/www/linus-strategy.js | grep -v "//" | grep -v "/\*" | grep -v "\*/" > /dev/null 2>&1; then
+    if grep -i "password\|api_key\|secret\|token" custom_components/hearth/www/hearth-strategy.js | grep -v "//" | grep -v "/\*" | grep -v "\*/" > /dev/null 2>&1; then
         print_warning "Potential sensitive data patterns found in build"
         echo "  Please review manually"
         SENSITIVE_FOUND=true
@@ -240,7 +240,7 @@ echo ""
 echo -e "${BLUE}🐍 Checking Python syntax...${NC}"
 PYTHON_ERRORS=0
 
-for pyfile in custom_components/linus_dashboard/*.py; do
+for pyfile in custom_components/hearth/*.py; do
     if [ -f "$pyfile" ]; then
         if ! python3 -m py_compile "$pyfile" 2>/dev/null; then
             print_error "Python syntax error in: $pyfile"

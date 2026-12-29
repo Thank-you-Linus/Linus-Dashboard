@@ -78,7 +78,7 @@ describe('Helper.getEntityIds({ aggregate: true })', () => {
             return [{ floor_id: 'rdc', name: 'RDC', level: 0 }];
           case 'frontend/get_icons':
             return { resources: {} };
-          case 'linus_dashboard/get_config':
+          case 'hearth/get_config':
             return {};
           default:
             return [];

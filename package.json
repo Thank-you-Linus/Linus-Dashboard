@@ -1,25 +1,24 @@
 {
-  "name": "linus-dashboard",
+  "name": "hearth",
   "version": "2.0.2-beta.1",
   "type": "module",
-  "description": "Your ultimate smart home assistant, redefined.",
+  "description": "An automatic, room-first Home Assistant dashboard.",
   "keywords": [
     "smart home",
     "home assistant",
     "dashboard",
-    "automation",
-    "linus"
+    "automation"
   ],
-  "homepage": "https://github.com/Thank-you-Linus/Linus-Dashboard",
-  "bugs": "https://github.com/Thank-you-Linus/Linus-Dashboard/issues",
+  "homepage": "https://github.com/flatline-84/Hearth",
+  "bugs": "https://github.com/flatline-84/Hearth/issues",
   "license": "MIT",
   "author": {
-    "name": "Thank You Linus Team"
+    "name": "flatline-84"
   },
   "contributors": [],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Thank-you-Linus/Linus-Dashboard"
+    "url": "https://github.com/flatline-84/Hearth"
   },
   "dependencies": {
     "@swc/helpers": "^0.5.17",

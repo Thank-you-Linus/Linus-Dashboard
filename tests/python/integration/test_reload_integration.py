@@ -31,14 +31,14 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-import custom_components.linus_dashboard as integration
-from custom_components.linus_dashboard.const import CONF_HIDE_GREETING, DOMAIN
+import custom_components.hearth as integration
+from custom_components.hearth.const import CONF_HIDE_GREETING, DOMAIN
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
 # The whole www/ directory is served under one prefix so the content-hashed
-# chunks linus-strategy.js loads with dynamic import() are reachable too.
+# chunks hearth-strategy.js loads with dynamic import() are reachable too.
 STATIC_DIR_URL = f"/{DOMAIN}_files/www"
 RELOADS = 5
 

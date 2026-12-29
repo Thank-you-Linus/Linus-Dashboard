@@ -181,7 +181,7 @@ class ActivityDetectionPopup extends AbstractPopup {
             audioEntities: audio_entities,
         };
 
-        // Get entities from Linus Dashboard's native presence detection group
+        // Get entities from Hearth's native presence detection group
         // if it exists (moved here from Linus Brain — same OR-gate over
         // motion/presence/occupancy/media, so its member list is the same
         // safety net this always relied on: entities that don't match the
@@ -225,8 +225,8 @@ class ActivityDetectionPopup extends AbstractPopup {
         // Chip 1: Brightness (ALWAYS visible - based on Linus Brain or sun.sun)
         if (isLinusBrain && activityEntity) {
             // Linus Brain: Use is_dark attribute - show only Dark/Bright state
-            const darkLabel = Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.dark");
-            const brightLabel = Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.bright");
+            const darkLabel = Helper.localize("component.hearth.entity.text.activity_detection_popup.state.dark");
+            const brightLabel = Helper.localize("component.hearth.entity.text.activity_detection_popup.state.bright");
 
             statusChips.push({
                 type: "template",
@@ -238,8 +238,8 @@ class ActivityDetectionPopup extends AbstractPopup {
             });
         } else {
             // Fallback: Use sun.sun - show only Dark/Bright state
-            const darkLabel = Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.dark");
-            const brightLabel = Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.bright");
+            const darkLabel = Helper.localize("component.hearth.entity.text.activity_detection_popup.state.dark");
+            const brightLabel = Helper.localize("component.hearth.entity.text.activity_detection_popup.state.bright");
 
             statusChips.push({
                 type: "template",
@@ -257,19 +257,19 @@ class ActivityDetectionPopup extends AbstractPopup {
             statusChips.push({
                 type: "template",
                 entity: activityEntity,
-                content: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.activity"),
+                content: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.activity"),
                 icon: getActivityIconTemplate(activityEntity, mediaConfig),
                 icon_color: getActivityColorTemplateForPopup(activityEntity, mediaConfig),
                 tap_action: { action: "more-info", entity: activityEntity }
             });
         }
 
-        // Chip 3: Presence — binary_sensor.linus_dashboard_presence_detection_area_X
+        // Chip 3: Presence — binary_sensor.hearth_presence_detection_area_X
         // is native (works without Linus Brain), so this no longer needs to
         // be gated on isLinusBrain — only Chips 2/4 and the sections below
         // that read genuinely Brain-only entities/attributes still are.
         if (presenceSensorEntity) {
-            const presenceLabel = Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.presence");
+            const presenceLabel = Helper.localize("component.hearth.entity.text.activity_detection_popup.state.presence");
             statusChips.push({
                 type: "template",
                 entity: presenceSensorEntity,
@@ -288,7 +288,7 @@ class ActivityDetectionPopup extends AbstractPopup {
                 statusChips.push({
                     type: "entity",
                     entity: durationEntity,
-                    name: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.duration"),
+                    name: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.duration"),
                     icon_color: "blue",
                     tap_action: { action: "more-info" }
                 });
@@ -334,8 +334,8 @@ class ActivityDetectionPopup extends AbstractPopup {
         if (activityEntity || presenceSensorEntity) {
             cards.push({
                 type: "custom:mushroom-title-card",
-                title: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.history_title"),
-                subtitle: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.history_subtitle")
+                title: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.history_title"),
+                subtitle: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.history_subtitle")
             });
 
             const historyEntities: any[] = [];
@@ -343,14 +343,14 @@ class ActivityDetectionPopup extends AbstractPopup {
             if (activityEntity) {
                 historyEntities.push({
                     entity: activityEntity,
-                    name: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.activity")
+                    name: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.activity")
                 });
             }
 
             if (presenceSensorEntity) {
                 historyEntities.push({
                     entity: presenceSensorEntity,
-                    name: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.presence")
+                    name: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.presence")
                 });
             }
 
@@ -368,8 +368,8 @@ class ActivityDetectionPopup extends AbstractPopup {
         // === PRESENCE SENSORS SECTION (ALWAYS visible) ===
         cards.push({
             type: "custom:mushroom-title-card",
-            title: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.sensors_title"),
-            subtitle: sensorCount > 0 ? `${sensorCount} sensor${sensorCount !== 1 ? 's' : ''}` : Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.no_sensors_title")
+            title: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.sensors_title"),
+            subtitle: sensorCount > 0 ? `${sensorCount} sensor${sensorCount !== 1 ? 's' : ''}` : Helper.localize("component.hearth.entity.text.activity_detection_popup.state.no_sensors_title")
         });
 
         if (allPresenceEntities.length > 0) {
@@ -429,7 +429,7 @@ class ActivityDetectionPopup extends AbstractPopup {
 
         // Add explanatory text about auto-detection criteria
         // This appears AFTER the sensor list but BEFORE the "Add sensors" button
-        const explanationText = Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.auto_detection_criteria");
+        const explanationText = Helper.localize("component.hearth.entity.text.activity_detection_popup.state.auto_detection_criteria");
 
         cards.push({
             type: "markdown",
@@ -450,7 +450,7 @@ class ActivityDetectionPopup extends AbstractPopup {
 
         // Always show "Add sensors" card with consistent message
         // The button opens the entities page for assigning entities to this area
-        const addSensorMessage = Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.manage_area_entities");
+        const addSensorMessage = Helper.localize("component.hearth.entity.text.activity_detection_popup.state.manage_area_entities");
 
         cards.push({
             type: "custom:mushroom-template-card",
@@ -545,14 +545,14 @@ class ActivityDetectionPopup extends AbstractPopup {
             if (automaticLightingState && automaticLightingState.state !== "unavailable") {
                 cards.push({
                     type: "custom:mushroom-title-card",
-                    title: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.controls_title") || "Controls",
-                    subtitle: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.controls_subtitle") || "Area automation"
+                    title: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.controls_title") || "Controls",
+                    subtitle: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.controls_subtitle") || "Area automation"
                 });
 
                 cards.push({
                     type: "tile",
                     entity: automaticLightingEntity,
-                    name: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.automatic_lighting") || "Automatic Lighting",
+                    name: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.automatic_lighting") || "Automatic Lighting",
                     icon: "mdi:lightbulb-auto",
                     card_mod: {
                         style: "ha-card { box-shadow: none; margin: 2px 0; }"
@@ -569,7 +569,7 @@ class ActivityDetectionPopup extends AbstractPopup {
             if (linusBrainDevice) {
                 cards.push({
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.view_device_config") || "View Device Configuration",
+                    primary: Helper.localize("component.hearth.entity.text.activity_detection_popup.state.view_device_config") || "View Device Configuration",
                     icon: "mdi:cog",
                     icon_color: "cyan",
                     tap_action: {
@@ -596,7 +596,7 @@ class ActivityDetectionPopup extends AbstractPopup {
             browser_mod: {
                 service: "browser_mod.popup",
                 data: {
-                    title: `${areaName} - ${Helper.localize("component.linus_dashboard.entity.text.activity_detection_popup.state.popup_title")}`,
+                    title: `${areaName} - ${Helper.localize("component.hearth.entity.text.activity_detection_popup.state.popup_title")}`,
                     initial_style: "classic",
                     content: {
                         type: "vertical-stack",

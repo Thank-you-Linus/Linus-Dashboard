@@ -129,11 +129,11 @@ describe('EntityResolver', () => {
       mockAreaIdBySlug['køkken'] = 'kokken';
 
       const resolver = new EntityResolver(makeHass({
-        'light.linus_dashboard_all_lights_area_kokken': { state: 'on' },
+        'light.hearth_all_lights_area_kokken': { state: 'on' },
       }));
 
       const result = resolver.resolveAllLights('køkken');
-      expect(result.entity_id).toBe('light.linus_dashboard_all_lights_area_kokken');
+      expect(result.entity_id).toBe('light.hearth_all_lights_area_kokken');
       expect(result.source).toBe('native');
     });
 
@@ -143,11 +143,11 @@ describe('EntityResolver', () => {
       mockAreaIdBySlug['kayas_værelse'] = 'kayas_rum';
 
       const resolver = new EntityResolver(makeHass({
-        'binary_sensor.linus_dashboard_presence_detection_area_kayas_rum': { state: 'off' },
+        'binary_sensor.hearth_presence_detection_area_kayas_rum': { state: 'off' },
       }));
 
       const result = resolver.resolvePresenceSensor('kayas_værelse');
-      expect(result.entity_id).toBe('binary_sensor.linus_dashboard_presence_detection_area_kayas_rum');
+      expect(result.entity_id).toBe('binary_sensor.hearth_presence_detection_area_kayas_rum');
     });
 
     // The "group chips" half of the bug: a missed id here makes AggregateChip
@@ -156,11 +156,11 @@ describe('EntityResolver', () => {
       mockAreaIdBySlug['køkken'] = 'kokken';
 
       const resolver = new EntityResolver(makeHass({
-        'binary_sensor.linus_dashboard_motion_area_kokken': { state: 'off' },
+        'binary_sensor.hearth_motion_area_kokken': { state: 'off' },
       }));
 
       const result = resolver.resolveGroupEntity('binary_sensor', 'motion', 'køkken');
-      expect(result.entity_id).toBe('binary_sensor.linus_dashboard_motion_area_kokken');
+      expect(result.entity_id).toBe('binary_sensor.hearth_motion_area_kokken');
       expect(result.source).toBe('native');
     });
   });
@@ -223,40 +223,40 @@ describe('EntityResolver', () => {
 
     it('resolveAllLights targets the area_id form, not the name slug', () => {
       const resolver = new EntityResolver(makeHass({
-        [`light.linus_dashboard_all_lights_area_${AREA_ID}`]: { state: 'on' },
+        [`light.hearth_all_lights_area_${AREA_ID}`]: { state: 'on' },
       }));
 
       const result = resolver.resolveAllLights(SLUG);
 
-      expect(result.entity_id).toBe(`light.linus_dashboard_all_lights_area_${AREA_ID}`);
+      expect(result.entity_id).toBe(`light.hearth_all_lights_area_${AREA_ID}`);
       expect(result.source).toBe('native');
     });
 
     it('resolvePresenceSensor targets the area_id form, not the name slug', () => {
       const resolver = new EntityResolver(makeHass({
-        [`binary_sensor.linus_dashboard_presence_detection_area_${AREA_ID}`]: { state: 'on' },
+        [`binary_sensor.hearth_presence_detection_area_${AREA_ID}`]: { state: 'on' },
       }));
 
       const result = resolver.resolvePresenceSensor(SLUG);
 
       expect(result.entity_id).toBe(
-        `binary_sensor.linus_dashboard_presence_detection_area_${AREA_ID}`
+        `binary_sensor.hearth_presence_detection_area_${AREA_ID}`
       );
     });
 
     it('resolveGroupEntity targets the area_id form, not the name slug', () => {
       const resolver = new EntityResolver(makeHass({
-        [`switch.linus_dashboard_all_switches_area_${AREA_ID}`]: { state: 'off' },
+        [`switch.hearth_all_switches_area_${AREA_ID}`]: { state: 'off' },
       }));
 
       const result = resolver.resolveGroupEntity('switch', 'all_switches', SLUG);
 
-      expect(result.entity_id).toBe(`switch.linus_dashboard_all_switches_area_${AREA_ID}`);
+      expect(result.entity_id).toBe(`switch.hearth_all_switches_area_${AREA_ID}`);
     });
 
     it('never resolves the name-slug entity, even when it happens to exist', () => {
       const resolver = new EntityResolver(makeHass({
-        [`light.linus_dashboard_all_lights_area_${SLUG}`]: { state: 'on' },
+        [`light.hearth_all_lights_area_${SLUG}`]: { state: 'on' },
       }));
 
       // No area_id-named entity exists → nothing to resolve. Falling back to
@@ -269,8 +269,8 @@ describe('EntityResolver', () => {
       delete mockAreaIdBySlug[SLUG];
 
       const resolver = new EntityResolver(makeHass({
-        [`light.linus_dashboard_all_lights_area_${SLUG}`]: { state: 'on' },
-        [`light.linus_dashboard_all_lights_area_${AREA_ID}`]: { state: 'on' },
+        [`light.hearth_all_lights_area_${SLUG}`]: { state: 'on' },
+        [`light.hearth_all_lights_area_${AREA_ID}`]: { state: 'on' },
       }));
 
       expect(resolver.resolveAllLights(SLUG).entity_id).toBeNull();
@@ -321,14 +321,14 @@ describe('EntityResolver', () => {
 
     it('leaves floor-scope resolution on the raw floor_id', () => {
       const resolver = new EntityResolver(makeHass({
-        'light.linus_dashboard_all_lights_floor_rez_de_chaussee': { state: 'on' },
-        'binary_sensor.linus_dashboard_presence_detection_floor_rez_de_chaussee': { state: 'on' },
+        'light.hearth_all_lights_floor_rez_de_chaussee': { state: 'on' },
+        'binary_sensor.hearth_presence_detection_floor_rez_de_chaussee': { state: 'on' },
       }));
 
       expect(resolver.resolveAllLightsForFloor('rez_de_chaussee').entity_id)
-        .toBe('light.linus_dashboard_all_lights_floor_rez_de_chaussee');
+        .toBe('light.hearth_all_lights_floor_rez_de_chaussee');
       expect(resolver.resolvePresenceSensorForFloor('rez_de_chaussee').entity_id)
-        .toBe('binary_sensor.linus_dashboard_presence_detection_floor_rez_de_chaussee');
+        .toBe('binary_sensor.hearth_presence_detection_floor_rez_de_chaussee');
     });
   });
 

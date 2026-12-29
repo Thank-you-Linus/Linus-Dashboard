@@ -145,8 +145,8 @@ jobs:
         id: zip
         shell: "bash"
         run: |
-          cd "${{ github.workspace }}/custom_components/linus_dashboard"
-          zip linus_dashboard.zip -r ./
+          cd "${{ github.workspace }}/custom_components/hearth"
+          zip hearth.zip -r ./
 
       - name: "Push commit and tag"
         id: push
@@ -166,7 +166,7 @@ jobs:
           body_path: ${{ steps.notes.outputs.path }}
           draft: false
           prerelease: true
-          files: ${{ github.workspace }}/custom_components/linus_dashboard/linus_dashboard.zip
+          files: ${{ github.workspace }}/custom_components/hearth/hearth.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

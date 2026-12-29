@@ -131,7 +131,7 @@ class AggregateChip extends AbstractChip {
     const numericAggregateId = this.getNumericAggregateId(config);
 
     if (numericAggregateId) {
-      // Numeric sensor aggregate (sensor.py's LinusDashboardNumericAggregateSensor):
+      // Numeric sensor aggregate (sensor.py's HearthNumericAggregateSensor):
       // the backend converts members to one unit; the chip only shows its
       // state and unit, so chip, popup and backend can never disagree.
       (this.#defaultConfig as any).entity_id = [numericAggregateId];
@@ -386,7 +386,7 @@ class AggregateChip extends AbstractChip {
 
   /**
    * Get the area's group entity for this chip's domain, if one exists —
-   * Linus Dashboard native, or Magic Areas as fallback where Dashboard has
+   * Hearth native, or Magic Areas as fallback where Dashboard has
    * no equivalent (climate). Passed to the popup so it can show a quick
    * group-control tile (see AggregatePopup.buildGroupControlSection).
    *
@@ -413,7 +413,7 @@ class AggregateChip extends AbstractChip {
     switch (options.domain) {
       case "light": {
         const lightResolution = resolver.resolveAllLights(options.area_slug);
-        // Resolves to the Linus Dashboard-native light group by default
+        // Resolves to the Hearth-native light group by default
         return lightResolution.entity_id;
       }
 
@@ -498,7 +498,7 @@ class AggregateChip extends AbstractChip {
   }
 
   /**
-   * Backend numeric aggregate (`sensor.linus_dashboard_<device_class>_...`)
+   * Backend numeric aggregate (`sensor.hearth_<device_class>_...`)
    * backing this chip, when the chip is a `sensor` device_class chip and the
    * aggregate exists and is not unavailable. null otherwise: the chip then
    * renders client-side (Helper.getContent), which only combines members that
@@ -524,7 +524,7 @@ class AggregateChip extends AbstractChip {
    * Get the server-side aggregate entity for this chip's configuration —
    * preferring a dedicated group entity when one exists for this
    * domain/device_class, falling back to the generic hidden counting
-   * sensor (sensor.py's LinusDashboardAggregateSensor) otherwise. Every
+   * sensor (sensor.py's HearthAggregateSensor) otherwise. Every
    * domain in DOMAIN_ACTIVE_STATES now has its own dedicated group; that
    * generic sensor only still exists for "every binary_sensor regardless of
    * device_class" (no sensible single group for that) and for device_class
@@ -563,7 +563,7 @@ class AggregateChip extends AbstractChip {
     // exists at every scope, including area.
     const dedicatedSlug = AggregateChip.DEDICATED_GROUP_DOMAINS[config.domain];
     if (dedicatedSlug && !hasDeviceClass) {
-      const entityId = `${config.domain}.linus_dashboard_${dedicatedSlug}${scopeSuffix}`;
+      const entityId = `${config.domain}.hearth_${dedicatedSlug}${scopeSuffix}`;
       if (tryEntity(entityId)) {
         return { entityId, isDedicatedGroup: true };
       }
@@ -575,7 +575,7 @@ class AggregateChip extends AbstractChip {
       hasDeviceClass &&
       AggregateChip.DEVICE_CLASS_GROUP_DOMAINS.includes(config.domain)
     ) {
-      const entityId = `${config.domain}.linus_dashboard_${config.device_class}${scopeSuffix}`;
+      const entityId = `${config.domain}.hearth_${config.device_class}${scopeSuffix}`;
       if (tryEntity(entityId)) {
         return { entityId, isDedicatedGroup: true };
       }
@@ -587,7 +587,7 @@ class AggregateChip extends AbstractChip {
     }
 
     // 3. Fallback: generic hidden counting sensor (floor/global only)
-    const parts = ["linus_dashboard", config.domain];
+    const parts = ["hearth", config.domain];
     if (hasDeviceClass) {
       parts.push(config.device_class as string);
     }

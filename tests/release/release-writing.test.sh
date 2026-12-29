@@ -47,11 +47,11 @@ TEMPLATE_HEADINGS=(
     "## Discord message"
     "## From a note to an article (Reddit)"
 )
-NAMES_SENTENCE='A public text names only Linus Dashboard, Home Assistant, and a neighbouring integration or product only when the release changes something for its users (compatibility, migration). Never an internal project, a work tool, or the promotion of another product.'
+NAMES_SENTENCE='A public text names only Hearth, Home Assistant, and a neighbouring integration or product only when the release changes something for its users (compatibility, migration). Never an internal project, a work tool, or the promotion of another product.'
 
 # Number of lines naming Linus Brain or Magic Areas on origin/main in the files this branch edits:
 # the branch adds none.
-NAMED_FILES=("docs/RELEASE_GUIDE.md" "docs/DOCUMENTATION_MAP.md" ".sapiens/rules/coding-standards.md" ".sapiens/context/linus-dashboard.md")
+NAMED_FILES=("docs/RELEASE_GUIDE.md" "docs/DOCUMENTATION_MAP.md" ".sapiens/rules/coding-standards.md" ".sapiens/context/hearth.md")
 NAMED_EXPECTED=(0 0 0 0)
 
 # --- Helpers --------------------------------------------------------------------------------
@@ -248,7 +248,7 @@ edit "$C/$TEMPLATE" '/^## 🚀 Aussi dans/d'
 check_fails "a skeleton without its French Also in heading is refused" check_template_skeleton "$C"
 
 C=$(copy_of names-sentence)
-edit "$C/$TEMPLATE" 's/^A public text names only Linus Dashboard/A public text names mostly Linus Dashboard/'
+edit "$C/$TEMPLATE" 's/^A public text names only Hearth/A public text names mostly Hearth/'
 check_fails "a changed word in the names sentence is refused" check_names_rule "$C"
 
 C=$(copy_of names-outside)

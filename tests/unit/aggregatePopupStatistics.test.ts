@@ -10,7 +10,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 const AREA_ID = 'garage';
 const SLUG = 'garage_slug';
 const FLOOR_ID = 'rez';
-const AGG = `sensor.linus_dashboard_voltage_area_${AREA_ID}`;
+const AGG = `sensor.hearth_voltage_area_${AREA_ID}`;
 const MEMBERS = ['sensor.plug', 'sensor.plug2', 'sensor.zb'];
 
 const mockStates: Record<string, { state: string; attributes?: Record<string, unknown> }> = {};
@@ -37,7 +37,7 @@ vi.mock('../../src/Helper', () => ({
 
 vi.mock('home-assistant-js-websocket', () => ({}));
 
-const LABEL = (key: string) => `**component.linus_dashboard.entity.text.aggregate_popup.state.${key}:**`;
+const LABEL = (key: string) => `**component.hearth.entity.text.aggregate_popup.state.${key}:**`;
 
 describe('AggregatePopup — statistics card of numeric sensors', () => {
   let AggregatePopup: any;
@@ -107,20 +107,20 @@ describe('AggregatePopup — statistics card of numeric sensors', () => {
   });
 
   it('reads the floor and global aggregates for those scopes', () => {
-    mockStates[`sensor.linus_dashboard_voltage_floor_${FLOOR_ID}`] = {
+    mockStates[`sensor.hearth_voltage_floor_${FLOOR_ID}`] = {
       state: '120',
       attributes: { unit_of_measurement: 'V', mode: 'average' },
     };
-    mockStates['sensor.linus_dashboard_voltage_global'] = {
+    mockStates['sensor.hearth_voltage_global'] = {
       state: '121',
       attributes: { unit_of_measurement: 'V', mode: 'average' },
     };
 
     expect(statsCard({ scope: 'floor', floor_id: FLOOR_ID, area_slug: undefined }).content).toContain(
-      `states('sensor.linus_dashboard_voltage_floor_${FLOOR_ID}')`
+      `states('sensor.hearth_voltage_floor_${FLOOR_ID}')`
     );
     expect(statsCard({ scope: 'global', area_slug: undefined }).content).toContain(
-      "states('sensor.linus_dashboard_voltage_global')"
+      "states('sensor.hearth_voltage_global')"
     );
   });
 

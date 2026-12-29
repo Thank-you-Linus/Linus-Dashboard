@@ -76,7 +76,7 @@ async function initHelper(entities: Registry[], devices: Registry[]): Promise<vo
           return LABELS.map(l => ({ ...l }));
         case 'frontend/get_icons':
           return { resources: {} };
-        case 'linus_dashboard/get_config':
+        case 'hearth/get_config':
           return {};
         default:
           return [];

@@ -88,11 +88,11 @@ export function createSmartControlChip(config: SmartControlChipConfig): Template
   `.trim();
 
   // Get translations using Helper.localize
-  const title = Helper.localize(`component.linus_dashboard.entity.text.smart_control.state.title_${translationKey}`);
-  const stateOn = Helper.localize('component.linus_dashboard.entity.text.smart_control.state.state_on');
-  const stateOff = Helper.localize('component.linus_dashboard.entity.text.smart_control.state.state_off');
-  const actionOn = Helper.localize(`component.linus_dashboard.entity.text.smart_control.state.action_on_${translationKey}`);
-  const actionOff = Helper.localize(`component.linus_dashboard.entity.text.smart_control.state.action_off_${translationKey}`);
+  const title = Helper.localize(`component.hearth.entity.text.smart_control.state.title_${translationKey}`);
+  const stateOn = Helper.localize('component.hearth.entity.text.smart_control.state.state_on');
+  const stateOff = Helper.localize('component.hearth.entity.text.smart_control.state.state_off');
+  const actionOn = Helper.localize(`component.hearth.entity.text.smart_control.state.action_on_${translationKey}`);
+  const actionOff = Helper.localize(`component.hearth.entity.text.smart_control.state.action_off_${translationKey}`);
 
   // Popup with two action buttons (turn on / turn off)
   const tapAction = {

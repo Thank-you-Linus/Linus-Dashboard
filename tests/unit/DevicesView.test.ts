@@ -14,13 +14,13 @@ const mockEntities: Record<string, any> = {};
 const mockAreaOptions: Record<string, any> = {};
 
 const LOCALIZED: Record<string, string> = {
-  'component.linus_dashboard.entity.text.devices_view.state.entity': 'entité',
-  'component.linus_dashboard.entity.text.devices_view.state.entities': 'entités',
-  'component.linus_dashboard.entity.text.devices_view.state.no_area': 'Sans pièce',
-  'component.linus_dashboard.entity.text.devices_view.name': 'Appareils',
-  'component.linus_dashboard.entity.text.devices_view.state.no_devices': 'Aucun appareil trouvé',
-  'component.linus_dashboard.entity.text.devices_view.state.no_entities': "Cet appareil n'a aucune entité",
-  'component.linus_dashboard.entity.text.devices_view.state.open_in_ha': 'Ouvrir dans Home Assistant',
+  'component.hearth.entity.text.devices_view.state.entity': 'entité',
+  'component.hearth.entity.text.devices_view.state.entities': 'entités',
+  'component.hearth.entity.text.devices_view.state.no_area': 'Sans pièce',
+  'component.hearth.entity.text.devices_view.name': 'Appareils',
+  'component.hearth.entity.text.devices_view.state.no_devices': 'Aucun appareil trouvé',
+  'component.hearth.entity.text.devices_view.state.no_entities': "Cet appareil n'a aucune entité",
+  'component.hearth.entity.text.devices_view.state.open_in_ha': 'Ouvrir dans Home Assistant',
 };
 
 vi.mock('../../src/Helper', () => ({
@@ -252,7 +252,7 @@ describe('DeviceCard', () => {
     addEntity('light.lamp');
     addEntity('sensor.lamp_power');
     addEntity('binary_sensor.lamp_brain', 'linus_brain');
-    addEntity('light.lamp_group', 'linus_dashboard');
+    addEntity('light.lamp_group', 'hearth');
     addEntity('switch.lamp_magic', 'magic_areas');
     const lamp = addDevice(device('lamp', {
       entities: ['light.lamp', 'binary_sensor.lamp_brain', 'sensor.lamp_power', 'light.lamp_group', 'switch.lamp_magic', 'light.not_in_helper'],

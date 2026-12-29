@@ -8,7 +8,7 @@ import { LovelaceCardConfig } from "../homeassistant/data/lovelace";
  * Configuration for embedding an external Lovelace view
  */
 export interface EmbedViewCardConfig extends LovelaceCardConfig {
-    type: "linus.embed_view";
+    type: "hearth.embed_view";
     dashboard: string;
     view_index?: number;
     view_path?: string;

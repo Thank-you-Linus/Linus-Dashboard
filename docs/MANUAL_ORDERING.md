@@ -8,7 +8,7 @@
 
 ### Overview
 
-Linus Dashboard shows your areas and floors in the order Home Assistant lists them. When you reorder them in Home Assistant, Linus follows your order.
+Hearth shows your areas and floors in the order Home Assistant lists them. When you reorder them in Home Assistant, Linus follows your order.
 
 ### How to Use
 
@@ -21,9 +21,9 @@ Linus Dashboard shows your areas and floors in the order Home Assistant lists th
 
 Whether you have this option depends on your Home Assistant version. If you do not see it in either menu, Linus still follows the order in which Home Assistant lists your areas and floors.
 
-#### Reload Linus Dashboard
+#### Reload Hearth
 
-Linus Dashboard reads the order when it loads: your changes appear the next time the dashboard is reloaded. Refresh the page in your browser. No additional configuration needed!
+Hearth reads the order when it loads: your changes appear the next time the dashboard is reloaded. Refresh the page in your browser. No additional configuration needed!
 
 ### Sorting Order
 
@@ -46,7 +46,7 @@ Reorder rooms based on seasonal use (e.g., move "Patio" higher in summer).
 
 ### Home Assistant Versions
 
-Linus Dashboard applies the same rule on every Home Assistant version it supports (2025.5.0 or newer):
+Hearth applies the same rule on every Home Assistant version it supports (2025.5.0 or newer):
 
 | Home Assistant | Area Order | Floor Order |
 |----------------|------------|-------------|
@@ -83,7 +83,7 @@ This is the unassigned area or floor. Assign an area to your devices, and a floo
 
 ### Aperçu
 
-Linus Dashboard affiche vos pièces et vos étages dans l'ordre où Home Assistant les liste. Quand vous les réorganisez dans Home Assistant, Linus suit votre ordre.
+Hearth affiche vos pièces et vos étages dans l'ordre où Home Assistant les liste. Quand vous les réorganisez dans Home Assistant, Linus suit votre ordre.
 
 ### Comment utiliser
 
@@ -96,9 +96,9 @@ Linus Dashboard affiche vos pièces et vos étages dans l'ordre où Home Assista
 
 La présence de cette option dépend de votre version de Home Assistant. Si vous ne la voyez dans aucun de ces menus, Linus suit quand même l'ordre dans lequel Home Assistant liste vos pièces et vos étages.
 
-#### Recharger Linus Dashboard
+#### Recharger Hearth
 
-Linus Dashboard lit l'ordre à son chargement : vos changements apparaissent au rechargement du tableau de bord. Rafraîchissez la page dans votre navigateur. Aucune configuration supplémentaire nécessaire !
+Hearth lit l'ordre à son chargement : vos changements apparaissent au rechargement du tableau de bord. Rafraîchissez la page dans votre navigateur. Aucune configuration supplémentaire nécessaire !
 
 ### Ordre de tri
 
@@ -121,7 +121,7 @@ Réorganisez les pièces selon l'usage saisonnier (ex: montez "Terrasse" en ét�
 
 ### Versions de Home Assistant
 
-Linus Dashboard applique la même règle sur toutes les versions de Home Assistant prises en charge (2025.5.0 ou plus récente) :
+Hearth applique la même règle sur toutes les versions de Home Assistant prises en charge (2025.5.0 ou plus récente) :
 
 | Home Assistant | Ordre des pièces | Ordre des étages |
 |----------------|------------------|------------------|

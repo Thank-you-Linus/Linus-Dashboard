@@ -22,7 +22,7 @@ export default tseslint.config(
     ignores: [
       'dist/',
       'node_modules/',
-      'custom_components/linus_dashboard/www/',
+      'custom_components/hearth/www/',
       'ha-env/',
       'build-scripts/',
       '**/*.cjs',
@@ -45,7 +45,7 @@ export default tseslint.config(
         __BUILD__: 'readonly',
         __VERSION__: 'readonly',
         __STATIC_PATH__: 'readonly',
-        __LINUS_DASHBOARD__: 'readonly',
+        __HEARTH__: 'readonly',
         // Browser globals
         console: 'readonly',
         window: 'readonly',

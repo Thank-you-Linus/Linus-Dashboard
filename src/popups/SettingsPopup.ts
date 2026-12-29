@@ -1,5 +1,5 @@
 import { Helper } from "../Helper";
-import { version } from "../linus-strategy";
+import { version } from "../hearth-strategy";
 import { PopupActionConfig } from "../types/homeassistant/data/lovelace";
 import { devicesViewPath, getDevicesForScope } from "../utils/deviceSelector";
 import { isDevicesTabShown } from "../utils/domainViewConfig";
@@ -10,7 +10,7 @@ import { AbstractPopup } from "./AbstractPopup";
 /**
  * Settings Popup class.
  *
- * Used to create a comprehensive settings popup for Linus Dashboard.
+ * Used to create a comprehensive settings popup for Hearth.
  */
 class SettingsPopup extends AbstractPopup {
 
@@ -33,15 +33,15 @@ class SettingsPopup extends AbstractPopup {
       browser_mod: {
         service: "browser_mod.popup",
         data: {
-          title: Helper.localize("component.linus_dashboard.entity.text.settings_popup.name"),
+          title: Helper.localize("component.hearth.entity.text.settings_popup.name"),
           content: {
             type: "vertical-stack",
             cards: [
               // Message de bienvenue simple
               {
                 type: "custom:mushroom-template-card",
-                primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.welcome_message"),
-                icon: "mdi:bow-tie",
+                primary: Helper.localize("component.hearth.entity.text.settings_popup.state.welcome_message"),
+                icon: "mdi:fireplace",
                 icon_color: "#FFB001",
                 layout: "horizontal",
                 tap_action: { action: "none" },
@@ -66,7 +66,7 @@ class SettingsPopup extends AbstractPopup {
                 chips: [
                   {
                     type: "template",
-                    content: `${totalFloors} ${Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.floors")}`,
+                    content: `${totalFloors} ${Helper.localize("component.hearth.entity.text.settings_popup.state.floors")}`,
                     icon: "mdi:layers",
                     icon_color: "green",
                     tap_action: {
@@ -84,7 +84,7 @@ class SettingsPopup extends AbstractPopup {
                   },
                   {
                     type: "template",
-                    content: `${totalAreas} ${Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.areas")}`,
+                    content: `${totalAreas} ${Helper.localize("component.hearth.entity.text.settings_popup.state.areas")}`,
                     icon: "mdi:floor-plan",
                     icon_color: "blue",
                     tap_action: {
@@ -102,7 +102,7 @@ class SettingsPopup extends AbstractPopup {
                   },
                   {
                     type: "template",
-                    content: `${totalDevices} ${Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.devices")}`,
+                    content: `${totalDevices} ${Helper.localize("component.hearth.entity.text.settings_popup.state.devices")}`,
                     icon: "mdi:devices",
                     icon_color: "purple",
                     // Opens the devices tab of this dashboard; inert when the tab is not registered.
@@ -123,7 +123,7 @@ class SettingsPopup extends AbstractPopup {
                   },
                   {
                     type: "template",
-                    content: `${totalEntities} ${Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.entities")}`,
+                    content: `${totalEntities} ${Helper.localize("component.hearth.entity.text.settings_popup.state.entities")}`,
                     icon: "mdi:eye",
                     icon_color: "orange",
                     tap_action: {
@@ -168,7 +168,7 @@ class SettingsPopup extends AbstractPopup {
                 type: "horizontal-stack",
                 cards: [{
                   type: "custom:mushroom-template-card",
-                  primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.linus_dashboard"),
+                  primary: Helper.localize("component.hearth.entity.text.settings_popup.state.hearth"),
                   icon: "mdi:magic-staff",
                   icon_color: "amber",
                   layout: "vertical",
@@ -179,7 +179,7 @@ class SettingsPopup extends AbstractPopup {
                       data: {
                         sequence: [
                           { service: "browser_mod.close_popup", data: {} },
-                          { service: "browser_mod.navigate", data: { path: `/config/integrations/integration/linus_dashboard` } }
+                          { service: "browser_mod.navigate", data: { path: `/config/integrations/integration/hearth` } }
                         ]
                       }
                     }
@@ -190,7 +190,7 @@ class SettingsPopup extends AbstractPopup {
                 },
                 {
                   type: "custom:mushroom-template-card",
-                  primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.restart"),
+                  primary: Helper.localize("component.hearth.entity.text.settings_popup.state.restart"),
                   icon: "mdi:restart",
                   icon_color: "red",
                   layout: "vertical",
@@ -198,7 +198,7 @@ class SettingsPopup extends AbstractPopup {
                     action: "call-service",
                     service: "homeassistant.restart",
                     confirmation: {
-                      text: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.restart_confirm")
+                      text: Helper.localize("component.hearth.entity.text.settings_popup.state.restart_confirm")
                     }
                   },
                   card_mod: {
@@ -213,7 +213,7 @@ class SettingsPopup extends AbstractPopup {
                 cards: [
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.reload_magic_areas"),
+                    primary: Helper.localize("component.hearth.entity.text.settings_popup.state.reload_magic_areas"),
                     icon: "mdi:refresh",
                     icon_color: "blue",
                     layout: "vertical",
@@ -222,7 +222,7 @@ class SettingsPopup extends AbstractPopup {
                       service: "homeassistant.reload_config_entry",
                       target: { "device_id": Object.values(Helper.magicAreasDevices).map((area) => area?.id) },
                       confirmation: {
-                        text: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.reload_confirm")
+                        text: Helper.localize("component.hearth.entity.text.settings_popup.state.reload_confirm")
                       }
                     },
                     card_mod: {
@@ -231,7 +231,7 @@ class SettingsPopup extends AbstractPopup {
                   },
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.magic_areas"),
+                    primary: Helper.localize("component.hearth.entity.text.settings_popup.state.magic_areas"),
                     icon: "mdi:magic-staff",
                     icon_color: "amber",
                     layout: "vertical",
@@ -259,7 +259,7 @@ class SettingsPopup extends AbstractPopup {
                 cards: [
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.dashboard_config"),
+                    primary: Helper.localize("component.hearth.entity.text.settings_popup.state.dashboard_config"),
                     icon: "mdi:view-dashboard-edit",
                     icon_color: "cyan",
                     layout: "vertical",
@@ -281,7 +281,7 @@ class SettingsPopup extends AbstractPopup {
                   },
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.logs"),
+                    primary: Helper.localize("component.hearth.entity.text.settings_popup.state.logs"),
                     icon: "mdi:math-log",
                     icon_color: "amber",
                     layout: "vertical",
@@ -326,13 +326,13 @@ class SettingsPopup extends AbstractPopup {
                 cards: [
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.github"),
+                    primary: Helper.localize("component.hearth.entity.text.settings_popup.state.github"),
                     icon: "mdi:github",
                     icon_color: "grey",
                     layout: "vertical",
                     tap_action: {
                       action: "url",
-                      url_path: "https://github.com/Thank-you-Linus/Linus-Dashboard"
+                      url_path: "https://github.com/flatline-84/Hearth"
                     },
                     card_mod: {
                       style: `ha-card { box-shadow: none; margin: 2px; }`
@@ -340,13 +340,13 @@ class SettingsPopup extends AbstractPopup {
                   },
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.documentation"),
+                    primary: Helper.localize("component.hearth.entity.text.settings_popup.state.documentation"),
                     icon: "mdi:book-open",
                     icon_color: "cyan",
                     layout: "vertical",
                     tap_action: {
                       action: "url",
-                      url_path: "https://github.com/Thank-you-Linus/Linus-Dashboard#readme"
+                      url_path: "https://github.com/flatline-84/Hearth#readme"
                     },
                     card_mod: {
                       style: `ha-card { box-shadow: none; margin: 2px; }`
@@ -354,13 +354,13 @@ class SettingsPopup extends AbstractPopup {
                   },
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.issues"),
+                    primary: Helper.localize("component.hearth.entity.text.settings_popup.state.issues"),
                     icon: "mdi:bug",
                     icon_color: "red",
                     layout: "vertical",
                     tap_action: {
                       action: "url",
-                      url_path: "https://github.com/Thank-you-Linus/Linus-Dashboard/issues"
+                      url_path: "https://github.com/flatline-84/Hearth/issues"
                     },
                     card_mod: {
                       style: `ha-card { box-shadow: none; margin: 2px; }`
@@ -372,14 +372,14 @@ class SettingsPopup extends AbstractPopup {
               // Message d'encouragement à mettre une étoile
               {
                 type: "custom:mushroom-template-card",
-                primary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.thank_you"),
-                secondary: Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.star_message"),
+                primary: Helper.localize("component.hearth.entity.text.settings_popup.state.thank_you"),
+                secondary: Helper.localize("component.hearth.entity.text.settings_popup.state.star_message"),
                 icon: "mdi:heart",
                 icon_color: "red",
                 layout: "horizontal",
                 tap_action: {
                   action: "url",
-                  url_path: "https://github.com/Thank-you-Linus/Linus-Dashboard"
+                  url_path: "https://github.com/flatline-84/Hearth"
                 },
                 card_mod: {
                   style: `
@@ -400,7 +400,7 @@ class SettingsPopup extends AbstractPopup {
               // Version en bas
               {
                 type: "custom:mushroom-template-card",
-                primary: `${Helper.localize("component.linus_dashboard.entity.text.settings_popup.state.version_info")} ${version}`,
+                primary: `${Helper.localize("component.hearth.entity.text.settings_popup.state.version_info")} ${version}`,
                 icon: "mdi:information",
                 icon_color: "grey",
                 layout: "horizontal",

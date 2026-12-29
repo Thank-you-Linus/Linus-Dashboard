@@ -19,9 +19,9 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import floor_registry as fr
 
-from custom_components.linus_dashboard import entity_group, sensor
-from custom_components.linus_dashboard.const import DOMAIN
-from custom_components.linus_dashboard.entity_group import ExclusionConfig
+from custom_components.hearth import entity_group, sensor
+from custom_components.hearth.const import DOMAIN
+from custom_components.hearth.entity_group import ExclusionConfig
 
 
 def make_entry(
@@ -244,11 +244,11 @@ def test_build_aggregate_sensors_excludes_own_diagnostic_groups(
     mock_hass, mock_config_entry, registries
 ):
     registries.add(make_entry("binary_sensor.door", device_class="door", area_id="a"))
-    # Linus Dashboard's own diagnostic groups must not be double-counted:
+    # Hearth's own diagnostic groups must not be double-counted:
     # PresenceGroup and the battery group (battery exception would let it in).
     registries.add(
         make_entry(
-            "binary_sensor.linus_dashboard_presence_area_a",
+            "binary_sensor.hearth_presence_area_a",
             platform=DOMAIN,
             entity_category="diagnostic",
             device_class="occupancy",
@@ -257,7 +257,7 @@ def test_build_aggregate_sensors_excludes_own_diagnostic_groups(
     )
     registries.add(
         make_entry(
-            "binary_sensor.linus_dashboard_battery_area_a",
+            "binary_sensor.hearth_battery_area_a",
             platform=DOMAIN,
             entity_category="diagnostic",
             device_class="battery",
@@ -314,7 +314,7 @@ def _aggregate_entry(unique_id: str, device_class: str, entry_id: str = "e1"):
 
 
 def _run_cleanup(mock_hass, registries, monkeypatch):
-    from custom_components.linus_dashboard import (
+    from custom_components.hearth import (
         async_cleanup_orphaned_aggregate_sensors,
     )
 
@@ -352,16 +352,12 @@ def test_cleanup_removes_aggregate_whose_only_member_was_diagnostic(
     registries.add(
         make_entry("sensor.lux_real", device_class="illuminance", area_id="salon")
     )
-    registries.add(
-        _aggregate_entry("linus_dashboard_illuminance_area_allee", "illuminance")
-    )
-    registries.add(
-        _aggregate_entry("linus_dashboard_illuminance_area_salon", "illuminance")
-    )
+    registries.add(_aggregate_entry("hearth_illuminance_area_allee", "illuminance"))
+    registries.add(_aggregate_entry("hearth_illuminance_area_salon", "illuminance"))
 
     removed = _run_cleanup(mock_hass, registries, monkeypatch)
 
-    assert removed == ["sensor.linus_dashboard_illuminance_area_allee"]
+    assert removed == ["sensor.hearth_illuminance_area_allee"]
 
 
 def test_cleanup_keeps_battery_and_foreign_entities(mock_hass, registries, monkeypatch):
@@ -373,10 +369,10 @@ def test_cleanup_keeps_battery_and_foreign_entities(mock_hass, registries, monke
             area_id="salon",
         )
     )
-    registries.add(_aggregate_entry("linus_dashboard_battery_area_salon", "battery"))
+    registries.add(_aggregate_entry("hearth_battery_area_salon", "battery"))
     # Another config entry's aggregate is never touched.
     registries.add(
-        _aggregate_entry("linus_dashboard_illuminance_area_x", "illuminance", "other")
+        _aggregate_entry("hearth_illuminance_area_x", "illuminance", "other")
     )
 
     assert _run_cleanup(mock_hass, registries, monkeypatch) == []
@@ -385,10 +381,8 @@ def test_cleanup_keeps_battery_and_foreign_entities(mock_hass, registries, monke
 def test_cleanup_removes_global_aggregate_without_any_member(
     mock_hass, registries, monkeypatch
 ):
-    registries.add(
-        _aggregate_entry("linus_dashboard_illuminance_global", "illuminance")
-    )
+    registries.add(_aggregate_entry("hearth_illuminance_global", "illuminance"))
 
     assert _run_cleanup(mock_hass, registries, monkeypatch) == [
-        "sensor.linus_dashboard_illuminance_global"
+        "sensor.hearth_illuminance_global"
     ]

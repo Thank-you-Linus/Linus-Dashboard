@@ -13,8 +13,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from custom_components.linus_dashboard import group_manager
-from custom_components.linus_dashboard.group_manager import (
+from custom_components.hearth import group_manager
+from custom_components.hearth.group_manager import (
     GroupManager,
     PlatformGroupManager,
 )

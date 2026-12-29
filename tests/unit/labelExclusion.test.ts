@@ -56,7 +56,7 @@ async function initHelper(): Promise<void> {
           return [{ label_id: 'ignore', name: 'Ignore' }];
         case 'frontend/get_icons':
           return { resources: {} };
-        case 'linus_dashboard/get_config':
+        case 'hearth/get_config':
           return { excluded_targets: { label_id: ['ignore'] } };
         default:
           return [];

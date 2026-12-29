@@ -7,8 +7,8 @@ module.exports = {
   build_dir: path.resolve(__dirname, "../dist"),
 
   // Output directories
-  app_output_root: path.resolve(__dirname, "../custom_components/linus_dashboard"),
-  app_output_www: path.resolve(__dirname, "../custom_components/linus_dashboard/www"),
+  app_output_root: path.resolve(__dirname, "../custom_components/hearth"),
+  app_output_www: path.resolve(__dirname, "../custom_components/hearth/www"),
 
   // Source directories
   src_dir: path.resolve(__dirname, "../src"),

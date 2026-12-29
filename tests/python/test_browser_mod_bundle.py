@@ -3,11 +3,11 @@ The bundled browser_mod.js must not raise a page error without Browser Mod (TK-9
 
 The bundled copy of Browser Mod's frontend subscribes to `browser_mod/connect` on load.
 Without the Browser Mod integration, Home Assistant answers `unknown_command` and the
-unhandled rejection surfaced as a page error on every Linus Dashboard view. Popups keep
+unhandled rejection surfaced as a page error on every Hearth view. Popups keep
 working without the integration: browser_mod.js runs them in the frontend.
 
 The fix is a local patch of that third-party file. Updating browser_mod.js from upstream
-drops it, and this test then fails: apply the patch again (see the `Linus Dashboard
+drops it, and this test then fails: apply the patch again (see the `Hearth
 patch (TK-914)` comment in the file).
 """
 
@@ -17,7 +17,7 @@ from pathlib import Path
 BROWSER_MOD_JS = (
     Path(__file__).parents[2]
     / "custom_components"
-    / "linus_dashboard"
+    / "hearth"
     / "www"
     / "browser_mod.js"
 )

@@ -23,8 +23,8 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-import custom_components.linus_dashboard as integration
-from custom_components.linus_dashboard.const import DOMAIN
+import custom_components.hearth as integration
+from custom_components.hearth.const import DOMAIN
 
 JS_FILES = [
     "custom-elements-guard.js",
@@ -33,11 +33,11 @@ JS_FILES = [
     "lovelace-card-mod/card-mod.js",
     "swipe-card/swipe-card.js",
     "stack-in-card/stack-in-card.js",
-    "linus-strategy.js",
+    "hearth-strategy.js",
 ]
 URLS = [f"/{DOMAIN}_files/www/{js_file}" for js_file in JS_FILES]
 # The whole www/ directory is served under one prefix so the content-hashed
-# chunks linus-strategy.js loads with dynamic import() are reachable too.
+# chunks hearth-strategy.js loads with dynamic import() are reachable too.
 STATIC_DIR_URL = f"/{DOMAIN}_files/www"
 RELOADS = 5
 
@@ -78,7 +78,7 @@ def harness(mock_hass, monkeypatch):
     # The frontend build is not committed: these tests must not depend on it.
     real_exists = Path.exists
     www = Path(integration.__file__).parent / "www"
-    built = www / "linus-strategy.js"
+    built = www / "hearth-strategy.js"
     monkeypatch.setattr(Path, "exists", lambda path: path == built or real_exists(path))
 
     async def fake_init_resource(_hass, url, _ver):

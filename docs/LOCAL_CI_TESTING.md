@@ -583,7 +583,7 @@ npm run test:ci
 
 ### Issues
 
-Report problems: https://github.com/Thank-you-Linus/Linus-Dashboard/issues
+Report problems: https://github.com/flatline-84/Hearth/issues
 
 ### Related Documentation
 

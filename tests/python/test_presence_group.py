@@ -17,8 +17,8 @@ Constructed directly and driven through _recompute(), bypassing
 async_added_to_hass — same pattern as test_device_class_groups.py.
 """
 
-from custom_components.linus_dashboard.binary_sensor import PresenceGroup
-from custom_components.linus_dashboard.const import DOMAIN
+from custom_components.hearth.binary_sensor import PresenceGroup
+from custom_components.hearth.const import DOMAIN
 
 PRESENCE_ICONS = {
     "binary_sensor": {

@@ -6,7 +6,7 @@ const helperMock = vi.hoisted(() => ({
   getEntityIds: vi.fn((): string[] => []),
   getEntityState: vi.fn((): unknown => undefined),
   localize: vi.fn((key: string) => key),
-  linus_dashboard_config: undefined as unknown,
+  hearth_config: undefined as unknown,
 }));
 
 vi.mock('../../src/Helper', () => ({ Helper: helperMock }));
@@ -112,19 +112,19 @@ describe('LightPopup scene section — colors from the backend config', () => {
   };
 
   it('stays neutral when the backend sends no scene_colors (older backend)', () => {
-    helperMock.linus_dashboard_config = {};
+    helperMock.hearth_config = {};
 
     expect(sceneChips().every(chip => !('icon_color' in chip))).toBe(true);
   });
 
   it('stays neutral when the config itself is undefined', () => {
-    helperMock.linus_dashboard_config = undefined;
+    helperMock.hearth_config = undefined;
 
     expect(sceneChips().every(chip => !('icon_color' in chip))).toBe(true);
   });
 
   it('colors detected scenes, manual color winning, unknown scene neutral', () => {
-    helperMock.linus_dashboard_config = {
+    helperMock.hearth_config = {
       scene_colors: { 'scene.salon_soiree': [{ kelvin: 2700 }] },
       scene_color_overrides: {},
     };
@@ -132,7 +132,7 @@ describe('LightPopup scene section — colors from the backend config', () => {
     expect(soiree.icon_color).toBe('amber');
     expect(hue).not.toHaveProperty('icon_color');
 
-    helperMock.linus_dashboard_config = {
+    helperMock.hearth_config = {
       scene_colors: { 'scene.salon_soiree': [{ kelvin: 2700 }] },
       scene_color_overrides: { 'scene.salon_soiree': '#00ff00', 'scene.salon_hue': '#0080ff' },
     };

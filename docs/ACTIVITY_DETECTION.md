@@ -1,12 +1,12 @@
 # 📊 Activity Detection Guide
 
-**Understanding room occupancy and activity tracking in Linus Dashboard**
+**Understanding room occupancy and activity tracking in Hearth**
 
 ---
 
 ## 🎯 What is Activity Detection?
 
-Activity Detection is a core feature of Linus Dashboard that automatically monitors and displays room occupancy and activity status using your existing sensors and media players.
+Activity Detection is a core feature of Hearth that automatically monitors and displays room occupancy and activity status using your existing sensors and media players.
 
 ### Key Benefits
 
@@ -35,7 +35,7 @@ Activity Detection is a core feature of Linus Dashboard that automatically monit
 ## 🚀 How to Access Activity Detection
 
 ### Method 1: Area Card Badge
-1. Navigate to any area view in Linus Dashboard
+1. Navigate to any area view in Hearth
 2. Look for the **activity badge** on the area card
 3. Click the badge to open the Activity Detection popup
 
@@ -132,7 +132,7 @@ binary_sensor.motion_sensor:
 binary_sensor.excluded_sensor:
   device_class: motion
   area_id: living_room
-  # ❌ Domain/device_class excluded in Linus Dashboard config
+  # ❌ Domain/device_class excluded in Hearth config
 ```
 
 ---
@@ -161,9 +161,9 @@ homeassistant:
       device_class: motion
 ```
 
-**Check 3: Linus Dashboard Exclusions** ⭐ IMPORTANT
+**Check 3: Hearth Exclusions** ⭐ IMPORTANT
 1. Go to Settings → Devices & Services
-2. Find "Linus Dashboard" → Click **Configure**
+2. Find "Hearth" → Click **Configure**
 3. Check these settings:
    - **Excluded domains**: Should NOT include `binary_sensor` or `media_player`
    - **Excluded device classes**: Should NOT include `motion`, `occupancy`, or `presence`
@@ -254,7 +254,7 @@ The refresh badge is a **blue circular arrow icon (🔄)** located at the top-ri
 - ✅ Removing sensors
 - ✅ Changing entity area assignments
 - ✅ Modifying `device_class` attributes
-- ✅ Updating Linus Dashboard exclusion settings
+- ✅ Updating Hearth exclusion settings
 - ✅ Making any entity registry changes
 
 ### What It Does
@@ -369,7 +369,7 @@ Additional features unlocked:
 
 ## 🔗 Related Documentation
 
-- [Quick Start Guide](QUICK_START.md) - Get Linus Dashboard running in 5 minutes
+- [Quick Start Guide](QUICK_START.md) - Get Hearth running in 5 minutes
 - [Embedded Dashboards](EMBEDDED_DASHBOARDS.md) - Integrate custom Lovelace views
 - [Manual Ordering](MANUAL_ORDERING.md) - Room and floor ordering
 - [Main README](../README.md) - Full project documentation
@@ -381,14 +381,14 @@ Additional features unlocked:
 ### Community Support
 
 - **Discord**: [Join our community](https://discord.com/invite/ej2Xn4GTww)
-- **GitHub Discussions**: [Ask questions](https://github.com/Thank-you-Linus/Linus-Dashboard/discussions)
-- **GitHub Issues**: [Report bugs](https://github.com/Thank-you-Linus/Linus-Dashboard/issues)
+- **GitHub Discussions**: [Ask questions](https://github.com/flatline-84/Hearth/discussions)
+- **GitHub Issues**: [Report bugs](https://github.com/flatline-84/Hearth/issues)
 
 ### Before Asking for Help
 
 Please include:
 1. Home Assistant version
-2. Linus Dashboard version
+2. Hearth version
 3. Sensor integration (Zigbee2MQTT, ESPHome, etc.)
 4. Entity details (from Developer Tools → States)
 5. Screenshots of the issue

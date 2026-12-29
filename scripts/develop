@@ -24,13 +24,13 @@ if [[ ! -d "${PWD}/config" ]]; then
 fi
 
 # Set the path to custom_components
-## This let's us have the structure we want <root>/custom_components/linus_dashboard
+## This let's us have the structure we want <root>/custom_components/hearth
 ## while at the same time have Home Assistant configuration inside <root>/config
 ## without resulting to symlinks.
 export PYTHONPATH="${PYTHONPATH}:${PWD}/custom_components"
 
 # The frontend build is not committed: Home Assistant lists it once, at startup.
-if [[ ! -f custom_components/linus_dashboard/www/linus-strategy.js ]]; then
+if [[ ! -f custom_components/hearth/www/hearth-strategy.js ]]; then
     echo "📦 No frontend build yet, building..."
     npm run build
 fi

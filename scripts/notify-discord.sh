@@ -30,7 +30,7 @@ NC='\033[0m' # No Color
 # Parse arguments
 RELEASE_TYPE="${1:-prerelease}"
 VERSION="${2:-$(node -p "require('./package.json').version")}"
-RELEASE_URL="${3:-https://github.com/Thank-you-Linus/Linus-Dashboard/releases/tag/$VERSION}"
+RELEASE_URL="${3:-https://github.com/flatline-84/Hearth/releases/tag/$VERSION}"
 
 echo -e "${BLUE}📢 Preparing Discord notification...${NC}"
 echo -e "${BLUE}   Type: ${RELEASE_TYPE}${NC}"

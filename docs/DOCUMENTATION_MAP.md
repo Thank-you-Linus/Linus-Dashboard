@@ -1,4 +1,4 @@
-# 📚 Linus Dashboard Documentation Map
+# 📚 Hearth Documentation Map
 
 **New to the project?** Start here to navigate our documentation efficiently.
 
@@ -8,13 +8,13 @@
 
 ## 🚀 Quick Start Paths
 
-### I want to use Linus Dashboard (5 minutes)
+### I want to use Hearth (5 minutes)
 
 → **[Quick Start Guide](QUICK_START.md)** - 5 minutes from install to running dashboard
 
 ### I'm switching from another dashboard (10 minutes)
 
-→ **[Switching to Linus Dashboard](SWITCHING_TO_LINUS.md)** - What you keep, what to check, how to go back ([Français](SWITCHING_TO_LINUS-fr.md))
+→ **[Switching to Hearth](SWITCHING_TO_LINUS.md)** - What you keep, what to check, how to go back ([Français](SWITCHING_TO_LINUS-fr.md))
 
 ### I want to contribute code (1-2 hours)
 
@@ -22,7 +22,7 @@
 2. [Dev Container Setup](../README.md#development-setup) - Auto-configured environment (15 min)
 3. [AI-Driven Workflow](.aidriven/README.md) - 2-phase development workflow (20 min)
 4. [Project Glossary](.aidriven/GLOSSARY.md) - Standardized vocabulary (15 min)
-5. Pick a [good first issue](https://github.com/Thank-you-Linus/Linus-Dashboard/labels/good%20first%20issue)
+5. Pick a [good first issue](https://github.com/flatline-84/Hearth/labels/good%20first%20issue)
 
 ### I want to understand the architecture (30-60 min)
 
@@ -95,7 +95,7 @@
 | **[Quick Start Guide](QUICK_START.md)**                               | 5-minute setup guide (NEW)                   | Users      | 🔥 NEW USERS   |
 | **[Activity Detection](ACTIVITY_DETECTION.md)**                       | Automatic sensor detection & troubleshooting | Users      | ⭐ Core Feature |
 | [Embedded Dashboards](EMBEDDED_DASHBOARDS.md)                         | Integrate custom Lovelace dashboards         | Users      | ⭐ Popular     |
-| [Switching to Linus Dashboard](SWITCHING_TO_LINUS.md)                 | What you keep, what to check, how to go back | Users      | 🔄 Switching   |
+| [Switching to Hearth](SWITCHING_TO_LINUS.md)                 | What you keep, what to check, how to go back | Users      | 🔄 Switching   |
 | [Manual Ordering](MANUAL_ORDERING.md)                                 | Room and floor ordering                      | Users      | 📖 Ordering    |
 | [Area Specific Entities](AREA_SPECIFIC_ENTITIES.md)                   | Temperature/humidity per area                | Users/Devs | 📖 Advanced    |
 
@@ -115,9 +115,9 @@
 | [README.md](../README.md)               | Main project documentation | EN        | 🔥 START HERE      |
 | [README-fr.md](../README-fr.md)         | French version             | FR        | 🔥 START HERE (FR) |
 | **[Quick Start Guide](QUICK_START.md)** | 5-minute setup (NEW)       | EN + FR   | ⭐ New Users       |
-| [Switching to Linus Dashboard](SWITCHING_TO_LINUS.md) | Coming from another dashboard | EN | 🔄 Switching |
-| [Passer à Linus Dashboard](SWITCHING_TO_LINUS-fr.md) | Venir d'un autre tableau de bord | FR | 🔄 Switching (FR) |
-| [Release notes](https://github.com/Thank-you-Linus/Linus-Dashboard/releases) | Notes of each release, on GitHub | EN + FR | 📖 Latest |
+| [Switching to Hearth](SWITCHING_TO_LINUS.md) | Coming from another dashboard | EN | 🔄 Switching |
+| [Passer à Hearth](SWITCHING_TO_LINUS-fr.md) | Venir d'un autre tableau de bord | FR | 🔄 Switching (FR) |
+| [Release notes](https://github.com/flatline-84/Hearth/releases) | Notes of each release, on GitHub | EN + FR | 📖 Latest |
 
 ---
 
@@ -141,7 +141,7 @@
 ## 🗂️ Documentation Structure
 
 ```
-linus-dashboard/
+hearth/
 ├── README.md                           # Main user documentation (EN)
 ├── README-fr.md                        # Main user documentation (FR)
 ├── CONTRIBUTING.md                     # Contribution guide (EN + FR)
@@ -255,7 +255,7 @@ grep -ri "typescript" .
 - ✅ Added Documentation Map (this file)
 - ✅ Added Release Workflow consolidation
 - ✅ Added Quick Start Guide for users
-- ✅ Improved README.md with "Why Linus Dashboard?" section
+- ✅ Improved README.md with "Why Hearth?" section
 - ✅ Enhanced FAQ and troubleshooting
 
 ---
@@ -288,8 +288,8 @@ Found outdated docs? Want to improve clarity?
 
 1. **Check the glossary** - [GLOSSARY.md](.aidriven/GLOSSARY.md) for terminology
 2. **Ask on Discord** - [Join our community](https://discord.com/invite/ej2Xn4GTww)
-3. **Open a discussion** - [GitHub Discussions](https://github.com/Thank-you-Linus/Linus-Dashboard/discussions)
-4. **Report missing docs** - [GitHub Issues](https://github.com/Thank-you-Linus/Linus-Dashboard/issues)
+3. **Open a discussion** - [GitHub Discussions](https://github.com/flatline-84/Hearth/discussions)
+4. **Report missing docs** - [GitHub Issues](https://github.com/flatline-84/Hearth/issues)
 
 ---
 

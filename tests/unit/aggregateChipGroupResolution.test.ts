@@ -102,7 +102,7 @@ describe('AggregateChip — group entity resolution by area_id', () => {
     it.each(Object.entries(DEDICATED_GROUP_DOMAINS))(
       'targets the %s group named from area_id, not from the area name slug',
       (domain, groupSlug) => {
-        const expected = `${domain}.linus_dashboard_${groupSlug}_area_${AREA_ID}`;
+        const expected = `${domain}.hearth_${groupSlug}_area_${AREA_ID}`;
         mockStates[expected] = { state: 'on' };
 
         const chip: any = new AggregateChip({
@@ -125,7 +125,7 @@ describe('AggregateChip — group entity resolution by area_id', () => {
     it('never falls back to the name-slug entity, even when it exists', () => {
       // A renamed area whose name slug collides with another room's area_id
       // would otherwise drive that other room's lights.
-      const nameSlugEntity = `light.linus_dashboard_all_lights_area_${SLUG}`;
+      const nameSlugEntity = `light.hearth_all_lights_area_${SLUG}`;
       mockStates[nameSlugEntity] = { state: 'on' };
 
       const chip: any = new AggregateChip({
@@ -143,7 +143,7 @@ describe('AggregateChip — group entity resolution by area_id', () => {
 
     it('falls back to the client-side template when the slug maps to no area_id', () => {
       delete mockAreaIdBySlug[SLUG];
-      mockStates[`light.linus_dashboard_all_lights_area_${AREA_ID}`] = { state: 'on' };
+      mockStates[`light.hearth_all_lights_area_${AREA_ID}`] = { state: 'on' };
 
       const chip: any = new AggregateChip({
         domain: 'light',
@@ -156,7 +156,7 @@ describe('AggregateChip — group entity resolution by area_id', () => {
     });
 
     it('skips a group entity that exists but is unavailable', () => {
-      mockStates[`light.linus_dashboard_all_lights_area_${AREA_ID}`] = { state: 'unavailable' };
+      mockStates[`light.hearth_all_lights_area_${AREA_ID}`] = { state: 'unavailable' };
 
       const chip: any = new AggregateChip({
         domain: 'light',
@@ -171,7 +171,7 @@ describe('AggregateChip — group entity resolution by area_id', () => {
 
   describe('non-regression: floor and global scopes keep their own suffix', () => {
     it('floor scope uses the raw floor_id', () => {
-      const expected = `light.linus_dashboard_all_lights_floor_${FLOOR_ID}`;
+      const expected = `light.hearth_all_lights_floor_${FLOOR_ID}`;
       mockStates[expected] = { state: 'on' };
 
       const chip: any = new AggregateChip({
@@ -185,7 +185,7 @@ describe('AggregateChip — group entity resolution by area_id', () => {
     });
 
     it('global scope uses the _global suffix', () => {
-      const expected = 'light.linus_dashboard_all_lights_global';
+      const expected = 'light.hearth_all_lights_global';
       mockStates[expected] = { state: 'on' };
 
       const chip: any = new AggregateChip({

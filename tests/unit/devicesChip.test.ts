@@ -19,7 +19,7 @@ vi.mock('../../src/Helper', () => ({
     isInitialized: () => true,
     debug: false,
     strategyOptions: { home_view: { hidden: [] }, chips: {}, areas: {}, domains: {}, views: {} },
-    linus_dashboard_config: {},
+    hearth_config: {},
     domains: {},
     getExposedViewIds: () => devicesInScope.exposedViews,
     logError: vi.fn(),

@@ -19,7 +19,7 @@ NC='\033[0m' # No Color
 
 # Get current version
 VERSION=$(node -p "require('./package.json').version")
-RELEASE_URL="https://github.com/Thank-you-Linus/Linus-Dashboard/releases/tag/$VERSION"
+RELEASE_URL="https://github.com/flatline-84/Hearth/releases/tag/$VERSION"
 
 echo -e "${BLUE}📝 Preparing forum posts for version ${VERSION}...${NC}\n"
 
@@ -71,8 +71,8 @@ HACF_POST="${HACF_POST//\{\{RELEASE_URL\}\}/$RELEASE_URL}"
 HACF_POST="${HACF_POST//\{\{CHANGELOG_FR\}\}/$CHANGELOG_FR}"
 
 # Save to temporary files
-HA_FILE="/tmp/linus-dashboard-ha-forum-post.md"
-HACF_FILE="/tmp/linus-dashboard-hacf-forum-post.md"
+HA_FILE="/tmp/hearth-ha-forum-post.md"
+HACF_FILE="/tmp/hearth-hacf-forum-post.md"
 
 echo "$HA_POST" > "$HA_FILE"
 echo "$HACF_POST" > "$HACF_FILE"
@@ -82,8 +82,8 @@ echo -e "  English: $HA_FILE"
 echo -e "  French: $HACF_FILE\n"
 
 # Forum URLs with threads
-HA_FORUM_URL="https://community.home-assistant.io/t/linus-dashboard-plug-n-play-magic-dashboard-with-smart-sections-for-rooms-and-devices"
-HACF_FORUM_URL="https://forum.hacf.fr/t/linus-dashboard-tableau-de-bord-magique-plug-n-play-avec-des-sections-intelligentes-pour-les-pieces-et-les-appareils"
+HA_FORUM_URL="https://community.home-assistant.io/t/hearth-plug-n-play-magic-dashboard-with-smart-sections-for-rooms-and-devices"
+HACF_FORUM_URL="https://forum.hacf.fr/t/hearth-tableau-de-bord-magique-plug-n-play-avec-des-sections-intelligentes-pour-les-pieces-et-les-appareils"
 
 echo -e "${BLUE}🌐 Opening forums in your browser...${NC}\n"
 

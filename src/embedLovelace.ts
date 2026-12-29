@@ -1,7 +1,7 @@
 /**
  * Lovelace Dashboard Embedding Module
  * 
- * Provides native integration of external Lovelace dashboards into Linus Dashboard
+ * Provides native integration of external Lovelace dashboards into Hearth
  * without using iframes or custom cards.
  * 
  * @module embedLovelace
@@ -110,7 +110,7 @@ export async function loadEmbeddedDashboard(
 
         if (!dashboardConfig?.views) {
             const error = `Dashboard "${dashboardId}" not found or has no views`;
-            console.error("[Linus Dashboard]", error);
+            console.error("[Hearth]", error);
             return { cards: [], error };
         }
 
@@ -184,7 +184,7 @@ export async function loadEmbeddedDashboard(
  * Process embedded view cards in a view configuration.
  * 
  * This function scans through a view's cards array, finds any cards with type
- * "linus.embed_view", loads the referenced external dashboard, and replaces
+ * "hearth.embed_view", loads the referenced external dashboard, and replaces
  * the embed card with the actual cards from the external view.
  * 
  * @param hass - Home Assistant instance
@@ -194,7 +194,7 @@ export async function loadEmbeddedDashboard(
  * @example
  * ```typescript
  * const cards = [
- *   { type: "linus.embed_view", dashboard: "lovelace-energy", view_index: 0 },
+ *   { type: "hearth.embed_view", dashboard: "lovelace-energy", view_index: 0 },
  *   { type: "markdown", content: "# Hello" }
  * ];
  * const processed = await processEmbeddedViews(hass, cards);
@@ -206,14 +206,14 @@ export async function processEmbeddedViews(
     cards: LovelaceCardConfig[]
 ): Promise<LovelaceCardConfig[]> {
     if (!Array.isArray(cards)) {
-        console.warn("[Linus Dashboard] processEmbeddedViews: Invalid cards array");
+        console.warn("[Hearth] processEmbeddedViews: Invalid cards array");
         return [];
     }
 
     const processedCards: LovelaceCardConfig[] = [];
 
     for (const card of cards) {
-        if (card.type === "linus.embed_view") {
+        if (card.type === "hearth.embed_view") {
             const embedConfig = card as EmbedViewCardConfig;
 
             const result = await loadEmbeddedDashboard(
@@ -224,7 +224,7 @@ export async function processEmbeddedViews(
             );
 
             if (result.error) {
-                console.error("[Linus Dashboard] Embedding error:", result.error);
+                console.error("[Hearth] Embedding error:", result.error);
                 processedCards.push(createErrorCard(result.error));
                 Helper.logError(`Failed to embed dashboard "${embedConfig.dashboard}"`, new Error(result.error));
             } else {
@@ -246,5 +246,5 @@ export async function processEmbeddedViews(
  * @returns True if the card is an embed view card
  */
 export function isEmbedViewCard(card: LovelaceCardConfig): card is EmbedViewCardConfig {
-    return card.type === "linus.embed_view";
+    return card.type === "hearth.embed_view";
 }

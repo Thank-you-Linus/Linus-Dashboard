@@ -1,5 +1,5 @@
 /**
- * Advanced Memoization System for Linus Dashboard
+ * Advanced Memoization System for Hearth
  *
  * Features:
  * - Fast FNV-1a hash algorithm (10x faster than JSON.stringify)

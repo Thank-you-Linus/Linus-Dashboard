@@ -8,7 +8,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
  * only Helper is mocked, with the deviceSelector.test.ts pattern (mutable
  * records, `areas` indexed by slug, exclusions driven by Sets).
  *
- * Single import of SettingsPopup per file: it imports linus-strategy, which
+ * Single import of SettingsPopup per file: it imports hearth-strategy, which
  * calls `customElements.define` on load and throws if re-evaluated. No
  * `vi.resetModules()`; a new SettingsPopup is built in each test.
  */
@@ -32,7 +32,7 @@ vi.mock('../../src/Helper', () => ({
     get orderedFloors() { return state.floors; },
     get devices() { return state.devices; },
     get entities() { return state.entities; },
-    get linus_dashboard_config() { return state.dashboardConfig; },
+    get hearth_config() { return state.dashboardConfig; },
     floors: {},
     domains: {},
     strategyOptions: { areas: state.areaOptions, views: {}, domains: {}, debug: false },
@@ -55,7 +55,7 @@ import { getDevicesForScope } from '../../src/utils/deviceSelector';
 import { buildDomainViewConfig } from '../../src/utils/domainViewConfig';
 import { Helper } from '../../src/Helper';
 
-const DEVICES_SUFFIX = 'component.linus_dashboard.entity.text.settings_popup.state.devices';
+const DEVICES_SUFFIX = 'component.hearth.entity.text.settings_popup.state.devices';
 
 function device(id: string, extra: Record<string, any> = {}): any {
   return {

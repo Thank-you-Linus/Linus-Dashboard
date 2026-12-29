@@ -6,7 +6,7 @@
 
 ## English
 
-### Get Linus Dashboard Running in 5 Minutes
+### Get Hearth Running in 5 Minutes
 
 Follow these simple steps to transform your Home Assistant with automatic organization.
 
@@ -17,14 +17,14 @@ Follow these simple steps to transform your Home Assistant with automatic organi
 ### Via HACS (Recommended)
 
 1. Open **HACS** → **Integrations**
-2. Search for **"Linus Dashboard"**
+2. Search for **"Hearth"**
 3. Click **Install**
 4. **Restart Home Assistant**
 
 ### Manual Installation
 
-1. Download the [latest release](https://github.com/Thank-you-Linus/Linus-Dashboard/releases)
-2. Extract to `custom_components/linus_dashboard/`
+1. Download the [latest release](https://github.com/flatline-84/Hearth/releases)
+2. Extract to `custom_components/hearth/`
 3. **Restart Home Assistant**
 
 ---
@@ -33,8 +33,8 @@ Follow these simple steps to transform your Home Assistant with automatic organi
 
 1. Go to **Settings** → **Devices & Services**
 2. Click **"Add Integration"** (bottom right)
-3. Search for **"Linus Dashboard"**
-4. Click on **Linus Dashboard** in the results
+3. Search for **"Hearth"**
+4. Click on **Hearth** in the results
 5. **(Optional)** Select a weather entity
 6. **(Optional)** Select an alarm entity
 7. Click **Submit**
@@ -44,7 +44,7 @@ Follow these simple steps to transform your Home Assistant with automatic organi
 ## Step 3: Access Your Dashboard (1 minute)
 
 1. Look for the **bowtie icon 🎀** in your left sidebar
-2. Click it to open Linus Dashboard
+2. Click it to open Hearth
 3. **Explore your auto-organized smart home!**
 
 All your devices are automatically organized by room and type. No configuration needed.
@@ -92,7 +92,7 @@ Understand room occupancy and activity with automatic sensor detection.
 ### My devices aren't showing up
 
 - Ensure devices are assigned to an area (Settings → Areas, labels & zones)
-- Check excluded domains in Linus Dashboard configuration
+- Check excluded domains in Hearth configuration
 - Unavailable entities stay visible and are listed last. The Unavailable view gathers those shown on room cards, except configuration entities
 
 ### I see a timeout or red error
@@ -105,14 +105,14 @@ Understand room occupancy and activity with automatic sensor detection.
 
 - [📖 Full Documentation](../README.md)
 - [🎨 Embed Custom Dashboards](EMBEDDED_DASHBOARDS.md)
-- [🐛 Report Issues](https://github.com/Thank-you-Linus/Linus-Dashboard/issues)
+- [🐛 Report Issues](https://github.com/flatline-84/Hearth/issues)
 - [💬 Join Discord Community](https://discord.com/invite/ej2Xn4GTww)
 
 ---
 
 ## Français
 
-### Linus Dashboard Opérationnel en 5 Minutes
+### Hearth Opérationnel en 5 Minutes
 
 Suivez ces étapes simples pour transformer votre Home Assistant avec l'organisation automatique.
 
@@ -123,14 +123,14 @@ Suivez ces étapes simples pour transformer votre Home Assistant avec l'organisa
 ### Via HACS (Recommandé)
 
 1. Ouvrez **HACS** → **Intégrations**
-2. Recherchez **"Linus Dashboard"**
+2. Recherchez **"Hearth"**
 3. Cliquez sur **Installer**
 4. **Redémarrez Home Assistant**
 
 ### Installation Manuelle
 
-1. Téléchargez la [dernière version](https://github.com/Thank-you-Linus/Linus-Dashboard/releases)
-2. Extrayez dans `custom_components/linus_dashboard/`
+1. Téléchargez la [dernière version](https://github.com/flatline-84/Hearth/releases)
+2. Extrayez dans `custom_components/hearth/`
 3. **Redémarrez Home Assistant**
 
 ---
@@ -139,8 +139,8 @@ Suivez ces étapes simples pour transformer votre Home Assistant avec l'organisa
 
 1. Allez dans **Paramètres** → **Appareils et services**
 2. Cliquez sur **"Ajouter une intégration"** (en bas à droite)
-3. Recherchez **"Linus Dashboard"**
-4. Cliquez sur **Linus Dashboard** dans les résultats
+3. Recherchez **"Hearth"**
+4. Cliquez sur **Hearth** dans les résultats
 5. **(Optionnel)** Sélectionnez une entité météo
 6. **(Optionnel)** Sélectionnez une entité alarme
 7. Cliquez sur **Valider**
@@ -150,7 +150,7 @@ Suivez ces étapes simples pour transformer votre Home Assistant avec l'organisa
 ## Étape 3 : Accédez à Votre Tableau de Bord (1 minute)
 
 1. Cherchez **l'icône nœud papillon 🎀** dans la barre latérale gauche
-2. Cliquez dessus pour ouvrir Linus Dashboard
+2. Cliquez dessus pour ouvrir Hearth
 3. **Explorez votre maison intelligente auto-organisée !**
 
 Tous vos appareils sont automatiquement organisés par pièce et type. Aucune configuration nécessaire.
@@ -192,7 +192,7 @@ Ajoutez la détection d'activité par IA et l'automatisation avancée.
 ### Mes appareils ne s'affichent pas
 
 - Assurez-vous que les appareils sont assignés à une pièce (Paramètres → Pièces, étiquettes et zones)
-- Vérifiez les domaines exclus dans la configuration Linus Dashboard
+- Vérifiez les domaines exclus dans la configuration Hearth
 - Les entités indisponibles restent visibles et passent en dernier. La vue des entités indisponibles regroupe celles des cartes de pièce, sauf les entités de configuration
 
 ### Je vois une erreur timeout ou rouge
@@ -205,5 +205,5 @@ Ajoutez la détection d'activité par IA et l'automatisation avancée.
 
 - [📖 Documentation Complète](../README.md)
 - [🎨 Intégrer des Tableaux de Bord Personnalisés](EMBEDDED_DASHBOARDS.md)
-- [🐛 Signaler des Problèmes](https://github.com/Thank-you-Linus/Linus-Dashboard/issues)
+- [🐛 Signaler des Problèmes](https://github.com/flatline-84/Hearth/issues)
 - [💬 Rejoindre la Communauté Discord](https://discord.com/invite/ej2Xn4GTww)

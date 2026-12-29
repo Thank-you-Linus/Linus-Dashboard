@@ -130,8 +130,8 @@ class UnavailableView {
         type: "grid",
         cards: [{
           type: "custom:mushroom-template-card",
-          primary: Helper.localize("component.linus_dashboard.entity.text.unavailable_view.state.all_good_title") || "Everything is fine",
-          secondary: Helper.localize("component.linus_dashboard.entity.text.unavailable_view.state.all_good_subtitle") || "No unavailable entities",
+          primary: Helper.localize("component.hearth.entity.text.unavailable_view.state.all_good_title") || "Everything is fine",
+          secondary: Helper.localize("component.hearth.entity.text.unavailable_view.state.all_good_subtitle") || "No unavailable entities",
           icon: "mdi:check-circle",
           icon_color: "green",
         } as LovelaceCardConfig],

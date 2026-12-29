@@ -93,17 +93,17 @@ class LightPopup extends AggregatePopup {
     }
 
     // Resolved at generation time, same as the popup's other entities.
-    // Magic Areas / Linus Brain / Linus Dashboard generated scenes are
+    // Magic Areas / Linus Brain / Hearth generated scenes are
     // already excluded upstream by Helper's own aggregate filtering.
-    const linusConfig = Helper.linus_dashboard_config;
+    const hearthConfig = Helper.hearth_config;
     const scenes: SceneChipSource[] = Helper
       .getEntityIds({ domain: "scene", area_slug: config.area_slug })
       .map((entity_id) => ({
         entity_id,
         name: Helper.getEntityState(entity_id)?.attributes?.friendly_name ?? entity_id,
         color: resolveSceneChipColor(
-          linusConfig?.scene_color_overrides?.[entity_id],
-          linusConfig?.scene_colors?.[entity_id]
+          hearthConfig?.scene_color_overrides?.[entity_id],
+          hearthConfig?.scene_colors?.[entity_id]
         )
       }));
 
@@ -116,7 +116,7 @@ class LightPopup extends AggregatePopup {
     return [
       {
         type: "custom:mushroom-title-card",
-        subtitle: Helper.localize("component.linus_dashboard.entity.text.aggregate_popup.state.scenes"),
+        subtitle: Helper.localize("component.hearth.entity.text.aggregate_popup.state.scenes"),
         card_mod: {
           style: `
           ha-card.header {

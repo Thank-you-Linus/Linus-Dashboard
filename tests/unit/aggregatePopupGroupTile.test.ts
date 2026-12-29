@@ -18,7 +18,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
  * hence no assertion on features here.
  */
 
-const GROUP_ENTITY = 'switch.linus_dashboard_all_switches_area_cuisine';
+const GROUP_ENTITY = 'switch.hearth_all_switches_area_cuisine';
 const MEMBERS = ['switch.member_one', 'switch.member_two'];
 
 const mockStates: Record<string, { state: string }> = {};

@@ -288,22 +288,22 @@ class AggregatePopup extends AbstractPopup {
     if (domain === 'cover') {
       // "ouvert(s)" / "fermé(s)"
       return {
-        active: Helper.localize('component.linus_dashboard.entity.text.aggregate_popup.state.state_open') || 'open',
-        inactive: Helper.localize('component.linus_dashboard.entity.text.aggregate_popup.state.state_closed') || 'closed'
+        active: Helper.localize('component.hearth.entity.text.aggregate_popup.state.state_open') || 'open',
+        inactive: Helper.localize('component.hearth.entity.text.aggregate_popup.state.state_closed') || 'closed'
       };
     }
 
     if (domain === 'lock') {
       return {
-        active: Helper.localize('component.linus_dashboard.entity.text.aggregate_popup.state.state_locked') || 'locked',
-        inactive: Helper.localize('component.linus_dashboard.entity.text.aggregate_popup.state.state_unlocked') || 'unlocked'
+        active: Helper.localize('component.hearth.entity.text.aggregate_popup.state.state_locked') || 'locked',
+        inactive: Helper.localize('component.hearth.entity.text.aggregate_popup.state.state_unlocked') || 'unlocked'
       };
     }
 
     // Default: on/off - use our translations with (s)
     return {
-      active: Helper.localize('component.linus_dashboard.entity.text.aggregate_popup.state.state_on') || 'on',
-      inactive: Helper.localize('component.linus_dashboard.entity.text.aggregate_popup.state.state_off') || 'off'
+      active: Helper.localize('component.hearth.entity.text.aggregate_popup.state.state_on') || 'on',
+      inactive: Helper.localize('component.hearth.entity.text.aggregate_popup.state.state_off') || 'off'
     };
   }
 
@@ -336,7 +336,7 @@ class AggregatePopup extends AbstractPopup {
   /**
    * Build statistics card for numeric sensors.
    *
-   * Shows the backend aggregate (`sensor.linus_dashboard_<device_class>_...`,
+   * Shows the backend aggregate (`sensor.hearth_<device_class>_...`,
    * the same entity the chip reads) with its own unit and the label of its
    * `mode` attribute (average / total / minimum). Without that sensor the
    * value is computed client-side over the members sharing one unit, never
@@ -358,7 +358,7 @@ class AggregatePopup extends AbstractPopup {
 
     const label = (mode: NumericMode | undefined): string => {
       const key = { average: 'average', sum: 'total', min: 'minimum' }[mode ?? 'average'];
-      return Helper.localize(`component.linus_dashboard.entity.text.aggregate_popup.state.${key}`);
+      return Helper.localize(`component.hearth.entity.text.aggregate_popup.state.${key}`);
     };
 
     let content: string;
@@ -416,9 +416,9 @@ class AggregatePopup extends AbstractPopup {
     const controlTarget = dedicatedGroupEntity ? [dedicatedGroupEntity] : entity_ids;
 
     // Use custom translations for action labels
-    const actionOn = Helper.localize(`component.linus_dashboard.entity.text.aggregate_popup.state.action_on_${translationKey}`)
+    const actionOn = Helper.localize(`component.hearth.entity.text.aggregate_popup.state.action_on_${translationKey}`)
       || `Turn All On`;
-    const actionOff = Helper.localize(`component.linus_dashboard.entity.text.aggregate_popup.state.action_off_${translationKey}`)
+    const actionOff = Helper.localize(`component.hearth.entity.text.aggregate_popup.state.action_off_${translationKey}`)
       || `Turn All Off`;
 
     return {
@@ -493,7 +493,7 @@ class AggregatePopup extends AbstractPopup {
     }
 
     // Simple "View All" / "Voir tout" label
-    const viewLabel = Helper.localize('component.linus_dashboard.entity.text.aggregate_popup.state.view_all')
+    const viewLabel = Helper.localize('component.hearth.entity.text.aggregate_popup.state.view_all')
       || 'View All';
 
     return {
@@ -580,7 +580,7 @@ class AggregatePopup extends AbstractPopup {
       return null;
     }
 
-    const subtitle = Helper.localize("component.linus_dashboard.entity.text.aggregate_popup.state.individual_controls")
+    const subtitle = Helper.localize("component.hearth.entity.text.aggregate_popup.state.individual_controls")
       || "Individual Controls";
 
     return {
@@ -941,7 +941,7 @@ class AggregatePopup extends AbstractPopup {
     const labelInfo = isNoLabel ? null : Helper.getLabel(labelId);
 
     const displayName = isNoLabel
-      ? Helper.localize("component.linus_dashboard.entity.text.aggregate_popup.state.no_label") || "No label"
+      ? Helper.localize("component.hearth.entity.text.aggregate_popup.state.no_label") || "No label"
       : labelInfo?.name ?? labelId;
 
     return {

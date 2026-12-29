@@ -20,13 +20,13 @@ from unittest.mock import MagicMock
 
 from homeassistant.helpers.entity import Entity
 
-from custom_components.linus_dashboard.binary_sensor import (
+from custom_components.hearth.binary_sensor import (
     BinarySensorDeviceClassGroup,
     PresenceGroup,
 )
-from custom_components.linus_dashboard.climate import ClimateGroup
-from custom_components.linus_dashboard.const import DOMAIN
-from custom_components.linus_dashboard.light import LightGroup
+from custom_components.hearth.climate import ClimateGroup
+from custom_components.hearth.const import DOMAIN
+from custom_components.hearth.light import LightGroup
 
 ICONS = {
     "binary_sensor": {
@@ -37,14 +37,14 @@ ICONS = {
     "climate": {"_": {"default": "mdi:thermostat"}},
 }
 
-AREA_MOTION = "binary_sensor.linus_dashboard_motion_area_salon"
-FLOOR_MOTION = "binary_sensor.linus_dashboard_motion_floor_ground"
-GLOBAL_MOTION = "binary_sensor.linus_dashboard_motion_global"
+AREA_MOTION = "binary_sensor.hearth_motion_area_salon"
+FLOOR_MOTION = "binary_sensor.hearth_motion_floor_ground"
+GLOBAL_MOTION = "binary_sensor.hearth_motion_global"
 SENSORS = ["binary_sensor.salon_motion_1", "binary_sensor.salon_motion_2"]
 
-AREA_LIGHT = "light.linus_dashboard_all_lights_area_salon"
-FLOOR_LIGHT = "light.linus_dashboard_all_lights_floor_ground"
-GLOBAL_LIGHT = "light.linus_dashboard_all_lights_global"
+AREA_LIGHT = "light.hearth_all_lights_area_salon"
+FLOOR_LIGHT = "light.hearth_all_lights_floor_ground"
+GLOBAL_LIGHT = "light.hearth_all_lights_global"
 LAMPS = ["light.salon_1", "light.salon_2"]
 
 
@@ -74,21 +74,17 @@ def light_group(mock_hass, unique_id, members):
 
 def build_motion_chain(mock_hass):
     mock_hass.data[DOMAIN] = {"icons": ICONS}
-    area = motion_group(mock_hass, "linus_dashboard_motion_area_salon", SENSORS)
-    floor = motion_group(
-        mock_hass, "linus_dashboard_motion_floor_ground", [AREA_MOTION]
-    )
-    glob = motion_group(mock_hass, "linus_dashboard_motion_global", [FLOOR_MOTION])
+    area = motion_group(mock_hass, "hearth_motion_area_salon", SENSORS)
+    floor = motion_group(mock_hass, "hearth_motion_floor_ground", [AREA_MOTION])
+    glob = motion_group(mock_hass, "hearth_motion_global", [FLOOR_MOTION])
     return area, floor, glob
 
 
 def build_light_chain(mock_hass):
     mock_hass.data[DOMAIN] = {"icons": ICONS}
-    area = light_group(mock_hass, "linus_dashboard_all_lights_area_salon", LAMPS)
-    floor = light_group(
-        mock_hass, "linus_dashboard_all_lights_floor_ground", [AREA_LIGHT]
-    )
-    glob = light_group(mock_hass, "linus_dashboard_all_lights_global", [FLOOR_LIGHT])
+    area = light_group(mock_hass, "hearth_all_lights_area_salon", LAMPS)
+    floor = light_group(mock_hass, "hearth_all_lights_floor_ground", [AREA_LIGHT])
+    glob = light_group(mock_hass, "hearth_all_lights_global", [FLOOR_LIGHT])
     return area, floor, glob
 
 
@@ -168,13 +164,11 @@ def test_offline_sub_groups_total_is_sum_over_disjoint_tree(mock_hass, fake_stat
     chambre = ["binary_sensor.chambre_motion"]
     for sensor_id in (*salon, *chambre):
         fake_states.set(sensor_id, "unavailable")
-    area_salon = motion_group(mock_hass, "linus_dashboard_motion_area_salon", salon)
-    area_chambre = motion_group(
-        mock_hass, "linus_dashboard_motion_area_chambre", chambre
-    )
+    area_salon = motion_group(mock_hass, "hearth_motion_area_salon", salon)
+    area_chambre = motion_group(mock_hass, "hearth_motion_area_chambre", chambre)
     floor = motion_group(
         mock_hass,
-        "linus_dashboard_motion_floor_ground",
+        "hearth_motion_floor_ground",
         [area_salon.entity_id, area_chambre.entity_id],
     )
     publish(fake_states, area_salon)
@@ -197,13 +191,11 @@ def test_leaf_shared_by_two_offline_sub_groups_is_listed_once(mock_hass, fake_st
     only_a = "binary_sensor.salon_motion_1"
     for sensor_id in (shared, only_a):
         fake_states.set(sensor_id, "unavailable")
-    group_a = motion_group(
-        mock_hass, "linus_dashboard_motion_area_salon", [shared, only_a]
-    )
-    group_b = motion_group(mock_hass, "linus_dashboard_motion_area_chambre", [shared])
+    group_a = motion_group(mock_hass, "hearth_motion_area_salon", [shared, only_a])
+    group_b = motion_group(mock_hass, "hearth_motion_area_chambre", [shared])
     floor = motion_group(
         mock_hass,
-        "linus_dashboard_motion_floor_ground",
+        "hearth_motion_floor_ground",
         [group_a.entity_id, group_b.entity_id],
     )
     publish(fake_states, group_a)
@@ -223,17 +215,17 @@ def test_restored_sub_group_is_pending_not_a_leaf(mock_hass, fake_states):
     # The parent must not count it as a leaf nor list the group id.
     mock_hass.data[DOMAIN] = {"icons": ICONS}
     fake_states.set("binary_sensor.chambre_motion", "off")
-    area_salon = motion_group(mock_hass, "linus_dashboard_motion_area_salon", SENSORS)
+    area_salon = motion_group(mock_hass, "hearth_motion_area_salon", SENSORS)
     area_chambre = motion_group(
         mock_hass,
-        "linus_dashboard_motion_area_chambre",
+        "hearth_motion_area_chambre",
         ["binary_sensor.chambre_motion"],
     )
     fake_states.set(area_salon.entity_id, "unavailable", {"restored": True})
     publish(fake_states, area_chambre)
     floor = motion_group(
         mock_hass,
-        "linus_dashboard_motion_floor_ground",
+        "hearth_motion_floor_ground",
         [area_salon.entity_id, area_chambre.entity_id],
     )
 
@@ -247,9 +239,9 @@ def test_restored_sub_group_is_pending_not_a_leaf(mock_hass, fake_states):
 def test_not_yet_written_sub_group_is_pending(mock_hass, fake_states):
     # Same startup race, sub-group not even restored yet (no state at all).
     mock_hass.data[DOMAIN] = {"icons": ICONS}
-    area_salon = motion_group(mock_hass, "linus_dashboard_motion_area_salon", SENSORS)
+    area_salon = motion_group(mock_hass, "hearth_motion_area_salon", SENSORS)
     floor = motion_group(
-        mock_hass, "linus_dashboard_motion_floor_ground", [area_salon.entity_id]
+        mock_hass, "hearth_motion_floor_ground", [area_salon.entity_id]
     )
 
     floor_state = publish(fake_states, floor)
@@ -259,14 +251,14 @@ def test_not_yet_written_sub_group_is_pending(mock_hass, fake_states):
 
 
 def test_pending_sub_group_and_ghost_leaf_lists_only_the_leaf(mock_hass, fake_states):
-    # A pending Linus sub-group (no state yet) stays out of every list, while
+    # A pending Hearth sub-group (no state yet) stays out of every list, while
     # a plain member absent from HA is a leaf and is listed unavailable.
     mock_hass.data[DOMAIN] = {"icons": ICONS}
-    area_salon = motion_group(mock_hass, "linus_dashboard_motion_area_salon", SENSORS)
+    area_salon = motion_group(mock_hass, "hearth_motion_area_salon", SENSORS)
     ghost = "binary_sensor.couloir_motion_ghost"
     floor = motion_group(
         mock_hass,
-        "linus_dashboard_motion_floor_ground",
+        "hearth_motion_floor_ground",
         [area_salon.entity_id, ghost],
     )
 
@@ -352,7 +344,7 @@ def test_fully_offline_group_writes_unavailable_with_attributes(mock_hass, fake_
     mock_hass.data[DOMAIN] = {"icons": ICONS}
     for sensor_id in SENSORS:
         fake_states.set(sensor_id, "unavailable")
-    group = motion_group(mock_hass, "linus_dashboard_motion_area_salon", SENSORS)
+    group = motion_group(mock_hass, "hearth_motion_area_salon", SENSORS)
     group._recompute()
 
     calculated = group._async_calculate_state()

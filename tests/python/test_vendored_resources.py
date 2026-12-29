@@ -8,9 +8,9 @@ from typing import Any
 import pytest
 from homeassistant.components.lovelace.resources import ResourceStorageCollection
 
-from custom_components.linus_dashboard import VENDORED_JS_FILES, utils
+from custom_components.hearth import VENDORED_JS_FILES, utils
 
-OWN_MUSHROOM = "/linus_dashboard_files/www/lovelace-mushroom/mushroom.js"
+OWN_MUSHROOM = "/hearth_files/www/lovelace-mushroom/mushroom.js"
 
 
 class FakeResources(ResourceStorageCollection):
@@ -65,7 +65,7 @@ async def test_hacs_copy_wins_and_our_stale_entry_is_removed() -> None:
 @pytest.mark.asyncio
 async def test_our_other_files_never_count_as_a_conflict() -> None:
     resources = FakeResources([
-        {"id": "a", "url": "/linus_dashboard_files/www/other/mushroom.js"},
+        {"id": "a", "url": "/hearth_files/www/other/mushroom.js"},
         {"id": "b", "url": ""},
     ])
 
@@ -77,5 +77,5 @@ async def test_our_other_files_never_count_as_a_conflict() -> None:
 
 
 def test_only_third_party_cards_are_vendored() -> None:
-    assert "linus-strategy.js" not in VENDORED_JS_FILES
+    assert "hearth-strategy.js" not in VENDORED_JS_FILES
     assert "custom-elements-guard.js" not in VENDORED_JS_FILES

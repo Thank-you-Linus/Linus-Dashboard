@@ -1,6 +1,6 @@
 # 🚀 Release Guide
 
-> The single reference for publishing Linus Dashboard. A release goes out **only** through two
+> The single reference for publishing Hearth. A release goes out **only** through two
 > GitHub Actions buttons: **Beta Release (manual)** and **Stable Release (manual)**. No workflow
 > listens on tags: a tag pushed by hand publishes nothing.
 
@@ -72,7 +72,7 @@ build, version consistency, manifest/HACS files).
 5. Run again with **dry_run** unticked, from `main`.
 
 Checked on 2026-12-01 (TK-170): a dry_run of this button on the PR branch, head `6f222dda`, went
-green — [run 46678257468](https://github.com/Thank-you-Linus/Linus-Dashboard/actions/runs/46678257468).
+green — [run 46678257468](https://github.com/flatline-84/Hearth/actions/runs/46678257468).
 Every check ran (lint, types, build, version guards, notes, local bump, smoke tests, ZIP); `Push
 commit and tag`, `Create GitHub Pre-Release` and `Send Discord Notification` were skipped, `Dry run
 summary` passed.
@@ -159,7 +159,7 @@ There is no rollback script: undoing a release is a manual gesture by the mainta
 
 ```bash
 TAG=2.0.1-beta.1
-gh release delete "$TAG" --repo Thank-you-Linus/Linus-Dashboard --cleanup-tag --yes   # release + remote tag
+gh release delete "$TAG" --repo flatline-84/Hearth --cleanup-tag --yes   # release + remote tag
 git push origin --delete "$TAG"        # only if no release exists (failure at the "Create" step)
 git fetch origin --prune --prune-tags
 SHA=$(git log origin/main -1 --format=%H --grep="^chore: Bump version to $TAG\$")

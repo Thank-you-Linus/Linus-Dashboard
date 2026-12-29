@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
 # Committed build guard (TK-416): fails when a generated frontend build file is
-# tracked in custom_components/linus_dashboard/www/.
+# tracked in custom_components/hearth/www/.
 #
-# `npm run build` writes linus-strategy.js, its .map and content-hashed chunks to
+# `npm run build` writes hearth-strategy.js, its .map and content-hashed chunks to
 # www/. They are ignored by .gitignore and must never be committed (AGENTS.md):
 # CI publishes the build as the `build-output` artifact instead.
 #
@@ -16,8 +16,8 @@
 
 set -euo pipefail
 
-BUILD_DIR="custom_components/linus_dashboard/www"
-PROBE="$BUILD_DIR/linus-strategy.js"
+BUILD_DIR="custom_components/hearth/www"
+PROBE="$BUILD_DIR/hearth-strategy.js"
 
 if ! TOP="$(git rev-parse --show-toplevel 2>/dev/null)"; then
     echo "::error title=Committed build::Not inside a git repository: cannot check the frontend build." >&2

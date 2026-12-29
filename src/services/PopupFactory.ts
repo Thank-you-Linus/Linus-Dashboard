@@ -28,7 +28,7 @@ export interface PopupConfig {
   groupEntity: string | null;
   /**
    * The dedicated group entity backing this chip's own scope, not just
-   * area (light.linus_dashboard_all_lights_floor_X / _global too), when
+   * area (light.hearth_all_lights_floor_X / _global too), when
    * one exists for this domain. Lets the popup's Turn All On/Off buttons
    * target this single controllable entity instead of every raw member —
    * same resolution AggregateChip already did for its own rendering

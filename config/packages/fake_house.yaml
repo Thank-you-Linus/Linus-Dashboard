@@ -1,5 +1,5 @@
-# Fake house for Linus Dashboard testing
-# Covers all domains that Magic Areas and Linus Dashboard use
+# Fake house for Hearth testing
+# Covers all domains that Magic Areas and Hearth use
 
 # ─────────────────────────────────────────────
 # BACKING ENTITIES (input_boolean / input_number / input_select)

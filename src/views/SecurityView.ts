@@ -77,7 +77,7 @@ class SecurityView {
     const chips: LovelaceChipConfig[] = [];
 
     // Multi-alarmes : affiche un chip pour chaque alarme
-    const alarmEntityIds = Helper.linus_dashboard_config?.alarm_entity_ids || [];
+    const alarmEntityIds = Helper.hearth_config?.alarm_entity_ids || [];
     if (Array.isArray(alarmEntityIds) && alarmEntityIds.length > 0) {
       try {
         for (const alarmEntityId of alarmEntityIds) {
@@ -96,12 +96,12 @@ class SecurityView {
       const { domain, device_class } = parseDomainTag(domainTag);
 
       // Skip excluded domains
-      if (Helper.linus_dashboard_config?.excluded_domains?.includes(domain)) {
+      if (Helper.hearth_config?.excluded_domains?.includes(domain)) {
         continue;
       }
 
       // Skip excluded device classes
-      if (device_class && Helper.linus_dashboard_config?.excluded_device_classes?.includes(device_class)) {
+      if (device_class && Helper.hearth_config?.excluded_device_classes?.includes(device_class)) {
         continue;
       }
 
@@ -171,7 +171,7 @@ class SecurityView {
     // Quick Actions - Single card that opens a popup with all actions (with confirmations)
     const lockIds = Helper.getEntityIds({ domain: "lock" });
     const lightIds = Helper.getEntityIds({ domain: "light" });
-    const alarmIds = Helper.linus_dashboard_config?.alarm_entity_ids || [];
+    const alarmIds = Helper.hearth_config?.alarm_entity_ids || [];
     const hasLocks = lockIds.length > 0;
     const hasLights = lightIds.length > 0;
     const hasAlarms = alarmIds.length > 0;
@@ -183,8 +183,8 @@ class SecurityView {
     if (hasLocks) {
       quickActionsCards.push({
         type: "custom:mushroom-template-card",
-        primary: Helper.localize("component.linus_dashboard.entity.text.security_view.state.lock_all"),
-        secondary: `${lockIds.length} ${Helper.localize("component.linus_dashboard.entity.text.security_view.state.locks")}`,
+        primary: Helper.localize("component.hearth.entity.text.security_view.state.lock_all"),
+        secondary: `${lockIds.length} ${Helper.localize("component.hearth.entity.text.security_view.state.locks")}`,
         icon: "mdi:lock",
         icon_color: "blue",
         tap_action: {
@@ -192,13 +192,13 @@ class SecurityView {
           browser_mod: {
             service: "browser_mod.popup",
             data: {
-              title: Helper.localize("component.linus_dashboard.entity.text.security_view.state.confirm_lock_all"),
+              title: Helper.localize("component.hearth.entity.text.security_view.state.confirm_lock_all"),
               content: {
                 type: "horizontal-stack",
                 cards: [
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.security_view.state.cancel"),
+                    primary: Helper.localize("component.hearth.entity.text.security_view.state.cancel"),
                     icon: "mdi:close",
                     icon_color: "grey",
                     tap_action: {
@@ -208,7 +208,7 @@ class SecurityView {
                   },
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.security_view.state.confirm"),
+                    primary: Helper.localize("component.hearth.entity.text.security_view.state.confirm"),
                     icon: "mdi:check",
                     icon_color: "green",
                     tap_action: {
@@ -229,7 +229,7 @@ class SecurityView {
     if (hasLights) {
       quickActionsCards.push({
         type: "custom:mushroom-template-card",
-        primary: Helper.localize("component.linus_dashboard.entity.text.security_view.state.turn_off_lights"),
+        primary: Helper.localize("component.hearth.entity.text.security_view.state.turn_off_lights"),
         secondary: `${lightIds.length} ${Helper.localize("component.light.entity_component._.name")}s`,
         icon: "mdi:lightbulb-off",
         icon_color: "amber",
@@ -238,13 +238,13 @@ class SecurityView {
           browser_mod: {
             service: "browser_mod.popup",
             data: {
-              title: Helper.localize("component.linus_dashboard.entity.text.security_view.state.confirm_turn_off_lights"),
+              title: Helper.localize("component.hearth.entity.text.security_view.state.confirm_turn_off_lights"),
               content: {
                 type: "horizontal-stack",
                 cards: [
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.security_view.state.cancel"),
+                    primary: Helper.localize("component.hearth.entity.text.security_view.state.cancel"),
                     icon: "mdi:close",
                     icon_color: "grey",
                     tap_action: {
@@ -254,7 +254,7 @@ class SecurityView {
                   },
                   {
                     type: "custom:mushroom-template-card",
-                    primary: Helper.localize("component.linus_dashboard.entity.text.security_view.state.confirm"),
+                    primary: Helper.localize("component.hearth.entity.text.security_view.state.confirm"),
                     icon: "mdi:check",
                     icon_color: "green",
                     tap_action: {
@@ -275,7 +275,7 @@ class SecurityView {
     if (hasAlarms) {
       quickActionsCards.push({
         type: "custom:mushroom-template-card",
-        primary: Helper.localize("component.linus_dashboard.entity.text.security_view.state.arm_disarm"),
+        primary: Helper.localize("component.hearth.entity.text.security_view.state.arm_disarm"),
         secondary: `${alarmIds.length} ${Helper.localize("component.alarm_control_panel.entity_component._.name")}`,
         icon: "mdi:shield-home",
         icon_color: "red",
@@ -312,7 +312,7 @@ class SecurityView {
         cards: [
           {
             type: "custom:mushroom-template-card",
-            primary: Helper.localize("component.linus_dashboard.entity.text.security_view.state.quick_actions"),
+            primary: Helper.localize("component.hearth.entity.text.security_view.state.quick_actions"),
             secondary: `${quickActionsCards.length} actions`,
             icon: "mdi:lightning-bolt",
             icon_color: "purple",
@@ -321,7 +321,7 @@ class SecurityView {
               browser_mod: {
                 service: "browser_mod.popup",
                 data: {
-                  title: Helper.localize("component.linus_dashboard.entity.text.security_view.state.quick_actions"),
+                  title: Helper.localize("component.hearth.entity.text.security_view.state.quick_actions"),
                   content: {
                     type: "vertical-stack",
                     cards: quickActionsCards
@@ -339,7 +339,7 @@ class SecurityView {
     }
 
     // Multi-alarmes : affiche une carte pour chaque alarme
-    const alarmEntityIds = Helper.linus_dashboard_config?.alarm_entity_ids || [];
+    const alarmEntityIds = Helper.hearth_config?.alarm_entity_ids || [];
     if (Array.isArray(alarmEntityIds) && alarmEntityIds.length > 0) {
       globalSection.cards.push({
         type: "heading",
@@ -376,12 +376,12 @@ class SecurityView {
       const { domain, device_class } = parseDomainTag(domainTag);
 
       // Skip excluded domains
-      if (Helper.linus_dashboard_config?.excluded_domains?.includes(domain)) {
+      if (Helper.hearth_config?.excluded_domains?.includes(domain)) {
         continue;
       }
 
       // Skip excluded device classes
-      if (device_class && Helper.linus_dashboard_config?.excluded_device_classes?.includes(device_class)) {
+      if (device_class && Helper.hearth_config?.excluded_device_classes?.includes(device_class)) {
         continue;
       }
 
@@ -499,8 +499,8 @@ class SecurityView {
         const { domain, device_class } = parseDomainTag(sensorTag);
 
         // Skip excluded
-        if (Helper.linus_dashboard_config?.excluded_domains?.includes(domain)) continue;
-        if (device_class && Helper.linus_dashboard_config?.excluded_device_classes?.includes(device_class)) continue;
+        if (Helper.hearth_config?.excluded_domains?.includes(domain)) continue;
+        if (device_class && Helper.hearth_config?.excluded_device_classes?.includes(device_class)) continue;
 
         // Get entities
         const entity_ids = Helper.getEntityIds({ domain, device_class });

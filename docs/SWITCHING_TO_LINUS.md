@@ -1,10 +1,10 @@
-# 🔄 Switching to Linus Dashboard
+# 🔄 Switching to Hearth
 
 <p align="center">
   <a href="SWITCHING_TO_LINUS-fr.md"><strong>🇫🇷 Lire en français</strong></a>
 </p>
 
-Linus Dashboard is an auto-generated dashboard for Home Assistant, with no YAML: it is built from the areas and floors you already have, and it organizes your devices by room, floor and device type. This page tells you what you keep, what to check after installing, and how to go back if Linus is not for you.
+Hearth is an auto-generated dashboard for Home Assistant, with no YAML: it is built from the areas and floors you already have, and it organizes your devices by room, floor and device type. This page tells you what you keep, what to check after installing, and how to go back if Linus is not for you.
 
 ---
 
@@ -22,12 +22,12 @@ Whichever it is, the steps below are the same: install Linus next to it, check a
 
 ## What Linus reads, what it adds
 
-- **Your areas, floors, devices and entities are read, never changed.** Linus never changes your areas, floors, devices or entities. It adds its own group devices and entities (one device per area, one per floor and one for the whole house, with "Linus Dashboard" as manufacturer). The **Group entities** step of the integration options chooses the levels each kind of group is created at, or turns a kind off; excluding a domain also stops Linus from creating the group entities of that domain.
+- **Your areas, floors, devices and entities are read, never changed.** Linus never changes your areas, floors, devices or entities. It adds its own group devices and entities (one device per area, one per floor and one for the whole house, with "Hearth" as manufacturer). The **Group entities** step of the integration options chooses the levels each kind of group is created at, or turns a kind off; excluding a domain also stops Linus from creating the group entities of that domain.
 - **Excluded and hidden items stay out.** Domains, device classes, entities, devices, areas, floors and labels you exclude in the Linus options do not appear, and neither do entities you have hidden in Home Assistant.
 - **Unavailable entities stay visible.** They are listed last and gathered in the Unavailable view, so you can fix them.
 - **Devices with no area are grouped in an unassigned area**, labelled "Area not found." (Home Assistant's own text, in your language). Assign them an area in Home Assistant to place them in the right room.
 - **Rooms follow your Home Assistant order.** Linus uses the order you set in Home Assistant. [Learn more →](MANUAL_ORDERING.md)
-- **Linus has its own panel.** It adds a "Linus Dashboard" entry with a bowtie icon to the sidebar. Your existing dashboards stay where they are.
+- **Linus has its own panel.** It adds a "Hearth" entry with a bowtie icon to the sidebar. Your existing dashboards stay where they are.
 - **Linus never edits your existing dashboards.** A generated dashboard that automatically discovers entities may also show Linus's group entities; check that dashboard after installing. Linus loads its bundled custom cards on every dashboard. Only one copy of a given custom card can be loaded: if you also installed one of Linus's bundled cards separately, either copy may end up being used.
 
 ---
@@ -63,7 +63,7 @@ Whichever it is, the steps below are the same: install Linus next to it, check a
 ## Checklist after installing
 
 1. **Devices with no area:** open the unassigned area in Linus and assign those devices an area in Home Assistant (Settings → Areas, labels & zones).
-2. **Excluded or hidden items:** if something is missing, check the exclusions in the Linus options (Settings → Devices & Services → Linus Dashboard → Configure) and whether the entity is hidden in Home Assistant.
+2. **Excluded or hidden items:** if something is missing, check the exclusions in the Linus options (Settings → Devices & Services → Hearth → Configure) and whether the entity is hidden in Home Assistant.
 3. **Unavailable entities:** open the Unavailable view and fix or remove what is listed there.
 4. **Room order:** reorder your areas in Home Assistant if needed; Linus follows that order. [Learn more →](MANUAL_ORDERING.md)
 5. **Your other dashboards:** open them once and check that they still look right (see the note on bundled cards above).
@@ -74,18 +74,18 @@ Whichever it is, the steps below are the same: install Linus next to it, check a
 
 Your previous dashboard was never modified, so going back means removing Linus:
 
-1. **Delete the integration:** Settings → Devices & Services → Linus Dashboard → ⋮ → Delete. This removes the Linus panel from the sidebar.
+1. **Delete the integration:** Settings → Devices & Services → Hearth → ⋮ → Delete. This removes the Linus panel from the sidebar.
 2. Go to **Settings → Dashboards → ⋮ (top right) → Resources**.
-3. **Delete every resource whose URL starts with `/linus_dashboard_files/`.** Deleting the integration does not remove them.
-4. **Restart Home Assistant** (Settings → System, restart button at the top right). Home Assistant only stops serving the `/linus_dashboard_files/` files after a restart.
+3. **Delete every resource whose URL starts with `/hearth_files/`.** Deleting the integration does not remove them.
+4. **Restart Home Assistant** (Settings → System, restart button at the top right). Home Assistant only stops serving the `/hearth_files/` files after a restart.
 5. **Hard-refresh your browser** (Ctrl+F5, or Cmd+Shift+R on macOS).
 6. *(Optional)* **If you installed Linus through HACS, remove it from HACS too** to delete its files, then restart Home Assistant.
 
 > ⚠️ **Bundled cards:** if one of your other dashboards uses a custom card that came only with Linus, that card stops displaying once the resources are removed. Install that card separately before removing the resources if you want to keep it.
 
-If your Lovelace resources are managed in YAML, step 3 may have nothing to delete: skip it if no `/linus_dashboard_files/` resource is listed. If one is listed, remove it from your YAML configuration. Then go on to step 4.
+If your Lovelace resources are managed in YAML, step 3 may have nothing to delete: skip it if no `/hearth_files/` resource is listed. If one is listed, remove it from your YAML configuration. Then go on to step 4.
 
-Home Assistant removes Linus's devices and entities with the integration. If a device with "Linus Dashboard" as manufacturer is still listed in Settings → Devices & Services → Devices, delete it.
+Home Assistant removes Linus's devices and entities with the integration. If a device with "Hearth" as manufacturer is still listed in Settings → Devices & Services → Devices, delete it.
 
 ---
 

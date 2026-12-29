@@ -9,17 +9,17 @@ from pathlib import Path
 
 import pytest
 
-from custom_components.linus_dashboard import config_flow
-from custom_components.linus_dashboard.config_flow import LinusDashboardEditFlow
+from custom_components.hearth import config_flow
+from custom_components.hearth.config_flow import HearthEditFlow
 
 TRANSLATIONS = Path(config_flow.__file__).parent / "translations"
 
 
 @pytest.fixture
 def flow(mock_hass, mock_config_entry, monkeypatch):
-    edit_flow = LinusDashboardEditFlow(mock_config_entry)
+    edit_flow = HearthEditFlow(mock_config_entry)
     edit_flow.hass = mock_hass
-    notice_key = "component.linus_dashboard.options.step.init.no_dashboards_notice"
+    notice_key = "component.hearth.options.step.init.no_dashboards_notice"
 
     async def fake_views():
         return []
@@ -53,8 +53,7 @@ def test_no_dashboards_logs_nothing_above_debug(flow, caplog):
     assert not [
         r
         for r in caplog.records
-        if r.name.startswith("custom_components.linus_dashboard")
-        and r.levelno > logging.DEBUG
+        if r.name.startswith("custom_components.hearth") and r.levelno > logging.DEBUG
     ]
 
 

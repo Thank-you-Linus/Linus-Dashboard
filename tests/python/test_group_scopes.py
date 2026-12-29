@@ -13,21 +13,21 @@ from types import SimpleNamespace
 
 import pytest
 
-from custom_components.linus_dashboard import entity_group
-from custom_components.linus_dashboard.config_flow import LinusDashboardEditFlow
-from custom_components.linus_dashboard.const import (
+from custom_components.hearth import entity_group
+from custom_components.hearth.config_flow import HearthEditFlow
+from custom_components.hearth.const import (
     CONF_GROUP_SCOPES,
     CONF_SKIP_SINGLE_MEMBER_GROUPS,
     GROUP_KINDS,
     GROUP_SCOPES,
 )
-from custom_components.linus_dashboard.entity_group import (
+from custom_components.hearth.entity_group import (
     ExclusionConfig,
     GroupScopeConfig,
     build_nested_domain_groups,
     build_scoped_groups,
 )
-from custom_components.linus_dashboard.sensor import LinusDashboardHealthSensor
+from custom_components.hearth.sensor import HearthHealthSensor
 
 
 def _build(scope_config, area_members, floor_areas):
@@ -135,7 +135,7 @@ def test_domain_groups_follow_the_options_of_their_domain(
             mock_config_entry,
             ExclusionConfig(),
             domain="climate",
-            unique_id_prefix="linus_dashboard_climate_group",
+            unique_id_prefix="hearth_climate_group",
             translation_key="climate_group",
             translation_key_global="climate_group_global",
             entity_factory=factory,
@@ -144,7 +144,7 @@ def test_domain_groups_follow_the_options_of_their_domain(
 
     assert [(e.unique_id, sorted(e.members)) for e in entities] == [
         (
-            "linus_dashboard_climate_group_floor_ground",
+            "hearth_climate_group_floor_ground",
             ["climate.chambre", "climate.salon"],
         )
     ]
@@ -154,24 +154,24 @@ def test_health_sensor_reads_child_sensors_and_checks_raw_members(
     mock_hass, fake_states
 ):
     fake_states.set(
-        "sensor.linus_dashboard_unavailable_area_salon",
+        "sensor.hearth_unavailable_area_salon",
         "1",
         {"entity_id": ["light.salon"]},
     )
     fake_states.set("light.cuisine", "unavailable")
     fake_states.set("light.ok", "on")
-    sensor = LinusDashboardHealthSensor(
+    sensor = HearthHealthSensor(
         mock_hass,
-        unique_id="linus_dashboard_unavailable_floor_ground",
+        unique_id="hearth_unavailable_floor_ground",
         translation_key="unavailable",
         translation_placeholders={"name": "Ground"},
         device_info={},
         tracked_entity_ids=[
-            "sensor.linus_dashboard_unavailable_area_salon",
+            "sensor.hearth_unavailable_area_salon",
             "light.cuisine",
             "light.ok",
         ],
-        nested_entity_ids={"sensor.linus_dashboard_unavailable_area_salon"},
+        nested_entity_ids={"sensor.hearth_unavailable_area_salon"},
     )
     sensor._update_state()
 
@@ -188,7 +188,7 @@ def groups_flow(mock_hass, mock_config_entry):
         CONF_GROUP_SCOPES: {"climate": ["floor"]},
         CONF_SKIP_SINGLE_MEMBER_GROUPS: ["switch"],
     }
-    flow = LinusDashboardEditFlow(mock_config_entry)
+    flow = HearthEditFlow(mock_config_entry)
     flow.hass = mock_hass
 
     async def no_scene_step():

@@ -1,5 +1,5 @@
 """
-Regression tests for LinusDashboardHealthSensor.
+Regression tests for HearthHealthSensor.
 
 Direct coverage for the bug fixed in this session: the sensor used to
 compute its unavailable-entity list exactly once, in __init__, with no
@@ -19,16 +19,16 @@ construction-time count forever.
 import asyncio
 from unittest.mock import MagicMock
 
-from custom_components.linus_dashboard.sensor import (
+from custom_components.hearth.sensor import (
     MAX_UNAVAILABLE_ENTITY_IDS,
-    LinusDashboardHealthSensor,
+    HearthHealthSensor,
 )
 
 
 def make_sensor(mock_hass, tracked_entity_ids, nested=False):
-    return LinusDashboardHealthSensor(
+    return HearthHealthSensor(
         mock_hass,
-        unique_id="linus_dashboard_unavailable_area_test",
+        unique_id="hearth_unavailable_area_test",
         translation_key="unavailable",
         translation_placeholders={"name": "Test"},
         device_info={},
@@ -154,20 +154,20 @@ def test_nested_scope_reads_childrens_own_entity_id_attribute_not_raw_entities(
     # Floor/global-scope sensors must concatenate their children's already-
     # computed unavailable lists, not re-scan raw entities themselves.
     fake_states.set(
-        "sensor.linus_dashboard_unavailable_area_salon",
+        "sensor.hearth_unavailable_area_salon",
         "2",
         {"entity_id": ["light.salon_a", "cover.salon_b"], "total": 2},
     )
     fake_states.set(
-        "sensor.linus_dashboard_unavailable_area_cuisine",
+        "sensor.hearth_unavailable_area_cuisine",
         "0",
         {"entity_id": [], "total": 0},
     )
     sensor = make_sensor(
         mock_hass,
         [
-            "sensor.linus_dashboard_unavailable_area_salon",
-            "sensor.linus_dashboard_unavailable_area_cuisine",
+            "sensor.hearth_unavailable_area_salon",
+            "sensor.hearth_unavailable_area_cuisine",
         ],
         nested=True,
     )
@@ -183,7 +183,7 @@ def test_nested_scope_reads_childrens_own_entity_id_attribute_not_raw_entities(
 
 def test_nested_scope_missing_child_state_is_skipped(mock_hass, fake_states):
     sensor = make_sensor(
-        mock_hass, ["sensor.linus_dashboard_unavailable_area_missing"], nested=True
+        mock_hass, ["sensor.hearth_unavailable_area_missing"], nested=True
     )
 
     sensor._update_state()

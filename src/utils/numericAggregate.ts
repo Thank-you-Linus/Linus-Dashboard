@@ -2,7 +2,7 @@
  * Pure helpers shared by the chip, the popup and Helper for numeric sensor
  * aggregates (temperature, voltage, power...).
  *
- * The backend (`sensor.py`'s LinusDashboardNumericAggregateSensor) is the one
+ * The backend (`sensor.py`'s HearthNumericAggregateSensor) is the one
  * place that converts members to a common unit. The frontend reads that
  * sensor; only when it is missing does it compute a client-side value, and
  * then it keeps a single unit (no conversion: members in another unit are
@@ -33,7 +33,7 @@ const MIN_MODE_DEVICE_CLASSES = ['battery'];
  * backend would use cannot be built (no real area_id / floor_id: no fallback
  * on the slug, which could resolve another area's sensor).
  *
- * Mirrors sensor.py: `sensor.linus_dashboard_<dc>_area_<area_id>`,
+ * Mirrors sensor.py: `sensor.hearth_<dc>_area_<area_id>`,
  * `_floor_<floor_id>` or `_global`.
  */
 export function numericAggregateEntityId(
@@ -41,7 +41,7 @@ export function numericAggregateEntityId(
   scope: NumericScope,
   ids: { areaId?: string | undefined; floorId?: string | undefined } = {}
 ): string | null {
-  const prefix = `sensor.linus_dashboard_${deviceClass}`;
+  const prefix = `sensor.hearth_${deviceClass}`;
   if (scope === 'global') return `${prefix}_global`;
   if (scope === 'area') return ids.areaId ? `${prefix}_area_${ids.areaId}` : null;
   return ids.floorId ? `${prefix}_floor_${ids.floorId}` : null;

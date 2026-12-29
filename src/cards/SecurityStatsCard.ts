@@ -23,7 +23,7 @@ class SecurityStatsCard {
      * Helper to get localized security view text
      */
     private t(key: string): string {
-        return Helper.localize(`component.linus_dashboard.entity.text.security_view.state.${key}`);
+        return Helper.localize(`component.hearth.entity.text.security_view.state.${key}`);
     }
 
     /**

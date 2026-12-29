@@ -25,11 +25,11 @@ pytest.importorskip("pytest_homeassistant_custom_component")
 
 from pytest_homeassistant_custom_component.common import MockEntityPlatform
 
-from custom_components.linus_dashboard.binary_sensor import (
+from custom_components.hearth.binary_sensor import (
     BinarySensorDeviceClassGroup,
 )
-from custom_components.linus_dashboard.const import DOMAIN
-from custom_components.linus_dashboard.light import LightGroup
+from custom_components.hearth.const import DOMAIN
+from custom_components.hearth.light import LightGroup
 
 from .helpers import settle
 
@@ -63,13 +63,13 @@ def _light(hass, unique_id, members):
 CASES = {
     "binary_sensor": (
         _motion,
-        "linus_dashboard_motion",
+        "hearth_motion",
         ["binary_sensor.salon_motion_1", "binary_sensor.salon_motion_2"],
         "off",
     ),
     "light": (
         _light,
-        "linus_dashboard_all_lights",
+        "hearth_all_lights",
         ["light.salon_1", "light.salon_2"],
         "off",
     ),

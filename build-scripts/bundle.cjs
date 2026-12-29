@@ -8,7 +8,7 @@ const isDevBuild = () => !isProdBuild();
 
 // Simplified bundle configuration
 const createBundleConfig = ({
-  name = 'linus-dashboard',
+  name = 'hearth',
   entry,
   outputPath,
   publicPath = '/',

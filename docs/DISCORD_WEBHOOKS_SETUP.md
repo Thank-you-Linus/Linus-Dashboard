@@ -20,10 +20,10 @@ Two Discord webhook URLs are used by the release workflows: `DISCORD_WEBHOOK_URL
 1. Go to your Discord server
 2. Navigate to the beta testers channel (e.g., `#beta-testers`)
 3. Right-click the channel → Edit Channel → Integrations → Webhooks
-4. Create a new webhook (name it "Linus Dashboard Beta Releases")
+4. Create a new webhook (name it "Hearth Beta Releases")
 5. Copy the webhook URL
 6. Add it to GitHub:
-   - Go to: `https://github.com/Thank-you-Linus/Linus-Dashboard/settings/secrets/actions`
+   - Go to: `https://github.com/flatline-84/Hearth/settings/secrets/actions`
    - Click "New repository secret"
    - Name: `DISCORD_WEBHOOK_URL`
    - Value: Paste the webhook URL
@@ -88,7 +88,7 @@ After configuring the secret, you can verify the setup:
 
 ### Check GitHub Secrets
 
-1. Go to: `https://github.com/Thank-you-Linus/Linus-Dashboard/settings/secrets/actions`
+1. Go to: `https://github.com/flatline-84/Hearth/settings/secrets/actions`
 2. Verify the secrets exist:
    - ✅ `DISCORD_WEBHOOK_URL`
    - ✅ `DISCORD_WEBHOOK_STABLE_URL`

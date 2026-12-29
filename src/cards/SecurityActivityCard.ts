@@ -27,7 +27,7 @@ class SecurityActivityCard {
      * Helper to get localized security view text
      */
     private t(key: string): string {
-        return Helper.localize(`component.linus_dashboard.entity.text.security_view.state.${key}`);
+        return Helper.localize(`component.hearth.entity.text.security_view.state.${key}`);
     }
 
     /**
@@ -53,7 +53,7 @@ class SecurityActivityCard {
         entities.push(...persons.map(p => p.entity_id));
 
         // Alarms
-        const alarmIds = Helper.linus_dashboard_config?.alarm_entity_ids || [];
+        const alarmIds = Helper.hearth_config?.alarm_entity_ids || [];
         entities.push(...alarmIds);
 
         return entities;

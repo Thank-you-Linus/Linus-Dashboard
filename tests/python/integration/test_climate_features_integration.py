@@ -25,8 +25,8 @@ pytest.importorskip("pytest_homeassistant_custom_component")
 from homeassistant.components.climate import ClimateEntityFeature
 from pytest_homeassistant_custom_component.common import MockEntityPlatform
 
-from custom_components.linus_dashboard.climate import ClimateGroup
-from custom_components.linus_dashboard.const import DOMAIN
+from custom_components.hearth.climate import ClimateGroup
+from custom_components.hearth.const import DOMAIN
 
 from .helpers import settle
 
@@ -65,13 +65,13 @@ async def test_preset_member_updates_area_floor_and_global(hass: HomeAssistant, 
     hass.data[DOMAIN] = {"icons": {}}
     _set_member(hass, "off", temperature=19.0, current_temperature=18.0)
     area = ClimateGroup(
-        hass, "linus_dashboard_all_climates_area_chambre", None, None, {}, [MEMBER]
+        hass, "hearth_all_climates_area_chambre", None, None, {}, [MEMBER]
     )
     floor = ClimateGroup(
-        hass, "linus_dashboard_all_climates_floor_2", None, None, {}, [area.entity_id]
+        hass, "hearth_all_climates_floor_2", None, None, {}, [area.entity_id]
     )
     glob = ClimateGroup(
-        hass, "linus_dashboard_all_climates_global", None, None, {}, [floor.entity_id]
+        hass, "hearth_all_climates_global", None, None, {}, [floor.entity_id]
     )
     platform = MockEntityPlatform(hass, domain="climate", platform_name=DOMAIN)
     await platform.async_add_entities([area, floor, glob])

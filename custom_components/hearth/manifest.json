@@ -1,0 +1,34 @@
+{
+  "domain": "hearth",
+  "name": "Hearth",
+  "after_dependencies": [
+    "sensor",
+    "media_player",
+    "light",
+    "switch",
+    "climate",
+    "cover",
+    "binary_sensor",
+    "device_tracker",
+    "person",
+    "fan",
+    "siren",
+    "lock",
+    "vacuum",
+    "water_heater",
+    "input_boolean",
+    "input_select"
+  ],
+  "codeowners": [
+    "@flatline-84"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/flatline-84/Hearth",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/flatline-84/Hearth/issues",
+  "requirements": [],
+  "version": "2.0.2-beta.1"
+}

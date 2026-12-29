@@ -23,9 +23,9 @@ from pytest_homeassistant_custom_component.common import (
     MockEntityPlatform,
 )
 
-from custom_components.linus_dashboard import registry_cleanup
-from custom_components.linus_dashboard.const import DOMAIN
-from custom_components.linus_dashboard.light import LightGroup
+from custom_components.hearth import registry_cleanup
+from custom_components.hearth.const import DOMAIN
+from custom_components.hearth.light import LightGroup
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -63,7 +63,7 @@ async def test_ghosts_removed_and_dropped_group_disappears(hass: HomeAssistant):
 
     salon = LightGroup(
         hass,
-        "linus_dashboard_all_lights_area_salon",
+        "hearth_all_lights_area_salon",
         None,
         None,
         {"identifiers": {SALON}, "name": "Salon"},
@@ -83,7 +83,7 @@ async def test_ghosts_removed_and_dropped_group_disappears(hass: HomeAssistant):
     ghost = entity_reg.async_get_or_create(
         "light",
         DOMAIN,
-        "linus_dashboard_all_lights_area_cave",
+        "hearth_all_lights_area_cave",
         config_entry=entry,
         device_id=cave_device.id,
     )

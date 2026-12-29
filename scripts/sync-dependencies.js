@@ -129,7 +129,7 @@ function askQuestion(question) {
 // Fonction principale d'analyse
 async function analyzeDependencies() {
     try {
-        log('🔍 Analyse des dépendances Linus Dashboard vs Home Assistant', colors.bold + colors.cyan);
+        log('🔍 Analyse des dépendances Hearth vs Home Assistant', colors.bold + colors.cyan);
         log('='.repeat(70), colors.cyan);
 
         const [haPackage, localPackage] = await Promise.all([

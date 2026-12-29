@@ -48,8 +48,8 @@ class RefreshChip extends AbstractChip {
               const t = messages[lang] || messages.en;
               
               try {
-                if (window.refreshLinusDashboard) {
-                  await window.refreshLinusDashboard();
+                if (window.refreshHearth) {
+                  await window.refreshHearth();
                   service('notification', {
                     message: t.success,
                     duration: 2500
@@ -58,14 +58,14 @@ class RefreshChip extends AbstractChip {
                   await new Promise(resolve => setTimeout(resolve, 2800));
                   window.location.reload();
                 } else {
-                  console.error('[Linus Dashboard] Refresh function not available');
+                  console.error('[Hearth] Refresh function not available');
                   service('notification', {
                     message: t.notAvailable,
                     duration: 3000
                   });
                 }
               } catch (error) {
-                console.error('[Linus Dashboard] Refresh error:', error);
+                console.error('[Hearth] Refresh error:', error);
                 service('notification', {
                   message: t.error,
                   duration: 3000

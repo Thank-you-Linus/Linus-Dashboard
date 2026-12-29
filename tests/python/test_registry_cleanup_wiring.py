@@ -16,7 +16,7 @@ import pytest
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
-from custom_components.linus_dashboard import (
+from custom_components.hearth import (
     binary_sensor,
     climate,
     cover,
@@ -119,19 +119,19 @@ def sensor_build(entity_reg, fake_states, owned, monkeypatch, platform):
     add, _removed = owned
 
     async def aggregates(*_args):
-        return [_built("linus_dashboard_lights_area_salon")]
+        return [_built("hearth_lights_area_salon")]
 
     async def health(*_args):
-        return [_built("linus_dashboard_unavailable_area_salon")]
+        return [_built("hearth_unavailable_area_salon")]
 
     monkeypatch.setattr(sensor, "_build_aggregate_sensors", aggregates)
     monkeypatch.setattr(sensor, "_build_health_sensors", health)
     entity_reg.add("sensor.t1", device_class="temperature")
     fake_states.set("sensor.t1", "20", {"device_class": "temperature"})
-    add("sensor.lights_salon", "linus_dashboard_lights_area_salon")
-    add("sensor.unavailable_salon", "linus_dashboard_unavailable_area_salon")
-    add("sensor.temperature_salon", "linus_dashboard_temperature_area_salon")
-    add("sensor.temperature_cave", "linus_dashboard_temperature_area_cave")
+    add("sensor.lights_salon", "hearth_lights_area_salon")
+    add("sensor.unavailable_salon", "hearth_unavailable_area_salon")
+    add("sensor.temperature_salon", "hearth_temperature_area_salon")
+    add("sensor.temperature_cave", "hearth_temperature_area_cave")
 
 
 def test_sensor_rebuild_reports_static_and_numeric_sensors(
@@ -268,7 +268,7 @@ def test_excluded_binary_sensor_domain_removes_its_groups_at_boot(
 ):
     add, removed = owned
     mock_config_entry.options = {"excluded_domains": ["binary_sensor"]}
-    add("binary_sensor.presence_salon", "linus_dashboard_presence_area_salon")
+    add("binary_sensor.presence_salon", "hearth_presence_area_salon")
     registry_cleanup.async_init(mock_hass, mock_config_entry, ["binary_sensor"])
 
     asyncio.run(

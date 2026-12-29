@@ -9,7 +9,7 @@ so its tests populate that cache with the same shape HA core's real
 icons.json files use.
 """
 
-from custom_components.linus_dashboard.aggregate import (
+from custom_components.hearth.aggregate import (
     compute_active_count,
     compute_active_entity_ids,
     compute_color,
@@ -18,7 +18,7 @@ from custom_components.linus_dashboard.aggregate import (
     resolve_device_class_name,
     resolve_numeric_aggregation_mode,
 )
-from custom_components.linus_dashboard.const import DOMAIN
+from custom_components.hearth.const import DOMAIN
 
 
 def set_icon_cache(hass, icons: dict) -> None:

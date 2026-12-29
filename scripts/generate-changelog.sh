@@ -246,7 +246,7 @@ EOF2
 
 ---
 
-For more details about each release, see the [GitHub Releases](https://github.com/Thank-you-Linus/Linus-Dashboard/releases) page.
+For more details about each release, see the [GitHub Releases](https://github.com/flatline-84/Hearth/releases) page.
 EOF2
 fi
 

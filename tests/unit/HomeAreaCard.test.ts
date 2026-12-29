@@ -10,7 +10,7 @@ const fx = vi.hoisted(() => {
   return {
     AREA_SLUG,
     AREA_ID,
-    GROUP_ENTITY: `light.linus_dashboard_all_lights_area_${AREA_ID}`,
+    GROUP_ENTITY: `light.hearth_all_lights_area_${AREA_ID}`,
     // Mutable so a test can drive both branches of the features decision.
     // Helper.lightSupportsBrightness itself is covered against its real
     // implementation in helperAreaId.test.ts.

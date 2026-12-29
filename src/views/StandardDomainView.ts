@@ -85,7 +85,7 @@ class StandardDomainView extends AbstractView {
     const deviceClasses = DEVICE_CLASSES[this.domain as keyof typeof DEVICE_CLASSES];
 
     // Cache localize call (used for all chips)
-    const scopeName = Helper.localize(`component.linus_dashboard.entity.text.aggregate_popup.state.title_${this.domain}`);
+    const scopeName = Helper.localize(`component.hearth.entity.text.aggregate_popup.state.title_${this.domain}`);
 
     if (deviceClasses?.length > 0) {
       // Domain with device_class support (cover, binary_sensor, sensor)

@@ -22,7 +22,7 @@ import pytest
 from homeassistant.components.climate import ClimateEntityFeature, HVACMode
 from homeassistant.util.unit_system import METRIC_SYSTEM
 
-from custom_components.linus_dashboard.climate import ClimateGroup
+from custom_components.hearth.climate import ClimateGroup
 
 OWN_FEATURES = (
     ClimateEntityFeature.TARGET_TEMPERATURE

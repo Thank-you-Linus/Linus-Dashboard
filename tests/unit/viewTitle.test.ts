@@ -8,7 +8,7 @@ import { resolve } from 'path';
  * `Helper.localize` returns "translation not found" (or "") when Home
  * Assistant has no entry: the tab must still be titled "Devices". Proven on
  * `buildDomainViewConfig`, the pure seam extracted from
- * `LinusStrategy.createDomainSubviews` — linus-strategy itself registers a
+ * `HearthStrategy.createDomainSubviews` — hearth-strategy itself registers a
  * custom element on load and is never imported by tests.
  */
 
@@ -18,7 +18,7 @@ vi.mock('../../src/Helper', () => ({
   Helper: {
     isInitialized: () => true,
     debug: false,
-    linus_dashboard_config: { excluded_domains: [], excluded_device_classes: [] },
+    hearth_config: { excluded_domains: [], excluded_device_classes: [] },
     domains: {},
     areas: {},
     entities: {},
@@ -33,7 +33,7 @@ vi.mock('home-assistant-js-websocket', () => ({}));
 import { getDomainTranslationKey, getViewTitle, localizeOr } from '../../src/utils';
 import { buildDomainViewConfig } from '../../src/utils/domainViewConfig';
 
-const TITLE_KEY = 'component.linus_dashboard.entity.text.devices_view.name';
+const TITLE_KEY = 'component.hearth.entity.text.devices_view.name';
 
 describe('devices view title', () => {
   beforeEach(() => {
@@ -84,7 +84,7 @@ describe('devices view title', () => {
   });
 
   it('createDomainSubviews delegates to buildDomainViewConfig (source check)', () => {
-    const source = readFileSync(resolve(__dirname, '../../src/linus-strategy.ts'), 'utf8');
+    const source = readFileSync(resolve(__dirname, '../../src/hearth-strategy.ts'), 'utf8');
     const start = source.indexOf('private static createDomainSubviews');
     expect(start).toBeGreaterThan(-1);
     const body = source.slice(start, source.indexOf('\n  }\n', start));
@@ -106,7 +106,7 @@ describe('devices view translation keys', () => {
 
   for (const lang of ['en', 'fr']) {
     it(`exist in ${lang}.json`, () => {
-      const file = resolve(__dirname, `../../custom_components/linus_dashboard/translations/${lang}.json`);
+      const file = resolve(__dirname, `../../custom_components/hearth/translations/${lang}.json`);
       const json = JSON.parse(readFileSync(file, 'utf8'));
       for (const key of KEYS) {
         const value = key.split('.').reduce((node: any, part) => node?.[part], json.entity.text);

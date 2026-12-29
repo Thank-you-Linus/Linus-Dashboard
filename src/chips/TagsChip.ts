@@ -76,8 +76,8 @@ class TagsChip extends AbstractChip {
     const cards: any[] = [];
 
     // 1. Status card + "View All" button on same line
-    const entitiesText = Helper.localize("component.linus_dashboard.entity.text.tags_view.state.entities") || "entities";
-    const viewLabel = Helper.localize("component.linus_dashboard.entity.text.aggregate_popup.state.view_all") || "View All";
+    const entitiesText = Helper.localize("component.hearth.entity.text.tags_view.state.entities") || "entities";
+    const viewLabel = Helper.localize("component.hearth.entity.text.aggregate_popup.state.view_all") || "View All";
 
     cards.push({
       type: "horizontal-stack",
@@ -101,7 +101,7 @@ class TagsChip extends AbstractChip {
 
     // 2. Separator "Individual Controls"
     if (entityIds.length > 1) {
-      const subtitle = Helper.localize("component.linus_dashboard.entity.text.aggregate_popup.state.individual_controls") || "Individual Controls";
+      const subtitle = Helper.localize("component.hearth.entity.text.aggregate_popup.state.individual_controls") || "Individual Controls";
       cards.push({
         type: "custom:mushroom-title-card",
         subtitle,
@@ -146,8 +146,8 @@ class TagsChip extends AbstractChip {
     const cards: any[] = [];
 
     // 1. Status card + "View All" button on same line (horizontal-stack)
-    const tagsText = Helper.localize("component.linus_dashboard.entity.text.tags_view.state.title") || "Tags";
-    const viewLabel = Helper.localize("component.linus_dashboard.entity.text.aggregate_popup.state.view_all") || "View All";
+    const tagsText = Helper.localize("component.hearth.entity.text.tags_view.state.title") || "Tags";
+    const viewLabel = Helper.localize("component.hearth.entity.text.aggregate_popup.state.view_all") || "View All";
 
     cards.push({
       type: "horizontal-stack",
@@ -171,7 +171,7 @@ class TagsChip extends AbstractChip {
 
     // 2. Separator
     if (labelEntities.size > 0) {
-      const subtitle = Helper.localize("component.linus_dashboard.entity.text.aggregate_popup.state.individual_controls") || "Individual Controls";
+      const subtitle = Helper.localize("component.hearth.entity.text.aggregate_popup.state.individual_controls") || "Individual Controls";
       cards.push({
         type: "custom:mushroom-title-card",
         subtitle,
@@ -193,7 +193,7 @@ class TagsChip extends AbstractChip {
       return nameA.localeCompare(nameB);
     });
 
-    const entitiesText = Helper.localize("component.linus_dashboard.entity.text.tags_view.state.entities") || "entities";
+    const entitiesText = Helper.localize("component.hearth.entity.text.tags_view.state.entities") || "entities";
 
     for (const labelId of sortedLabelIds) {
       const labelInfo = Helper.getLabel(labelId);
@@ -211,7 +211,7 @@ class TagsChip extends AbstractChip {
       });
     }
 
-    const popupTitle = Helper.localize("component.linus_dashboard.entity.text.tags_view.state.title") || "Tags";
+    const popupTitle = Helper.localize("component.hearth.entity.text.tags_view.state.title") || "Tags";
 
     return {
       action: "fire-dom-event",

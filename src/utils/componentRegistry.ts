@@ -1,5 +1,5 @@
 /**
- * Component Registry for Linus Dashboard
+ * Component Registry for Hearth
  *
  * Caches dynamically imported modules to avoid redundant imports.
  * Provides preloading for commonly used components to improve initial load performance.

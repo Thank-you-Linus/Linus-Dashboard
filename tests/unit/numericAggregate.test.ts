@@ -27,17 +27,17 @@ const set = (id: string, state: string, unit?: string, extra: Record<string, unk
 describe('numericAggregateEntityId', () => {
   it('mirrors the backend unique_id per scope', () => {
     expect(numericAggregateEntityId('voltage', 'area', { areaId: 'garage' })).toBe(
-      'sensor.linus_dashboard_voltage_area_garage'
+      'sensor.hearth_voltage_area_garage'
     );
     expect(numericAggregateEntityId('voltage', 'floor', { floorId: 'rez' })).toBe(
-      'sensor.linus_dashboard_voltage_floor_rez'
+      'sensor.hearth_voltage_floor_rez'
     );
-    expect(numericAggregateEntityId('voltage', 'global')).toBe('sensor.linus_dashboard_voltage_global');
+    expect(numericAggregateEntityId('voltage', 'global')).toBe('sensor.hearth_voltage_global');
   });
 
   it('keeps a non-ASCII area_id as is (no slugification)', () => {
     expect(numericAggregateEntityId('temperature', 'area', { areaId: 'cuisine_été' })).toBe(
-      'sensor.linus_dashboard_temperature_area_cuisine_été'
+      'sensor.hearth_temperature_area_cuisine_été'
     );
   });
 
@@ -164,14 +164,14 @@ describe('numericFallbackTemplate', () => {
 
 describe('numericAggregateValueTemplate', () => {
   it('reads the state and the unit of the same entity, and is empty while not a number', () => {
-    const tpl = numericAggregateValueTemplate('sensor.linus_dashboard_voltage_area_garage');
-    expect(tpl).toContain("states('sensor.linus_dashboard_voltage_area_garage')");
-    expect(tpl).toContain("state_attr('sensor.linus_dashboard_voltage_area_garage', 'unit_of_measurement')");
+    const tpl = numericAggregateValueTemplate('sensor.hearth_voltage_area_garage');
+    expect(tpl).toContain("states('sensor.hearth_voltage_area_garage')");
+    expect(tpl).toContain("state_attr('sensor.hearth_voltage_area_garage', 'unit_of_measurement')");
     expect(tpl).toContain('{% if v | is_number %}');
   });
 
   it('never uses the `is number` test: states() returns a string, so it would always be false', () => {
-    const tpl = numericAggregateValueTemplate('sensor.linus_dashboard_voltage_area_garage');
+    const tpl = numericAggregateValueTemplate('sensor.hearth_voltage_area_garage');
     expect(tpl).not.toMatch(/\bis number\b/);
   });
 });

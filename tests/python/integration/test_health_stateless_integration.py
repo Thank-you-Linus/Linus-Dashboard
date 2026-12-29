@@ -27,8 +27,8 @@ from pytest_homeassistant_custom_component.common import (
     MockEntityPlatform,
 )
 
-from custom_components.linus_dashboard.const import DOMAIN
-from custom_components.linus_dashboard.sensor import _build_health_sensors
+from custom_components.hearth.const import DOMAIN
+from custom_components.hearth.sensor import _build_health_sensors
 
 from .helpers import settle
 
@@ -36,9 +36,9 @@ if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
 TIERS = (
-    "sensor.linus_dashboard_unavailable_area_dachboden_kino",
-    "sensor.linus_dashboard_unavailable_floor_dachboden",
-    "sensor.linus_dashboard_unavailable_global",
+    "sensor.hearth_unavailable_area_dachboden_kino",
+    "sensor.hearth_unavailable_floor_dachboden",
+    "sensor.hearth_unavailable_global",
 )
 BUTTONS = {
     "core_restart": "button.slzb_06mg24_core_restart",

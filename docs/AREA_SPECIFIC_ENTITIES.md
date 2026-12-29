@@ -6,7 +6,7 @@ Depuis la version récente de Home Assistant, il est possible d'attacher des ent
 
 ### Fonctionnement
 
-Le Linus Dashboard prend maintenant en charge ces entités spécifiques avec la logique de priorité suivante :
+Le Hearth prend maintenant en charge ces entités spécifiques avec la logique de priorité suivante :
 
 1. **Magic Area** : Si une Magic Area existe pour l'area, elle est utilisée en priorité
 2. **Entité spécifique** : Si `temperature_entity_id` ou `humidity_entity_id` est défini pour l'area, cette entité est utilisée

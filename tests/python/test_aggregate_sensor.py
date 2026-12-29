@@ -1,5 +1,5 @@
 """
-Unit tests for LinusDashboardAggregateSensor's unavailable-member attributes.
+Unit tests for HearthAggregateSensor's unavailable-member attributes.
 
 The binary_sensor aggregate sensor publishes `unavailable_entity_ids` /
 `unavailable_count` like the group entities do: a tracked member absent from
@@ -7,7 +7,7 @@ HA, or in state unavailable/unknown, is listed (sorted). `total` and the
 `active_*` attributes are unaffected.
 """
 
-from custom_components.linus_dashboard.sensor import LinusDashboardAggregateSensor
+from custom_components.hearth.sensor import HearthAggregateSensor
 
 MEMBERS = [
     "binary_sensor.window_on",
@@ -19,7 +19,7 @@ MEMBERS = [
 
 
 def make_sensor(mock_hass, mock_config_entry, tracked_entity_ids):
-    return LinusDashboardAggregateSensor(
+    return HearthAggregateSensor(
         mock_hass, "binary_sensor", None, None, tracked_entity_ids, mock_config_entry
     )
 

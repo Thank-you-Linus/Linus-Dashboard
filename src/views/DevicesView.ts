@@ -171,7 +171,7 @@ class DevicesView {
         column_span: 1,
         cards: [{
           type: "custom:mushroom-template-card",
-          primary: Helper.localize("component.linus_dashboard.entity.text.devices_view.state.no_devices"),
+          primary: Helper.localize("component.hearth.entity.text.devices_view.state.no_devices"),
           icon: "mdi:devices",
           icon_color: "grey",
         } as TemplateCardConfig],

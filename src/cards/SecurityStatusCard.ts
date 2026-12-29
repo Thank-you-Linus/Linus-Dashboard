@@ -36,7 +36,7 @@ class SecurityStatusCard {
             ...Helper.getEntityIds({ domain: "binary_sensor", device_class: "gas" }),
             ...Helper.getEntityIds({ domain: "binary_sensor", device_class: "carbon_monoxide" })
         ];
-        this.alarmEntityIds = Helper.linus_dashboard_config?.alarm_entity_ids || [];
+        this.alarmEntityIds = Helper.hearth_config?.alarm_entity_ids || [];
         this.doorIds = Helper.getEntityIds({ domain: "binary_sensor", device_class: "door" });
         this.windowIds = Helper.getEntityIds({ domain: "binary_sensor", device_class: "window" });
         this.lockIds = Helper.getEntityIds({ domain: "lock" });
@@ -49,7 +49,7 @@ class SecurityStatusCard {
      * Helper to get localized security view text
      */
     private t(key: string): string {
-        return Helper.localize(`component.linus_dashboard.entity.text.security_view.state.${key}`);
+        return Helper.localize(`component.hearth.entity.text.security_view.state.${key}`);
     }
 
     /**

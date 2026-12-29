@@ -28,7 +28,7 @@ class MediaPlayerPopup extends AggregatePopup {
   protected override getStatusLabels(_config: any): { active: string; inactive: string } {
     return {
       active: Helper.localize('component.media_player.entity_component._.state.playing') || 'playing',
-      inactive: Helper.localize('component.linus_dashboard.entity.text.media_player_popup.state.not_playing') || 'not playing'
+      inactive: Helper.localize('component.hearth.entity.text.media_player_popup.state.not_playing') || 'not playing'
     };
   }
 
@@ -55,9 +55,9 @@ class MediaPlayerPopup extends AggregatePopup {
     }];
 
     // Use translations for buttons
-    const playAllLabel = Helper.localize('component.linus_dashboard.entity.text.media_player_popup.state.play_all')
+    const playAllLabel = Helper.localize('component.hearth.entity.text.media_player_popup.state.play_all')
       || 'Play All';
-    const pauseAllLabel = Helper.localize('component.linus_dashboard.entity.text.media_player_popup.state.pause_all')
+    const pauseAllLabel = Helper.localize('component.hearth.entity.text.media_player_popup.state.pause_all')
       || 'Pause All';
 
     return {

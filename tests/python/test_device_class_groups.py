@@ -8,12 +8,12 @@ BinarySensorDeviceClassGroup already worked this way; cover/media_player
 didn't have a per-device_class group at all before this). Constructing
 directly and calling _recompute() (bypassing async_added_to_hass, which
 these don't need for state computation) matches the pattern already used
-for LinusDashboardHealthSensor's tests.
+for HearthHealthSensor's tests.
 """
 
-from custom_components.linus_dashboard.const import DOMAIN
-from custom_components.linus_dashboard.cover import CoverGroup
-from custom_components.linus_dashboard.media_player import MediaPlayerGroup
+from custom_components.hearth.const import DOMAIN
+from custom_components.hearth.cover import CoverGroup
+from custom_components.hearth.media_player import MediaPlayerGroup
 
 
 def test_cover_group_device_class_defaults_to_none_for_flat_group(mock_hass):

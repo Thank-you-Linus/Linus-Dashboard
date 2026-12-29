@@ -7,17 +7,17 @@ import { getGlobalEntitiesExceptUndisclosed, getViewTitle } from "../utils";
 /**
  * Build the configuration of a root view or domain subview.
  *
- * Extracted from `LinusStrategy.createDomainSubviews` so the view config
+ * Extracted from `HearthStrategy.createDomainSubviews` so the view config
  * (title, icon, path, subview) can be tested without importing
- * `linus-strategy`, which registers a custom element on load. Must not import
- * `linus-strategy` nor `SettingsPopup`.
+ * `hearth-strategy`, which registers a custom element on load. Must not import
+ * `hearth-strategy` nor `SettingsPopup`.
  *
  * @param {string} viewId - The view id.
  * @returns {LovelaceViewConfig | null} The view config, or null when the view is not shown.
  */
 export function buildDomainViewConfig(viewId: string): LovelaceViewConfig | null {
-  if (Helper.linus_dashboard_config?.excluded_domains?.includes(viewId)) return null;
-  if (Helper.linus_dashboard_config?.excluded_device_classes?.includes(viewId)) return null;
+  if (Helper.hearth_config?.excluded_domains?.includes(viewId)) return null;
+  if (Helper.hearth_config?.excluded_device_classes?.includes(viewId)) return null;
   if (![...CUSTOM_VIEWS, ...DOMAINS_VIEWS].includes(viewId)) return null;
 
   let domain = viewId;
@@ -39,7 +39,7 @@ export function buildDomainViewConfig(viewId: string): LovelaceViewConfig | null
     path: viewId,
     subview: !Object.keys(VIEWS_ICONS).includes(viewId),
     strategy: {
-      type: "custom:linus-strategy",
+      type: "custom:hearth-strategy",
       options: { viewId },
     },
   };

@@ -3,24 +3,24 @@ const { createBundleConfig } = require("./build-scripts/bundle.cjs");
 const paths = require("./build-scripts/paths.cjs");
 const env = require("./build-scripts/env.cjs");
 
-const createLinusDashboardDevConfig = () => {
+const createHearthDevConfig = () => {
   return createBundleConfig({
-    name: "linus-dashboard",
+    name: "hearth",
     entry: {
-      "linus-strategy": path.resolve(paths.src_dir, "linus-strategy.ts"),
+      "hearth-strategy": path.resolve(paths.src_dir, "hearth-strategy.ts"),
     },
     outputPath: paths.app_output_www,
-    publicPath: "/linus_dashboard_files/www/",
+    publicPath: "/hearth_files/www/",
     defineOverlay: {
-      __LINUS_DASHBOARD__: true,
+      __HEARTH__: true,
       __VERSION__: JSON.stringify(env.version()),
     },
     isProdBuild: false,
     latestBuild: true, // Development uses modern only
     isStatsBuild: false,
     isTestBuild: false,
-    dontHash: new Set(["linus-strategy"]),
+    dontHash: new Set(["hearth-strategy"]),
   });
 };
 
-module.exports = createLinusDashboardDevConfig();
+module.exports = createHearthDevConfig();

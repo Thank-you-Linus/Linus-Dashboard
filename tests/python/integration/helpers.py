@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
-from custom_components.linus_dashboard.entity_group import DEBOUNCE_SECONDS
+from custom_components.hearth.entity_group import DEBOUNCE_SECONDS
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant

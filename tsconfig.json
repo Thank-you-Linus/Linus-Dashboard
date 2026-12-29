@@ -1,6 +1,6 @@
 {
   "include": ["src/**/*", "webpack.*.ts"],
-  "exclude": ["node_modules", "dist", "custom_components/linus_dashboard/www", "ha-env"],
+  "exclude": ["node_modules", "dist", "custom_components/hearth/www", "ha-env"],
   "compilerOptions": {
     /* Visit https://aka.ms/tsconfig to read more about this file */
 
@@ -64,7 +64,7 @@
     "excludeDirectories": [
       "node_modules",
       "dist",
-      "custom_components/linus_dashboard/www",
+      "custom_components/hearth/www",
       "ha-env"
     ]
   }

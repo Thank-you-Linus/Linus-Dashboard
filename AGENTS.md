@@ -1,12 +1,12 @@
 # Instructions for AI coding agents (and their humans)
 
-Linus Dashboard is a Home Assistant integration (`custom_components/linus_dashboard/`, Python) with a
+Hearth is a Home Assistant integration (`custom_components/hearth/`, Python) with a
 TypeScript frontend (`src/`). Read this file before you change anything. [CONTRIBUTING.md](CONTRIBUTING.md)
 covers the development environment.
 
 ## The frontend build is never committed
 
-`npm run build` writes generated files to `custom_components/linus_dashboard/www/`: `linus-strategy.js`,
+`npm run build` writes generated files to `custom_components/hearth/www/`: `hearth-strategy.js`,
 its `.map`, and about a hundred content-hashed chunks. They are ignored by git.
 
 - Never push generated files from `www/`: do not force-add them, and do not edit them by hand. CI refuses
@@ -14,13 +14,13 @@ its `.map`, and about a hundred content-hashed chunks. They are ignored by git.
 - CI builds every pull request and publishes the result as the `build-output` artifact, and every
   release builds its own zip. Maintainers test your PR from that artifact.
 - Build locally to test your change: without a build, Home Assistant has no dashboard to serve.
-- A branch that changed `linus-strategy.js` conflicts with `main`. Resolve it by removing the file:
-  `git rm --cached custom_components/linus_dashboard/www/linus-strategy.js*`. Remove any committed chunk
+- A branch that changed `hearth-strategy.js` conflicts with `main`. Resolve it by removing the file:
+  `git rm --cached custom_components/hearth/www/hearth-strategy.js*`. Remove any committed chunk
   the same way: it merges without a conflict and would stay tracked.
 - The other files in `www/` (`browser_mod.js`, `custom-elements-guard.js`, `lovelace-mushroom/`,
   `lovelace-card-mod/`, `stack-in-card/`, `swipe-card/`) are committed third-party or static files. Leave
   them out of feature work.
-- `browser_mod.js` carries one local patch (TK-914, comment `Linus Dashboard patch`): updating it from
+- `browser_mod.js` carries one local patch (TK-914, comment `Hearth patch`): updating it from
   upstream drops it, and `tests/python/test_browser_mod_bundle.py` then fails. Apply it again.
 
 ## Checks to run before you push
@@ -55,7 +55,7 @@ run it, say so.
 ## Rules that come up in review
 
 - **Text and translations.** Never hardcode a user-facing string, in any language. Add every new key to
-  both `custom_components/linus_dashboard/translations/en.json` and `fr.json`.
+  both `custom_components/hearth/translations/en.json` and `fr.json`.
 - **Documentation.** User documentation exists in English and French: update `README.md` and
   `README-fr.md` together, and both versions of a page in `docs/`.
 - **Compatibility.** The minimum Home Assistant version is in `hacs.json`. Do not use an API that is newer

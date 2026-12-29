@@ -1,5 +1,5 @@
 /**
- * Version Check Module for Linus Dashboard
+ * Version Check Module for Hearth
  * 
  * Automatically checks if the frontend JS version matches the backend version
  * and triggers a reload if there's a mismatch (after an update).
@@ -8,7 +8,7 @@
  * https://github.com/thomasloven/hass-browser_mod/blob/master/js/plugin/version.ts
  */
 
-import { version } from "./linus-strategy";
+import { version } from "./hearth-strategy";
 import { Helper } from "./Helper";
 
 // Flag to prevent multiple notification attempts
@@ -19,17 +19,17 @@ let versionNotificationPending = false;
  */
 async function showVersionMismatchNotification(serverVersion: string, clientVersion: string, hass: any): Promise<void> {
 
-    const title = Helper.localize("component.linus_dashboard.entity.text.version_check.name");
-    const mismatchText = Helper.localize("component.linus_dashboard.entity.text.version_check.state.mismatch");
-    const browserText = Helper.localize("component.linus_dashboard.entity.text.version_check.state.browser");
-    const backendText = Helper.localize("component.linus_dashboard.entity.text.version_check.state.backend");
-    const instructions = Helper.localize("component.linus_dashboard.entity.text.version_check.state.instructions");
-    const troubleshooting = Helper.localize("component.linus_dashboard.entity.text.version_check.state.troubleshooting");
+    const title = Helper.localize("component.hearth.entity.text.version_check.name");
+    const mismatchText = Helper.localize("component.hearth.entity.text.version_check.state.mismatch");
+    const browserText = Helper.localize("component.hearth.entity.text.version_check.state.browser");
+    const backendText = Helper.localize("component.hearth.entity.text.version_check.state.backend");
+    const instructions = Helper.localize("component.hearth.entity.text.version_check.state.instructions");
+    const troubleshooting = Helper.localize("component.hearth.entity.text.version_check.state.troubleshooting");
 
     // Build message with translations
     const message = `${mismatchText}\n${browserText}: ${clientVersion}\n${backendText}: ${serverVersion}`;
 
-    console.warn(`[Linus Dashboard] Version mismatch! Browser: ${clientVersion}, Home Assistant: ${serverVersion}`);
+    console.warn(`[Hearth] Version mismatch! Browser: ${clientVersion}, Home Assistant: ${serverVersion}`);
 
     // Use Home Assistant's persistent notification system
     // No dependency on browser_mod integration required
@@ -38,10 +38,10 @@ async function showVersionMismatchNotification(serverVersion: string, clientVers
             await hass.callService("persistent_notification", "create", {
                 title: title,
                 message: `${message}\n\n${instructions}\n\n${troubleshooting}`,
-                notification_id: "linus_dashboard_version_mismatch",
+                notification_id: "hearth_version_mismatch",
             });
         } catch (error) {
-            console.warn("[Linus Dashboard] Failed to create persistent notification:", error);
+            console.warn("[Hearth] Failed to create persistent notification:", error);
         }
     }
 }
@@ -62,19 +62,19 @@ async function checkVersion(backendVersion: string, hass: any): Promise<void> {
 
 /**
  * Initialize version checking
- * Called when Linus Dashboard strategy loads
+ * Called when Hearth strategy loads
  */
 export async function initVersionCheck(hass: any): Promise<void> {
     try {
         // Fetch backend version from WebSocket
         const config = await hass.callWS({
-            type: "linus_dashboard/get_config",
+            type: "hearth/get_config",
         });
 
         const backendVersion = config?.version;
 
         if (!backendVersion) {
-            console.warn("[Linus Dashboard] Backend version not available in config");
+            console.warn("[Hearth] Backend version not available in config");
             return;
         }
 
@@ -83,7 +83,7 @@ export async function initVersionCheck(hass: any): Promise<void> {
 
         // Version check completed
     } catch (error) {
-        console.error("[Linus Dashboard] Version check failed:", error);
+        console.error("[Hearth] Version check failed:", error);
     }
 }
 
@@ -98,21 +98,21 @@ export function resetVersionNotification(): void {
 // Expose to window for debugging
 if (typeof window !== "undefined") {
     // @ts-ignore - Attach to window for debugging
-    (window as any).linusDashboard = {
-        ...((window as any).linusDashboard || {}),
+    (window as any).hearth = {
+        ...((window as any).hearth || {}),
         version: version,
         checkVersion: (hass: any) => checkVersion("0.0.1", hass),
         resetVersionNotification,
         help: () => {
             const helpText = `
-🔧 Linus Dashboard Version Check - Debug Commands
+🔧 Hearth Version Check - Debug Commands
 
 Current version: ${version}
 
 Commands:
-- window.linusDashboard.version                  // Show current version
-- window.linusDashboard.checkVersion(hass)       // Force version check with old version
-- window.linusDashboard.resetVersionNotification() // Reset notification flag
+- window.hearth.version                  // Show current version
+- window.hearth.checkVersion(hass)       // Force version check with old version
+- window.hearth.resetVersionNotification() // Reset notification flag
 
 Version checking happens automatically when the dashboard loads.
 If versions don't match, you'll see a persistent notification with a Reload button.

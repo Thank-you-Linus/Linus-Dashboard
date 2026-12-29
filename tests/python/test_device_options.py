@@ -16,8 +16,8 @@ import asyncio
 import pytest
 from homeassistant.helpers import device_registry as dr
 
-from custom_components.linus_dashboard.config_flow import (
-    LinusDashboardEditFlow,
+from custom_components.hearth.config_flow import (
+    HearthEditFlow,
     _device_has_config_entry,
 )
 
@@ -74,7 +74,7 @@ class _Registry:
 
 def _options(monkeypatch, mock_hass, mock_config_entry, registry):
     monkeypatch.setattr(dr, "async_get", lambda _hass: registry)
-    flow = LinusDashboardEditFlow(mock_config_entry)
+    flow = HearthEditFlow(mock_config_entry)
     flow.hass = mock_hass
     return asyncio.run(flow._get_device_options())
 

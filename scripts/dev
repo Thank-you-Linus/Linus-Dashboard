@@ -1,5 +1,5 @@
 #!/bin/bash
-# Linus Dashboard - Simple development server
+# Hearth - Simple development server
 
 set -e
 
@@ -14,7 +14,7 @@ echo "🐍 Activating Python virtual environment..."
 source ha-env/bin/activate
 
 # The frontend build is not committed: Home Assistant lists it once, at startup.
-if [[ ! -f custom_components/linus_dashboard/www/linus-strategy.js ]]; then
+if [[ ! -f custom_components/hearth/www/hearth-strategy.js ]]; then
     echo "📦 No frontend build yet, building..."
     npm run build
 fi

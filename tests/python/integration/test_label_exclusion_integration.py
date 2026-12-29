@@ -25,8 +25,8 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import label_registry as lr
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.linus_dashboard.const import DOMAIN
-from custom_components.linus_dashboard.entity_group import (
+from custom_components.hearth.const import DOMAIN
+from custom_components.hearth.entity_group import (
     ExclusionConfig,
     scan_domain_members,
 )

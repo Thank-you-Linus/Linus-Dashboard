@@ -15,10 +15,10 @@ import pytest
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
-import custom_components.linus_dashboard as integration
-from custom_components.linus_dashboard import group_manager, registry_cleanup
-from custom_components.linus_dashboard.const import DOMAIN
-from custom_components.linus_dashboard.group_manager import PlatformGroupManager
+import custom_components.hearth as integration
+from custom_components.hearth import group_manager, registry_cleanup
+from custom_components.hearth.const import DOMAIN
+from custom_components.hearth.group_manager import PlatformGroupManager
 
 PLATFORMS = ("light", "sensor")
 AREA_SALON = (DOMAIN, "test_entry_area_salon")
@@ -96,7 +96,7 @@ def _start(hass, entry, platforms=PLATFORMS):
 def test_builds_before_start_remove_nothing(mock_hass, mock_config_entry, regs):
     """A setup report at boot, with no post-start rebuild (one that failed)."""
     mock_hass.is_running = False
-    regs.add_entity("light.ghost", "linus_dashboard_all_lights_area_cave")
+    regs.add_entity("light.ghost", "hearth_all_lights_area_cave")
     regs.add_device("cave", AREA_CAVE)
     _start(mock_hass, mock_config_entry)
 
@@ -150,15 +150,15 @@ def test_explicitly_settled_build_counts_before_start(
 def test_settled_build_removes_entities_no_build_produces(
     hass, mock_config_entry, regs
 ):
-    regs.add_entity("light.salon", "linus_dashboard_all_lights_area_salon")
-    regs.add_entity("light.ghost", "linus_dashboard_all_lights_area_cave")
-    regs.add_entity("sensor.health", "linus_dashboard_unavailable_area_salon")
+    regs.add_entity("light.salon", "hearth_all_lights_area_salon")
+    regs.add_entity("light.ghost", "hearth_all_lights_area_cave")
+    regs.add_entity("sensor.health", "hearth_unavailable_area_salon")
     _start(hass, mock_config_entry)
     registry_cleanup.async_report_built(
         hass,
         mock_config_entry,
         "light",
-        [_group("linus_dashboard_all_lights_area_salon")],
+        [_group("hearth_all_lights_area_salon")],
     )
 
     # sensor has not reported: its entities are left alone.

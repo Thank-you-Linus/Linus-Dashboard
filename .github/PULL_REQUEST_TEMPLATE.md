@@ -9,7 +9,7 @@
 ## Checklist
 
 - [ ] One topic only, on top of an up-to-date `main`
-- [ ] No build output committed (see [AGENTS.md](https://github.com/Thank-you-Linus/Linus-Dashboard/blob/main/AGENTS.md))
+- [ ] No build output committed (see [AGENTS.md](https://github.com/flatline-84/Hearth/blob/main/AGENTS.md))
 - [ ] Tests added or updated, if behaviour changed
 - [ ] New user-facing text in both `en.json` and `fr.json`
 - [ ] Documentation updated in English and French, if needed

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-// Helper is only read for linus_dashboard_config.show_all_devices.
+// Helper is only read for hearth_config.show_all_devices.
 const helperMock = vi.hoisted(() => ({
-  linus_dashboard_config: undefined as unknown,
+  hearth_config: undefined as unknown,
 }));
 
 vi.mock('../../src/Helper', () => ({ Helper: helperMock }));
@@ -14,7 +14,7 @@ const cards = (count: number) =>
 
 describe('GroupedCard show_all_devices', () => {
   beforeEach(() => {
-    helperMock.linus_dashboard_config = {};
+    helperMock.hearth_config = {};
   });
 
   it('keeps the swipe card when the option is off', () => {
@@ -30,7 +30,7 @@ describe('GroupedCard show_all_devices', () => {
   });
 
   it('lays every card out two per row, in order, when the option is on', () => {
-    helperMock.linus_dashboard_config = { show_all_devices: true };
+    helperMock.hearth_config = { show_all_devices: true };
 
     const card = new GroupedCard(cards(5)).getCard() as any;
 
@@ -43,7 +43,7 @@ describe('GroupedCard show_all_devices', () => {
   });
 
   it('gives a single card the full width when the option is on', () => {
-    helperMock.linus_dashboard_config = { show_all_devices: true };
+    helperMock.hearth_config = { show_all_devices: true };
 
     const card = new GroupedCard(cards(1)).getCard() as any;
 

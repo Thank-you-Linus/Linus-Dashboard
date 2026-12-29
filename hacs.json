@@ -1,8 +1,8 @@
 {
-    "name": "Linus dashboard",
+    "name": "Hearth",
     "hide_default_branch": true,
     "homeassistant": "2025.5.0",
-    "filename": "linus_dashboard.zip",
+    "filename": "hearth.zip",
     "zip_release": true,
     "render_readme": true
 }

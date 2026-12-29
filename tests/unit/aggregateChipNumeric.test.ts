@@ -4,7 +4,7 @@ import { numericFallbackTemplate } from '../../src/utils/numericAggregate';
 
 /**
  * TK-157: a `sensor` device_class chip reads the backend numeric aggregate
- * (`sensor.linus_dashboard_<dc>_...`), whose unit is already consistent, instead
+ * (`sensor.hearth_<dc>_...`), whose unit is already consistent, instead
  * of re-aggregating raw members (first member's unit, sum of voltages...).
  * Without the aggregate (absent or unavailable) it falls back to a template
  * that only combines members sharing one unit.
@@ -81,9 +81,9 @@ describe('AggregateChip — numeric sensor aggregates', () => {
     new AggregateChip({ domain: 'sensor', device_class: 'voltage', show_content: true, ...options }).getChip();
 
   it.each([
-    ['area', { scope: 'area', area_slug: SLUG }, `sensor.linus_dashboard_voltage_area_${AREA_ID}`],
-    ['floor', { scope: 'floor', floor_id: FLOOR_ID }, `sensor.linus_dashboard_voltage_floor_${FLOOR_ID}`],
-    ['global', { scope: 'global' }, 'sensor.linus_dashboard_voltage_global'],
+    ['area', { scope: 'area', area_slug: SLUG }, `sensor.hearth_voltage_area_${AREA_ID}`],
+    ['floor', { scope: 'floor', floor_id: FLOOR_ID }, `sensor.hearth_voltage_floor_${FLOOR_ID}`],
+    ['global', { scope: 'global' }, 'sensor.hearth_voltage_global'],
   ])('%s scope reads the backend aggregate state and unit', (_name, options, expected) => {
     mockStates[expected] = { state: '105.7', attributes: { unit_of_measurement: 'V', mode: 'average' } };
 
@@ -99,7 +99,7 @@ describe('AggregateChip — numeric sensor aggregates', () => {
   });
 
   it('names the area aggregate from the real area_id, not from the name slug', () => {
-    mockStates[`sensor.linus_dashboard_voltage_area_${SLUG}`] = { state: '1', attributes: {} };
+    mockStates[`sensor.hearth_voltage_area_${SLUG}`] = { state: '1', attributes: {} };
     const chip = build({ scope: 'area', area_slug: SLUG });
     expect(chip.entity_id).toEqual(MEMBERS);
   });
@@ -108,7 +108,7 @@ describe('AggregateChip — numeric sensor aggregates', () => {
     ['absent', undefined],
     ['unavailable', { state: 'unavailable', attributes: {} }],
   ])('falls back to the single-unit template when the aggregate is %s', (_name, aggregate) => {
-    const id = `sensor.linus_dashboard_voltage_area_${AREA_ID}`;
+    const id = `sensor.hearth_voltage_area_${AREA_ID}`;
     if (aggregate) mockStates[id] = aggregate;
 
     const chip = build({ scope: 'area', area_slug: SLUG });
@@ -123,7 +123,7 @@ describe('AggregateChip — numeric sensor aggregates', () => {
 
   it('falls back when the slug maps to no area_id', () => {
     delete mockAreaIdBySlug[SLUG];
-    mockStates[`sensor.linus_dashboard_voltage_area_${AREA_ID}`] = { state: '105.7', attributes: {} };
+    mockStates[`sensor.hearth_voltage_area_${AREA_ID}`] = { state: '105.7', attributes: {} };
 
     const chip = build({ scope: 'area', area_slug: SLUG });
 
@@ -131,7 +131,7 @@ describe('AggregateChip — numeric sensor aggregates', () => {
   });
 
   it('an `unknown` aggregate is still read (empty content), never replaced by raw members', () => {
-    const id = 'sensor.linus_dashboard_voltage_global';
+    const id = 'sensor.hearth_voltage_global';
     mockStates[id] = { state: 'unknown', attributes: {} };
 
     const chip = build({ scope: 'global' });
@@ -141,8 +141,8 @@ describe('AggregateChip — numeric sensor aggregates', () => {
   });
 
   it('non-regression: a non-sensor chip does not look for a numeric aggregate', () => {
-    mockStates['sensor.linus_dashboard_voltage_global'] = { state: '1', attributes: {} };
+    mockStates['sensor.hearth_voltage_global'] = { state: '1', attributes: {} };
     const chip = build({ domain: 'light', device_class: undefined, scope: 'global' });
-    expect(chip.entity_id).not.toContain('sensor.linus_dashboard_voltage_global');
+    expect(chip.entity_id).not.toContain('sensor.hearth_voltage_global');
   });
 });

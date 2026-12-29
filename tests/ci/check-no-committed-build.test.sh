@@ -10,7 +10,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 SCRIPT_UNDER_TEST="$ROOT/scripts/check-no-committed-build.sh"
 GITIGNORE="$ROOT/.gitignore"
-WWW="custom_components/linus_dashboard/www"
+WWW="custom_components/hearth/www"
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -48,8 +48,8 @@ add_third_party() {
 
 # add_build <dir>: build output on disk (not added)
 add_build() {
-    echo "// bundle" > "$1/$WWW/linus-strategy.js"
-    echo "{}" > "$1/$WWW/linus-strategy.js.map"
+    echo "// bundle" > "$1/$WWW/hearth-strategy.js"
+    echo "{}" > "$1/$WWW/hearth-strategy.js.map"
     echo "// chunk" > "$1/$WWW/123.abcdef12.js"
 }
 
@@ -67,14 +67,14 @@ new_repo "$R"; add_third_party "$R"; add_build "$R"
 run_guard "$R"; expect_rc "clean" 0 $?
 check "success message" grep -q 'No generated build file is tracked' "$R/.guard.out"
 
-echo "2. linus-strategy.js and its .map force-added"
+echo "2. hearth-strategy.js and its .map force-added"
 R="$WORK/bundle"
 new_repo "$R"; add_third_party "$R"; add_build "$R"
-git -C "$R" add -f "$WWW/linus-strategy.js" "$WWW/linus-strategy.js.map"
+git -C "$R" add -f "$WWW/hearth-strategy.js" "$WWW/hearth-strategy.js.map"
 git -C "$R" commit -q -m "build"
 run_guard "$R"; expect_rc "bundle" 1 $?
-check "linus-strategy.js listed" grep -q "^  $WWW/linus-strategy.js\$" "$R/.guard.out"
-check "linus-strategy.js.map listed" grep -q "^  $WWW/linus-strategy.js.map\$" "$R/.guard.out"
+check "hearth-strategy.js listed" grep -q "^  $WWW/hearth-strategy.js\$" "$R/.guard.out"
+check "hearth-strategy.js.map listed" grep -q "^  $WWW/hearth-strategy.js.map\$" "$R/.guard.out"
 check "fix command given" grep -q 'git rm --cached' "$R/.guard.out"
 check "annotation emitted" grep -q '^::error title=Committed build::' "$R/.guard.out"
 check "third-party file not listed" bash -c "! grep -q 'browser_mod.js' '$R/.guard.out'"
@@ -86,7 +86,7 @@ git -C "$R" add -f "$WWW/123.abcdef12.js"
 git -C "$R" commit -q -m "chunk"
 run_guard "$R"; expect_rc "chunk" 1 $?
 check "chunk listed" grep -q "^  $WWW/123.abcdef12.js\$" "$R/.guard.out"
-check "bundle not listed (not tracked)" bash -c "! grep -q '^  $WWW/linus-strategy.js' '$R/.guard.out'"
+check "bundle not listed (not tracked)" bash -c "! grep -q '^  $WWW/hearth-strategy.js' '$R/.guard.out'"
 
 echo "4. ignored local editor/agent config force-tracked then modified"
 R="$WORK/config"

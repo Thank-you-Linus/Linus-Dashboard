@@ -8,7 +8,7 @@
 
 ### Overview
 
-One of Linus Dashboard's most powerful features is the ability to **embed your own custom dashboards** created with Home Assistant's visual editor. This means you can use Linus as your primary dashboard while keeping full control over specific views.
+One of Hearth's most powerful features is the ability to **embed your own custom dashboards** created with Home Assistant's visual editor. This means you can use Linus as your primary dashboard while keeping full control over specific views.
 
 ### Why Use Embedded Dashboards?
 
@@ -20,7 +20,7 @@ One of Linus Dashboard's most powerful features is the ability to **embed your o
 ### Use Cases
 
 #### 📊 Energy Monitoring
-Embed Home Assistant's built-in Energy dashboard to track consumption and production alongside your Linus dashboard.
+Embed Home Assistant's built-in Energy dashboard to track consumption and production alongside your Hearth.
 
 #### 📹 Security & Cameras
 Create a dedicated multi-camera view with custom layouts and card configurations.
@@ -43,17 +43,17 @@ Showcase specific integrations (Tesla, Solar, etc.) that need custom card layout
 3. Choose a URL path (e.g., `energy`, `cameras`)
 4. Design your dashboard using the visual editor
 
-#### Step 2: Embed in Linus Dashboard
+#### Step 2: Embed in Hearth
 
 1. Go to **Settings > Devices & Services**
-2. Find **Linus Dashboard** integration
+2. Find **Hearth** integration
 3. Click **Configure**
 4. In the **"Embedded Dashboards"** section, select the dashboard views you want
 5. **Save**
 
 #### Step 3: Enjoy!
 
-Your custom dashboard views will now appear as tabs in Linus Dashboard. You can:
+Your custom dashboard views will now appear as tabs in Hearth. You can:
 - **Reorder** them by dragging in the selection list
 - **Edit** them using Home Assistant's visual editor
 - **Update** them anytime without reconfiguring Linus
@@ -69,7 +69,7 @@ When you configure embedded dashboards, you'll see a list of all available dashb
 🏠 Lovelace > Overview
 ```
 
-Simply select the ones you want to embed, and they'll appear in Linus Dashboard.
+Simply select the ones you want to embed, and they'll appear in Hearth.
 
 ### Tips & Best Practices
 
@@ -90,15 +90,15 @@ Try to match your custom dashboard's theme and card styles with Linus for a cohe
 #### Dashboard Not Appearing?
 - Make sure the dashboard exists in Home Assistant
 - Check that it has at least one view
-- Reconfigure Linus Dashboard integration to refresh the list
+- Reconfigure Hearth integration to refresh the list
 
 #### Changes Not Reflected?
-- Custom dashboard edits appear the next time Linus Dashboard is reloaded
+- Custom dashboard edits appear the next time Hearth is reloaded
 - If you add/remove views, reconfigure the integration
 
 #### Views in Wrong Order?
 - Drag and drop in the configuration to reorder
-- Order is saved and respected in Linus Dashboard
+- Order is saved and respected in Hearth
 
 ---
 
@@ -106,7 +106,7 @@ Try to match your custom dashboard's theme and card styles with Linus for a cohe
 
 ### Aperçu
 
-L'une des fonctionnalités les plus puissantes de Linus Dashboard est la possibilité d'**intégrer vos propres tableaux de bord personnalisés** créés avec l'éditeur visuel de Home Assistant. Cela signifie que vous pouvez utiliser Linus comme tableau de bord principal tout en gardant le contrôle total sur des vues spécifiques.
+L'une des fonctionnalités les plus puissantes de Hearth est la possibilité d'**intégrer vos propres tableaux de bord personnalisés** créés avec l'éditeur visuel de Home Assistant. Cela signifie que vous pouvez utiliser Linus comme tableau de bord principal tout en gardant le contrôle total sur des vues spécifiques.
 
 ### Pourquoi utiliser les tableaux de bord intégrés ?
 
@@ -141,17 +141,17 @@ Mettez en valeur des intégrations spécifiques (Tesla, Solaire, etc.) qui néce
 3. Choisissez un chemin URL (ex: `energie`, `cameras`)
 4. Concevez votre tableau de bord avec l'éditeur visuel
 
-#### Étape 2 : Intégrez dans Linus Dashboard
+#### Étape 2 : Intégrez dans Hearth
 
 1. Allez dans **Paramètres > Appareils et services**
-2. Trouvez l'intégration **Linus Dashboard**
+2. Trouvez l'intégration **Hearth**
 3. Cliquez sur **Configurer**
 4. Dans la section **"Tableaux de bord intégrés"**, sélectionnez les vues de tableau de bord souhaitées
 5. **Enregistrez**
 
 #### Étape 3 : Profitez !
 
-Vos vues de tableau de bord personnalisées apparaîtront maintenant comme des onglets dans Linus Dashboard. Vous pouvez :
+Vos vues de tableau de bord personnalisées apparaîtront maintenant comme des onglets dans Hearth. Vous pouvez :
 - Les **réorganiser** en les faisant glisser dans la liste de sélection
 - Les **modifier** avec l'éditeur visuel de Home Assistant
 - Les **mettre à jour** à tout moment sans reconfigurer Linus
@@ -167,7 +167,7 @@ Lorsque vous configurez les tableaux de bord intégrés, vous verrez une liste d
 🏠 Lovelace > Vue d'ensemble
 ```
 
-Sélectionnez simplement celles que vous souhaitez intégrer, et elles apparaîtront dans Linus Dashboard.
+Sélectionnez simplement celles que vous souhaitez intégrer, et elles apparaîtront dans Hearth.
 
 ### Conseils & Bonnes pratiques
 
@@ -188,12 +188,12 @@ Essayez de faire correspondre le thème et les styles de cartes de votre tableau
 #### Le tableau de bord n'apparaît pas ?
 - Assurez-vous que le tableau de bord existe dans Home Assistant
 - Vérifiez qu'il a au moins une vue
-- Reconfigurez l'intégration Linus Dashboard pour rafraîchir la liste
+- Reconfigurez l'intégration Hearth pour rafraîchir la liste
 
 #### Les modifications ne sont pas reflétées ?
-- Les modifications de tableau de bord personnalisé apparaissent au rechargement de Linus Dashboard
+- Les modifications de tableau de bord personnalisé apparaissent au rechargement de Hearth
 - Si vous ajoutez/supprimez des vues, reconfigurez l'intégration
 
 #### Les vues sont dans le mauvais ordre ?
 - Glissez-déposez dans la configuration pour réorganiser
-- L'ordre est sauvegardé et respecté dans Linus Dashboard
+- L'ordre est sauvegardé et respecté dans Hearth

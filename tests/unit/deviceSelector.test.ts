@@ -186,13 +186,13 @@ describe('deviceSelector', () => {
       mockFloors.push({ floor_id: 'rdc', areas_slug: ['salon'] });
       addArea('salon', 'salon', 'Salon', 'rdc', [
         device('plafonnier', {
-          entities: ['light.linus_dashboard_all_lights_area_salon', 'light.salon_plafond'],
+          entities: ['light.hearth_all_lights_area_salon', 'light.salon_plafond'],
         }),
         device('desactive', { disabled_by: 'user' }),
         device('service_vide', { entry_type: 'service', entities: ['sensor.ma_aggregate'] }),
         device('service_utile', { entry_type: 'service', entities: ['sensor.meteo_temperature'] }),
       ]);
-      mockEntities['light.linus_dashboard_all_lights_area_salon'] = entity('light.linus_dashboard_all_lights_area_salon', 'linus_dashboard');
+      mockEntities['light.hearth_all_lights_area_salon'] = entity('light.hearth_all_lights_area_salon', 'hearth');
       mockEntities['sensor.ma_aggregate'] = entity('sensor.ma_aggregate', 'magic_areas');
     });
 
@@ -214,14 +214,14 @@ describe('deviceSelector', () => {
 
     it('a device holding only our own aggregate entities is absent from every scope', () => {
       addArea('cuisine', 'cuisine', 'Cuisine', 'rdc', [
-        device('linus_group', { manufacturer: 'Linus Dashboard', model: 'Area Group', entities: ['light.linus_dashboard_all_lights_area_cuisine'] }),
+        device('hearth_group', { manufacturer: 'Hearth', model: 'Area Group', entities: ['light.hearth_all_lights_area_cuisine'] }),
         device('sans_entite', { entities: [] }),
       ]);
       mockFloors[0].areas_slug.push('cuisine');
-      mockEntities['light.linus_dashboard_all_lights_area_cuisine'] = entity('light.linus_dashboard_all_lights_area_cuisine', 'linus_dashboard');
+      mockEntities['light.hearth_all_lights_area_cuisine'] = entity('light.hearth_all_lights_area_cuisine', 'hearth');
       for (const opts of [{ scope: 'global' }, { scope: 'floor', floor_id: 'rdc' }, { scope: 'area', area_slug: 'cuisine' }]) {
         const result = ids(getDevicesForScope(opts));
-        expect(result).not.toContain('linus_group');
+        expect(result).not.toContain('hearth_group');
         // A real device without any entity stays listed, as in TK-61.
         expect(result).toContain('sans_entite');
       }

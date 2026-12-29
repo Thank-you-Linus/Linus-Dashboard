@@ -14,10 +14,10 @@ from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
-import custom_components.linus_dashboard as integration
-from custom_components.linus_dashboard import config_flow, non_admin
-from custom_components.linus_dashboard.config_flow import LinusDashboardEditFlow
-from custom_components.linus_dashboard.const import (
+import custom_components.hearth as integration
+from custom_components.hearth import config_flow, non_admin
+from custom_components.hearth.config_flow import HearthEditFlow
+from custom_components.hearth.const import (
     CONF_ALARM_ENTITY_IDS,
     CONF_EXCLUDED_DOMAINS,
     CONF_EXCLUDED_TARGETS,
@@ -59,7 +59,7 @@ def home(monkeypatch):
 
     camera.door (device dev_cam, area entrance, floor ground), lock.front
     (area entrance), light.salon and light.kitchen, their group
-    light.linus_dashboard_all_lights_global, a nested group of that group,
+    light.hearth_all_lights_global, a nested group of that group,
     sensor.tagged (label secret), weather.home and alarm_control_panel.home.
     """
     states = States()
@@ -75,19 +75,19 @@ def home(monkeypatch):
     ):
         states.set(entity_id)
     states.set(
-        "light.linus_dashboard_all_lights_global",
+        "light.hearth_all_lights_global",
         {"entity_id": ["light.salon", "light.kitchen"]},
     )
     states.set(
-        "light.linus_dashboard_all_lights_area_kitchen",
+        "light.hearth_all_lights_area_kitchen",
         {"entity_id": ["light.kitchen"]},
     )
     states.set(
         "group.everything",
-        {"entity_id": ["light.linus_dashboard_all_lights_global"]},
+        {"entity_id": ["light.hearth_all_lights_global"]},
     )
     states.set(
-        "sensor.linus_dashboard_health",
+        "sensor.hearth_health",
         {"entity_id": []},
     )
     entries = {
@@ -167,11 +167,11 @@ def test_aggregate_with_a_hidden_member_is_hidden_at_any_depth(home):
     )
     assert hidden == {
         "light.salon",
-        "light.linus_dashboard_all_lights_global",
+        "light.hearth_all_lights_global",
         "group.everything",
     }
     # Negative: a group without the hidden member stays, so does its member.
-    assert "light.linus_dashboard_all_lights_area_kitchen" not in hidden
+    assert "light.hearth_all_lights_area_kitchen" not in hidden
     assert "light.kitchen" not in hidden
 
 
@@ -208,7 +208,7 @@ def test_apply_to_config_merges_and_drops(home):
     }
     assert result[CONF_ALARM_ENTITY_IDS] == ["alarm_control_panel.home"]
     assert result["weather_entity_id"] is None
-    assert "light.linus_dashboard_all_lights_global" in result["hidden_entity_ids"]
+    assert "light.hearth_all_lights_global" in result["hidden_entity_ids"]
     assert CONF_NON_ADMIN_HIDDEN_DOMAINS not in result
     assert CONF_NON_ADMIN_HIDDEN_TARGETS not in result
 
@@ -222,7 +222,7 @@ def test_apply_to_config_without_settings_is_unchanged(home):
 
 
 # ---------------------------------------------------------------------------
-# linus_dashboard/get_config
+# hearth/get_config
 # ---------------------------------------------------------------------------
 
 
@@ -239,7 +239,7 @@ def _get_config(home, options, *, is_admin):
     connection.user.is_admin = is_admin
     connection.send_message = sent.append
     integration.websocket_get_entities(
-        hass, connection, {"id": 1, "type": "linus_dashboard/get_config"}
+        hass, connection, {"id": 1, "type": "hearth/get_config"}
     )
     for task in tasks:
         asyncio.run(task)
@@ -277,7 +277,7 @@ def test_non_admin_config_hides(home):
         "alarm_control_panel.home",
         "alarm_control_panel.garage",
         "light.salon",
-        "light.linus_dashboard_all_lights_global",
+        "light.hearth_all_lights_global",
         "group.everything",
     }
     assert CONF_NON_ADMIN_HIDDEN_DOMAINS not in result
@@ -306,7 +306,7 @@ def flow(monkeypatch):
         CONF_NON_ADMIN_HIDDEN_DOMAINS: ["camera"],
         CONF_NON_ADMIN_HIDDEN_TARGETS: {"device_id": ["dev_cam"]},
     }
-    edit_flow = LinusDashboardEditFlow(entry)
+    edit_flow = HearthEditFlow(entry)
     edit_flow.hass = MagicMock()
 
     async def fake_domains():

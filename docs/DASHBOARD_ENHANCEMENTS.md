@@ -1,6 +1,6 @@
 # Dashboard Enhancements Documentation
 
-This document provides comprehensive documentation of all recent enhancements made to the Linus Dashboard.
+This document provides comprehensive documentation of all recent enhancements made to the Hearth.
 
 ## Table of Contents
 
@@ -691,13 +691,13 @@ Helper.logError("Debug message", errorObject);
 
 - Dashboard enhancements implemented during development session
 - Based on user requirements and UX feedback
-- Built on existing Linus Dashboard architecture
+- Built on existing Hearth architecture
 
 ---
 
 ## License
 
-This documentation is part of the Linus Dashboard project and follows the same license as the main project.
+This documentation is part of the Hearth project and follows the same license as the main project.
 
 ---
 

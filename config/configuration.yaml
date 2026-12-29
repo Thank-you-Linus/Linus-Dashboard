@@ -52,7 +52,7 @@ zeroconf:
 logger:
   default: info
   logs:
-    custom_components.linus_dashboard: debug
+    custom_components.hearth: debug
     # Réduire les erreurs de image_processing
     homeassistant.components.image_processing: warning
     # homeassistant.helpers.translation: debug

@@ -45,7 +45,7 @@ class WelcomeCard {
         const chips: LovelaceChipConfig[] = [];
 
         // Weather chip
-        const weatherEntityId = Helper.linus_dashboard_config?.weather_entity_id;
+        const weatherEntityId = Helper.hearth_config?.weather_entity_id;
         if (weatherEntityId) {
             try {
                 const weatherChip = new WeatherChip(weatherEntityId);
@@ -56,7 +56,7 @@ class WelcomeCard {
         }
 
         // Alarm chips
-        const alarmEntityIds = Helper.linus_dashboard_config?.alarm_entity_ids || [];
+        const alarmEntityIds = Helper.hearth_config?.alarm_entity_ids || [];
         if (alarmEntityIds.length > 0) {
             try {
                 for (const alarmEntityId of alarmEntityIds) {
@@ -98,7 +98,7 @@ class WelcomeCard {
         const cards: any[] = [];
 
         // Add clock
-        if (!Helper.linus_dashboard_config?.hide_greeting) {
+        if (!Helper.hearth_config?.hide_greeting) {
             cards.push(this.getClockCard());
         }
 

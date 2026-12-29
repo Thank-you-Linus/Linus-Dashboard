@@ -24,15 +24,15 @@ import { Helper } from '../../src/Helper';
 import { AggregateChip } from '../../src/chips/AggregateChip';
 import { ImageAreaCard } from '../../src/cards/ImageAreaCard';
 
-const GLOBAL_LIGHTS = 'light.linus_dashboard_all_lights_global';
-const SALON_LIGHTS = 'light.linus_dashboard_all_lights_area_salon';
+const GLOBAL_LIGHTS = 'light.hearth_all_lights_global';
+const SALON_LIGHTS = 'light.hearth_all_lights_area_salon';
 
 const ENTITIES = [
   { entity_id: 'light.salon', area_id: 'salon', device_id: null, labels: [], platform: 'hue' },
   { entity_id: 'light.kitchen', area_id: 'kitchen', device_id: null, labels: [], platform: 'hue' },
   { entity_id: 'camera.door', area_id: 'salon', device_id: null, labels: [], platform: 'onvif' },
-  { entity_id: GLOBAL_LIGHTS, area_id: null, device_id: null, labels: [], platform: 'linus_dashboard' },
-  { entity_id: SALON_LIGHTS, area_id: null, device_id: null, labels: [], platform: 'linus_dashboard' },
+  { entity_id: GLOBAL_LIGHTS, area_id: null, device_id: null, labels: [], platform: 'hearth' },
+  { entity_id: SALON_LIGHTS, area_id: null, device_id: null, labels: [], platform: 'hearth' },
   { entity_id: 'sensor.salon_declared', area_id: 'salon', device_id: null, labels: [], platform: 'zha', original_device_class: 'temperature' },
   { entity_id: 'sensor.salon_other', area_id: 'salon', device_id: null, labels: [], platform: 'zha', original_device_class: 'temperature' },
 ];
@@ -74,7 +74,7 @@ async function initHelper(config: Record<string, unknown>): Promise<void> {
           return [{ floor_id: 'ground', name: 'Ground', level: 0 }];
         case 'frontend/get_icons':
           return { resources: {} };
-        case 'linus_dashboard/get_config':
+        case 'hearth/get_config':
           return config;
         default:
           return [];

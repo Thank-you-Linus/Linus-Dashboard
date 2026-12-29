@@ -63,7 +63,7 @@ class GroupedCard {
     // When the user opted to always see every device, skip the horizontally
     // scrolling swipe card and lay every card out two per row instead. A
     // single card keeps the full width.
-    if (Helper.linus_dashboard_config?.show_all_devices) {
+    if (Helper.hearth_config?.show_all_devices) {
       return {
         type: "grid",
         columns: Math.min(2, this.config.cards.length),

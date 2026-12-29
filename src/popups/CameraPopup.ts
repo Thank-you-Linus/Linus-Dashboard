@@ -40,7 +40,7 @@ class CameraPopup extends AggregatePopup {
 
     const statesArray = entity_ids.map(id => `states["${id}"]`).join(', ');
 
-    const label = Helper.localize('component.linus_dashboard.entity.text.aggregate_popup.state.state_available')
+    const label = Helper.localize('component.hearth.entity.text.aggregate_popup.state.state_available')
       || 'available';
 
     return {

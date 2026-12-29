@@ -11,7 +11,7 @@ import { AbstractChip } from "./AbstractChip";
  * Used to create a chip to indicate activity detection state. Shows Linus
  * Brain's activity/context entity when available (richer: movement/
  * inactive/empty/sleep/... with its own icon per state), falling back to
- * the native presence entity (binary_sensor.linus_dashboard_
+ * the native presence entity (binary_sensor.hearth_
  * presence_detection_area_X — just on/off, but a real dynamic signal) when
  * Brain isn't installed, and only a static icon if neither exists.
  */

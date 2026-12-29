@@ -289,7 +289,7 @@ if [ -z "$CURATED" ]; then
     fail "a curated announcement exists in .github/release-highlights/"
 else
     V=$(basename "$CURATED" .discord.md)
-    URL="https://github.com/Thank-you-Linus/Linus-Dashboard/releases/tag/$V"
+    URL="https://github.com/flatline-84/Hearth/releases/tag/$V"
     run_notify release "$V" "$URL"; RC=$?
     [ "$RC" -eq 0 ] && ok "exit code 0 ($V)" || { fail "exit code 0 (got $RC)"; sed 's/^/         /' "$WORK/notify.out"; }
     N=$(curl_calls)
@@ -305,7 +305,7 @@ echo "7b. every curated announcement fits in one Discord message (no truncation)
 shopt -s nullglob
 for f in "$ROOT"/.github/release-highlights/*.discord.md; do
     V=$(basename "$f" .discord.md)
-    BYTES=$(render "$f" "$V" "https://github.com/Thank-you-Linus/Linus-Dashboard/releases/tag/$V" | wc -c | tr -d ' ')
+    BYTES=$(render "$f" "$V" "https://github.com/flatline-84/Hearth/releases/tag/$V" | wc -c | tr -d ' ')
     # Bytes >= characters: under 1900 bytes, the script never truncates, whatever the locale.
     [ "$BYTES" -le 1900 ] && ok "$(basename "$f"): $BYTES bytes, at most 1900" || fail "$(basename "$f"): $BYTES bytes, more than 1900 (would be truncated)"
 done

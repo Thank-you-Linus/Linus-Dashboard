@@ -23,7 +23,7 @@ import StrategyDevice = generic.StrategyDevice;
  * - `disabled_by !== null` devices are dropped;
  * - `entry_type === "service"` devices are kept only if at least one entity
  *   remains after `getDeviceEntityIds` filtering;
- * - our own group devices (Linus Dashboard's per-area / per-floor devices, Linus
+ * - our own group devices (Hearth's per-area / per-floor devices, Linus
  *   Brain's) are dropped: every entity Helper kept for them is one of our own
  *   aggregates, so they have nothing to list (TK-62).
  */
@@ -61,7 +61,7 @@ export function devicesViewPath(scope: DeviceScope, id?: string): string {
 
 /**
  * Entity ids of a device, restricted to entities kept by Helper and without
- * our own aggregate/group entities (Magic Areas, Linus Brain, Linus Dashboard),
+ * our own aggregate/group entities (Magic Areas, Linus Brain, Hearth),
  * which `StrategyDevice.entities` still contains.
  *
  * @param device - The device.
@@ -76,7 +76,7 @@ export function getDeviceEntityIds(device: StrategyDevice): string[] {
 }
 
 /**
- * Areas visible in Linus Dashboard, in floor order, with the same filters as HomeView.
+ * Areas visible in Hearth, in floor order, with the same filters as HomeView.
  *
  * @param floorId - Optional floor id to restrict to.
  * @returns Visible areas.
@@ -106,7 +106,7 @@ function getVisibleAreas(floorId?: string): StrategyArea[] {
  * entity kept by Helper, and all of them come from our own platforms.
  *
  * @param device - The device.
- * @returns True for a Linus Dashboard / Linus Brain / Magic Areas group device.
+ * @returns True for a Hearth / Linus Brain / Magic Areas group device.
  */
 function isOwnGroupDevice(device: StrategyDevice): boolean {
   const known = (device.entities ?? []).map(entityId => Helper.entities[entityId]).filter(entity => entity !== undefined);

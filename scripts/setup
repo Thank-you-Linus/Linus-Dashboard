@@ -4,7 +4,7 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-echo "🔧 Setting up Linus Dashboard development environment..."
+echo "🔧 Setting up Hearth development environment..."
 
 # Create Python virtual environment if it doesn't exist
 if [[ ! -d "ha-env" ]]; then

@@ -3,7 +3,7 @@
 # Smart Version Bump Script
 # -------------------------
 # Uses package.json as the single source of truth for versioning.
-# Other files (const.py, linus-strategy.ts) read version dynamically.
+# Other files (const.py, hearth-strategy.ts) read version dynamically.
 #
 # Called by the release buttons (GitHub Actions), which commit, tag and push in the same run:
 #   beta-release.yml   -> scripts/bump-version.sh beta|alpha   (1.3.0 -> 1.3.1-beta.1)
@@ -161,7 +161,7 @@ echo -e "  ${GREEN}✓${NC} package.json & package-lock.json (via npm version)"
 echo -e "  ${GREEN}✓${NC} manifest.json (synced by script)"
 echo -e "  ${GREEN}✓${NC} Build project (injects __VERSION__ into compiled files)"
 echo -e "  ${BLUE}ℹ${NC} const.py (reads package.json dynamically at runtime)"
-echo -e "  ${BLUE}ℹ${NC} linus-strategy.ts (uses __VERSION__ injected at build time)"
+echo -e "  ${BLUE}ℹ${NC} hearth-strategy.ts (uses __VERSION__ injected at build time)"
 echo ""
 if [ "${CI:-}" = "true" ]; then
     echo -e "${BLUE}ℹ CI=true: skipping confirmation prompt${NC}"
@@ -185,9 +185,9 @@ npm version "$NEW_VERSION" --no-git-tag-version > /dev/null 2>&1
 echo -e "  ${GREEN}✓${NC} Syncing manifest.json"
 node -e "
 const fs = require('fs');
-const manifest = require('./custom_components/linus_dashboard/manifest.json');
+const manifest = require('./custom_components/hearth/manifest.json');
 manifest.version = '$NEW_VERSION';
-fs.writeFileSync('./custom_components/linus_dashboard/manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+fs.writeFileSync('./custom_components/hearth/manifest.json', JSON.stringify(manifest, null, 2) + '\n');
 "
 
 # Step 3: Build the project to inject __VERSION__ into compiled files
@@ -199,14 +199,14 @@ echo -e "${BLUE}🔍 Verifying version consistency...${NC}\n"
 
 # Verification: Check that all versions match
 PKG_VERSION=$(node -p "require('./package.json').version")
-MANIFEST_VERSION=$(node -p "require('./custom_components/linus_dashboard/manifest.json').version")
+MANIFEST_VERSION=$(node -p "require('./custom_components/hearth/manifest.json').version")
 
 # Check Python version by running const.py
-PYTHON_VERSION=$(cd custom_components/linus_dashboard && python3 -c "from const import VERSION; print(VERSION)" 2>/dev/null || echo "unknown")
+PYTHON_VERSION=$(cd custom_components/hearth && python3 -c "from const import VERSION; print(VERSION)" 2>/dev/null || echo "unknown")
 
 # Check compiled JS for the version string. The bundle is minified (e.g. var S="2.0.0-beta.2"),
 # so look for the quoted version anywhere instead of a `version = "..."` assignment.
-JS_BUNDLE="custom_components/linus_dashboard/www/linus-strategy.js"
+JS_BUNDLE="custom_components/hearth/www/hearth-strategy.js"
 if [ ! -f "$JS_BUNDLE" ]; then
     JS_VERSION="unknown"
 elif grep -qF "\"$NEW_VERSION\"" "$JS_BUNDLE"; then
@@ -218,7 +218,7 @@ fi
 echo -e "  package.json:        ${GREEN}${PKG_VERSION}${NC}"
 echo -e "  manifest.json:       ${GREEN}${MANIFEST_VERSION}${NC}"
 echo -e "  const.py (dynamic):  ${GREEN}${PYTHON_VERSION}${NC}"
-echo -e "  linus-strategy.js:   ${GREEN}${JS_VERSION}${NC}"
+echo -e "  hearth-strategy.js:   ${GREEN}${JS_VERSION}${NC}"
 
 # Verify all versions match
 if [ "$PKG_VERSION" != "$NEW_VERSION" ] || [ "$MANIFEST_VERSION" != "$NEW_VERSION" ]; then
@@ -250,7 +250,7 @@ fi
 echo -e "${BLUE}📋 Git operations:${NC}"
 
 # Stage changes (only files that actually change)
-git add package.json package-lock.json custom_components/linus_dashboard/manifest.json
+git add package.json package-lock.json custom_components/hearth/manifest.json
 
 # Commit
 COMMIT_MSG="chore: Bump version to ${NEW_VERSION}"

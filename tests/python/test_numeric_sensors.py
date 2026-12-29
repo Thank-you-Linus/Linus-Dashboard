@@ -1,5 +1,5 @@
 """
-Regression tests for TK-156 (Linus-Dashboard#197): numeric aggregate sensors
+Regression tests for TK-156 (Hearth#197): numeric aggregate sensors
 were built once at startup from live states only and never rebuilt, so
 entities of late-loading integrations (MQTT, tuya_local, ...) were silently
 dropped.
@@ -14,8 +14,8 @@ from __future__ import annotations
 
 import asyncio
 
-from custom_components.linus_dashboard import sensor
-from custom_components.linus_dashboard.entity_group import (
+from custom_components.hearth import sensor
+from custom_components.hearth.entity_group import (
     ExclusionConfig,
     scan_domain_members,
 )
@@ -23,7 +23,7 @@ from custom_components.linus_dashboard.entity_group import (
 from .conftest import _setup
 
 
-def _members(entity: sensor.LinusDashboardNumericAggregateSensor) -> list[str]:
+def _members(entity: sensor.HearthNumericAggregateSensor) -> list[str]:
     return list(entity._member_entity_ids)
 
 
@@ -59,7 +59,7 @@ def test_entity_without_state_at_setup_is_member_and_gets_a_value_later(
 
     _setup(mock_hass, mock_config_entry, platform)
 
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_temperature_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_temperature_area_salon"]
     assert sorted(_members(area)) == ["sensor.cuisine_temp", "sensor.mqtt_temp"]
 
     fake_states.set("sensor.mqtt_temp", "24", {"device_class": "temperature"})
@@ -77,10 +77,10 @@ def test_fully_late_device_class_exists_at_area_floor_and_global(
     _setup(mock_hass, mock_config_entry, platform)
 
     ids = set(sensor._NUMERIC_SENSORS)
-    assert "linus_dashboard_voltage_area_salon" in ids
-    assert "linus_dashboard_voltage_area_chambre" in ids
-    assert "linus_dashboard_voltage_floor_ground" in ids
-    assert "linus_dashboard_voltage_global" in ids
+    assert "hearth_voltage_area_salon" in ids
+    assert "hearth_voltage_area_chambre" in ids
+    assert "hearth_voltage_floor_ground" in ids
+    assert "hearth_voltage_global" in ids
     # All of them handed to the single initial async_add_entities call.
     assert len(platform.added) == 1
     assert {e.unique_id for e in platform.added[0]} == ids
@@ -91,7 +91,7 @@ def test_aggregate_with_members_without_value_is_unknown_not_unavailable(
 ):
     entity_reg.add("sensor.v_salon", original_device_class="voltage")
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_voltage_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_voltage_area_salon"]
     area._update_state()
     assert area.native_value is None
     assert area.extra_state_attributes["total"] == 1
@@ -118,7 +118,7 @@ def test_rebuild_twice_adds_nothing_and_keeps_same_objects(
     assert sensor._NUMERIC_SENSORS.keys() == before.keys()
     for uid, obj in before.items():
         assert sensor._NUMERIC_SENSORS[uid] is obj
-    area = before["linus_dashboard_temperature_area_salon"]
+    area = before["hearth_temperature_area_salon"]
     assert sorted(_members(area)) == ["sensor.t1", "sensor.t_late"]
 
     # Second pass: still zero additions, still the same objects.
@@ -145,7 +145,7 @@ def test_rebuild_adds_only_the_missing_aggregates(
     assert len(platform.added) == 2
     new_ids = {e.unique_id for e in platform.added[1]}
     assert new_ids.isdisjoint(initial)
-    assert "linus_dashboard_power_area_salon" in new_ids
+    assert "hearth_power_area_salon" in new_ids
     # Newly created entities bypass the one-shot hide pass: it must be re-run.
     assert platform.hide_calls == 1
 
@@ -191,7 +191,7 @@ def test_startup_rebuild_equals_build_with_hass_running(
     after_reload = _snapshot()
 
     assert after_startup == after_reload
-    assert "linus_dashboard_power_global" in after_reload
+    assert "hearth_power_global" in after_reload
 
 
 # ---------------------------------------------------------------------------
@@ -211,7 +211,7 @@ def test_started_event_triggers_rebuild_and_not_when_already_running(
 
     entity_reg.add("sensor.late_h", device_class="humidity")
     _trigger_started(mock_hass, mock_config_entry, platform)
-    assert "linus_dashboard_humidity_area_salon" in sensor._NUMERIC_SENSORS
+    assert "hearth_humidity_area_salon" in sensor._NUMERIC_SENSORS
 
     # Options change path (#181): the entry reloads while HA is running ->
     # no STARTED listener at all.
@@ -278,7 +278,7 @@ def test_foreign_group_is_excluded_at_rebuild_once_it_has_a_state(
     fake_states.set("sensor.t1", "20", {"device_class": "temperature"})
 
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_temperature_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_temperature_area_salon"]
     # No state yet: a foreign group cannot be told apart from a leaf.
     assert "sensor.group_t" in _members(area)
 
@@ -337,7 +337,7 @@ def test_mode_and_unit_fall_back_to_registry_when_no_real_state(
         unit_of_measurement="L",
     )
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_water_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_water_area_salon"]
     assert area._mode == "sum"
     assert area._attr_native_unit_of_measurement == "L"
 
@@ -358,7 +358,7 @@ def test_rebuild_refreshes_mode_and_unit_of_existing_aggregate(
 ):
     entity_reg.add("sensor.e1", device_class="energy")  # nothing known yet
     _setup(mock_hass, mock_config_entry, platform)
-    area = sensor._NUMERIC_SENSORS["linus_dashboard_energy_area_salon"]
+    area = sensor._NUMERIC_SENSORS["hearth_energy_area_salon"]
     assert area._mode == "average"
 
     fake_states.set(
@@ -372,9 +372,9 @@ def test_rebuild_refreshes_mode_and_unit_of_existing_aggregate(
 
 
 def test_async_update_members_on_entity_not_yet_added_does_not_touch_ha(mock_hass):
-    entity = sensor.LinusDashboardNumericAggregateSensor(
+    entity = sensor.HearthNumericAggregateSensor(
         mock_hass,
-        unique_id="linus_dashboard_temperature_area_salon",
+        unique_id="hearth_temperature_area_salon",
         translation_key=None,
         translation_placeholders=None,
         device_info={},

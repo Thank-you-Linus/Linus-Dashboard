@@ -8,7 +8,7 @@ import { getDeviceEntityIds } from "../utils/deviceSelector";
 
 import StrategyDevice = generic.StrategyDevice;
 
-const TRANSLATION_PREFIX = "component.linus_dashboard.entity.text";
+const TRANSLATION_PREFIX = "component.hearth.entity.text";
 
 /**
  * Device Card Class.
@@ -22,7 +22,7 @@ const TRANSLATION_PREFIX = "component.linus_dashboard.entity.text";
  * - hold: opens the device page in Home Assistant.
  *
  * browser_mod is vendored and registered as a resource by the integration
- * (custom_components/linus_dashboard/__init__.py), like for the other popups.
+ * (custom_components/hearth/__init__.py), like for the other popups.
  *
  * Entities are listed flat, not with SectionBuilder.buildHierarchicalEntityCards:
  * a device belongs to one area, so floor/area headings would be redundant, and

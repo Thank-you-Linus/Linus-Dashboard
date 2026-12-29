@@ -36,7 +36,7 @@
 ## Template
 
 ```markdown
-# 🎉 Linus Dashboard <version> - <what the user gains, in a few words>
+# 🎉 Hearth <version> - <what the user gains, in a few words>
 
 <!-- optional thank-you section, only for a milestone -->
 
@@ -57,11 +57,11 @@
 ## 📝 Good to know when updating from <last stable>
 
 - <What looks or behaves differently.>
-- Update: **HACS → Linus Dashboard → Update**, then restart Home Assistant.
+- Update: **HACS → Hearth → Update**, then restart Home Assistant.
 
 ---
 
-# 🇫🇷 Linus Dashboard <version> - <ce que l'utilisateur y gagne>
+# 🇫🇷 Hearth <version> - <ce que l'utilisateur y gagne>
 
 ## ✨ La grande nouveauté : <la fonctionnalité phare>
 
@@ -79,14 +79,14 @@
 ## 📝 Bon à savoir en venant de la <dernière stable>
 
 - <Ce qui s'affiche ou se comporte autrement.>
-- Mise à jour : **HACS → Linus Dashboard → Mettre à jour**, puis redémarrez Home Assistant.
+- Mise à jour : **HACS → Hearth → Mettre à jour**, puis redémarrez Home Assistant.
 ```
 
 ## Names rule
 
-A public text names only Linus Dashboard, Home Assistant, and a neighbouring integration or product only when the release changes something for its users (compatibility, migration). Never an internal project, a work tool, or the promotion of another product. This applies to the story, the Discord message and the article.
+A public text names only Hearth, Home Assistant, and a neighbouring integration or product only when the release changes something for its users (compatibility, migration). Never an internal project, a work tool, or the promotion of another product. This applies to the story, the Discord message and the article.
 
-Exception in the reference: 2.0.0 names Linus Brain (lines 9, 36, 49 and 76 of `.github/release-highlights/2.0.0.md`), whose room light groups and presence moved to Linus Dashboard, and Magic Areas (lines 30 and 70 of the same file, lines 5 and 10 of `.github/release-highlights/2.0.0.discord.md`), back as a fallback. Those lines stay as published; do not copy these names into another release text.
+Exception in the reference: 2.0.0 names Linus Brain (lines 9, 36, 49 and 76 of `.github/release-highlights/2.0.0.md`), whose room light groups and presence moved to Hearth, and Magic Areas (lines 30 and 70 of the same file, lines 5 and 10 of `.github/release-highlights/2.0.0.discord.md`), back as a fallback. Those lines stay as published; do not copy these names into another release text.
 
 ## What to leave out
 
@@ -118,11 +118,11 @@ exists for the version: do not use it as a model.
 
 ## From a note to an article (Reddit)
 
-The article reuses the story for people who do not know Linus Dashboard yet. What changes:
+The article reuses the story for people who do not know Hearth yet. What changes:
 
 - **A hook headline**: the user gain in one line, the same idea as the story's title, without the
   version number in front.
-- **Two sentences on what Linus Dashboard is**: a Home Assistant dashboard that builds itself from
+- **Two sentences on what Hearth is**: a Home Assistant dashboard that builds itself from
   your rooms and devices, with nothing to write.
 - **The flagship feature only**, told as in the story, with one or two screenshots.
 - No "Also in" list beyond one line, and no "Good to know" section: those speak to people already
@@ -131,4 +131,4 @@ The article reuses the story for people who do not know Linus Dashboard yet. Wha
   community, never both in the same post.
 - End with one install link, nothing else to click.
 
-The "Switching to Linus Dashboard" pages are a different text: this section does not change them.
+The "Switching to Hearth" pages are a different text: this section does not change them.

@@ -1,10 +1,10 @@
-# Linus Dashboard - Minimal Development Commands
+# Hearth - Minimal Development Commands
 
 .PHONY: help dev build build-watch build-prod clean lint install bootstrap fake-house
 
 # Default help
 help:
-	@echo "🎯 Linus Dashboard Commands"
+	@echo "🎯 Hearth Commands"
 	@echo ""
 	@echo "   dev         Start Home Assistant development server"
 	@echo "   build       Build frontend"
@@ -26,7 +26,7 @@ dev:
 	else \
 		echo "🔗 config/custom_components already exists, skipping symlink"; \
 	fi
-	@if [ ! -f custom_components/linus_dashboard/www/linus-strategy.js ]; then \
+	@if [ ! -f custom_components/hearth/www/hearth-strategy.js ]; then \
 		echo "📦 No frontend build yet, building..."; \
 		npm run build; \
 	fi
@@ -47,7 +47,7 @@ build-prod:
 
 # Remove generated files from www/ (old chunks pile up across builds)
 clean:
-	git clean -fdX custom_components/linus_dashboard/www
+	git clean -fdX custom_components/hearth/www
 
 # Linting
 lint:

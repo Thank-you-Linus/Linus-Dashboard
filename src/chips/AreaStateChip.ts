@@ -49,13 +49,13 @@ class AreaStateChip extends AbstractChip {
       content: showContent ? `
         {% set state = states('${entity_id}') %}
         {% if state == 'occupied' %}
-          {{ '${Helper.localize("component.linus_dashboard.entity.text.area_states.state.occupied")}' }}
+          {{ '${Helper.localize("component.hearth.entity.text.area_states.state.occupied")}' }}
         {% elif state == 'movement' %}
           Movement
         {% elif state == 'inactive' %}
           Inactive
         {% else %}
-          {{ '${Helper.localize("component.linus_dashboard.entity.text.area_states.state.clear")}' }}
+          {{ '${Helper.localize("component.hearth.entity.text.area_states.state.clear")}' }}
         {% endif %}
       ` : "",
       tap_action: device ? new AreaInformations(device, true).getPopup() : { action: "none" },
@@ -133,15 +133,15 @@ class AreaStateChip extends AbstractChip {
           {% set presence_hold = states('${presence_hold_entity || 'unavailable'}') %}
           {% set bl = state_attr('${entity_id || 'unavailable'}', 'states') or [] %}
           {% if presence_hold == 'on' %}
-            {{ '${Helper.localize("component.linus_dashboard.entity.text.area_states.state.presence_hold")}' }}
+            {{ '${Helper.localize("component.hearth.entity.text.area_states.state.presence_hold")}' }}
           {% elif 'sleep' in bl %}
-            {{ '${Helper.localize("component.linus_dashboard.entity.text.area_states.state.sleep")}' }}
+            {{ '${Helper.localize("component.hearth.entity.text.area_states.state.sleep")}' }}
           {% elif 'extended' in bl %}
-            {{ '${Helper.localize("component.linus_dashboard.entity.text.area_states.state.extended")}' }}
+            {{ '${Helper.localize("component.hearth.entity.text.area_states.state.extended")}' }}
           {% elif 'occupied' in bl %}
-            {{ '${Helper.localize("component.linus_dashboard.entity.text.area_states.state.occupied")}' }}
+            {{ '${Helper.localize("component.hearth.entity.text.area_states.state.occupied")}' }}
           {% else %}
-             {{ '${Helper.localize("component.linus_dashboard.entity.text.area_states.state.clear")}' }}
+             {{ '${Helper.localize("component.hearth.entity.text.area_states.state.clear")}' }}
           {% endif %}` : "",
       tap_action: device ? new AreaInformations(device, true).getPopup() : { action: "none" },
     };

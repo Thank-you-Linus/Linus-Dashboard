@@ -157,7 +157,7 @@ class AreaInformations extends AbstractPopup {
                             ] : []),
                             {
                                 type: "custom:mushroom-template-card",
-                                primary: Helper.localize("component.linus_dashboard.entity.text.area_state_popup.name"),
+                                primary: Helper.localize("component.hearth.entity.text.area_state_popup.name"),
                                 card_mod: {
                                     style: `ha-card {padding: 4px 12px!important;}`
                                 }

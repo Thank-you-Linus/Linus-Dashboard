@@ -1,4 +1,4 @@
-import { SceneColor } from "../types/homeassistant/data/linus_dashboard";
+import { SceneColor } from "../types/homeassistant/data/hearth";
 
 /**
  * Below this temperature a white scene reads as warm, above it as cool.

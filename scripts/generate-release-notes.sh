@@ -95,12 +95,12 @@ if [ "$SINCE_STABLE" = "1" ]; then
         exit 1
     fi
     PRERELEASES=$(git tag --merged HEAD --no-merged "$BASE_TAG" -l '*-*' 2>/dev/null | sort -V | paste -sd, - | sed 's/,/, /g' || true)
-    PATHSPEC=(src custom_components ':(exclude)custom_components/linus_dashboard/www' ':(exclude)custom_components/linus_dashboard/manifest.json')
+    PATHSPEC=(src custom_components ':(exclude)custom_components/hearth/www' ':(exclude)custom_components/hearth/manifest.json')
     OUTPUT_FILE="$PROJECT_ROOT/RELEASE_NOTES.md"
 
     TOTAL_COUNT=$(git rev-list --count --no-merges "$BASE_TAG..HEAD")
     SUBJECTS=$(git log "$BASE_TAG..HEAD" --no-merges --pretty=format:"%s" -- "${PATHSPEC[@]}" || true)
-    REPO_SLUG="${GITHUB_REPOSITORY:-Thank-you-Linus/Linus-Dashboard}"
+    REPO_SLUG="${GITHUB_REPOSITORY:-flatline-84/Hearth}"
     I18N_FILE="$PROJECT_ROOT/.github/release-notes-i18n.tsv"
     [ -f "$I18N_FILE" ] || I18N_FILE=/dev/null
 

@@ -1,6 +1,6 @@
 # 📜 Scripts Directory
 
-This directory contains all automation scripts for the Linus Dashboard project.
+This directory contains all automation scripts for the Hearth project.
 
 ## 📁 Organization
 

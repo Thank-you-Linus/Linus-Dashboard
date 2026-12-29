@@ -15,7 +15,6 @@
       "init": {
         "title": "Personnalisation de Hearth",
         "description": "Configurez Hearth selon vos préférences. Vous pouvez sélectionner des entités météo et d'alarme, exclure certains domaines ou appareils, et personnaliser l'affichage. Pour plus d'informations, consultez la documentation : {docs_url}{dashboards_notice}",
-        "no_dashboards_notice": "Aucun autre dashboard n'a été détecté : l'option des dashboards embarqués n'est donc pas disponible. Créez un autre dashboard Lovelace pour l'activer.",
         "data": {
           "alarm_entity_ids": "Alarmes à afficher",
           "weather_entity": "Entité météo",
@@ -462,6 +461,9 @@
           "add_scene": "Ajouter une nouvelle scène",
           "add_scene_hint": "Ouvre la page des scènes"
         }
+      },
+      "no_dashboards_notice": {
+        "name": "Aucun autre dashboard n'a été détecté : l'option des dashboards embarqués n'est donc pas disponible. Créez un autre dashboard Lovelace pour l'activer."
       }
     },
     "binary_sensor": {

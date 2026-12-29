@@ -852,10 +852,12 @@ class HearthEditFlow(config_entries.OptionsFlow):
         if not self._no_dashboards_detected:
             return ""
         lang = await self._get_current_language()
+        # Kept under entity.text: Home Assistant's translation schema allows no
+        # extra keys in an options step.
         translations = await async_get_translations(
-            self.hass, lang, "options", integrations=[DOMAIN]
+            self.hass, lang, "entity", integrations=[DOMAIN]
         )
-        key = f"component.{DOMAIN}.options.step.init.no_dashboards_notice"
+        key = f"component.{DOMAIN}.entity.text.no_dashboards_notice.name"
         notice = translations.get(key) or (
             "No other dashboard was detected, so the embedded dashboards option "
             "is not available."

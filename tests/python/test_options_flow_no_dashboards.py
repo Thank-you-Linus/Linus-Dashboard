@@ -19,7 +19,7 @@ TRANSLATIONS = Path(config_flow.__file__).parent / "translations"
 def flow(mock_hass, mock_config_entry, monkeypatch):
     edit_flow = HearthEditFlow(mock_config_entry)
     edit_flow.hass = mock_hass
-    notice_key = "component.hearth.options.step.init.no_dashboards_notice"
+    notice_key = "component.hearth.entity.text.no_dashboards_notice.name"
 
     async def fake_views():
         return []
@@ -35,7 +35,7 @@ def flow(mock_hass, mock_config_entry, monkeypatch):
 
     async def fake_translations(_hass, _lang, _category, integrations=None):
         english = json.loads((TRANSLATIONS / "en.json").read_text())
-        return {notice_key: english["options"]["step"]["init"]["no_dashboards_notice"]}
+        return {notice_key: english["entity"]["text"]["no_dashboards_notice"]["name"]}
 
     monkeypatch.setattr(edit_flow, "_get_available_dashboard_views", fake_views)
     monkeypatch.setattr(edit_flow, "_get_domain_options", fake_options)
@@ -83,8 +83,7 @@ def test_with_dashboards_the_notice_is_empty(flow, monkeypatch):
 
 @pytest.mark.parametrize("lang", ["en", "fr"])
 def test_translations_carry_the_notice_and_placeholder(lang):
-    init = json.loads((TRANSLATIONS / f"{lang}.json").read_text())["options"]["step"][
-        "init"
-    ]
-    assert init["no_dashboards_notice"]
+    strings = json.loads((TRANSLATIONS / f"{lang}.json").read_text())
+    init = strings["options"]["step"]["init"]
+    assert strings["entity"]["text"]["no_dashboards_notice"]["name"]
     assert "{dashboards_notice}" in init["description"]

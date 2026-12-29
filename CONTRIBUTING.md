@@ -1,362 +1,132 @@
-# Contributing Guidelines
+# Contributing
 
-**Languages:** [English](#english) | [Français](#français)
+This page covers the development environment, the checks a change has to pass, and how releases work.
+Bug reports and feature requests go in [GitHub issues](https://github.com/flatline-84/Hearth/issues).
 
----
+## How the project is laid out
 
-## English
+Hearth has two halves, released together:
 
-Contributing to this project should be as easy and transparent as possible, whether it's:
+- **The integration** (`custom_components/hearth/`, Python) runs inside Home Assistant. It creates the
+  room, floor and house group entities, serves the frontend files, registers the **Hearth** panel, and
+  answers the frontend's `hearth/get_config` WebSocket call with the user's options.
+- **The dashboard strategy** (`src/`, TypeScript) runs in the browser. Home Assistant asks it for the
+  dashboard and each view, and it builds them from the registries. It is bundled with Rspack into
+  `custom_components/hearth/www/`.
 
-- Reporting a bug
-- Discussing the current state of the code
-- Submitting a fix
-- Proposing new features
-
-## GitHub is used for everything
-
-GitHub is used to host code, to track issues and feature requests, as well as accept pull requests.
-
-Pull requests are the best way to propose changes to the codebase.
-
-## 🚀 Development Environment Setup
-
-### Prerequisites
-
-- **Visual Studio Code** with **Dev Containers** extension
-- **Docker** installed and running
-
-### Setup Steps
-
-#### 1. Clone and open the project
-
-```bash
-git clone https://github.com/flatline-84/Hearth.git
-cd Hearth
-code .
-```
-
-#### 2. Launch the development container
-
-1. **Open in container**: When VS Code detects the `.devcontainer.json` file, a notification appears
-   - Click **"Reopen in Container"**
-   - Or use `Ctrl+Shift+P` → **"Dev Containers: Reopen in Container"**
-
-2. **Wait for installation**: The container will automatically:
-   - Download the Python 3.13 image
-   - Install all dependencies via `scripts/setup`
-   - Configure the development environment
-
-   ⏱️ *This step may take a few minutes on first launch*
-
-#### 3. Launch Home Assistant
-
-The frontend build is not committed. Run `npm run build` once before the first launch: Home Assistant only lists it at startup, so it needs a restart if it started without one.
-
-Once the container is ready, you have **two options**:
-
-**Option A: Via Debugger (Recommended)**
-1. Go to **"Run and Debug"** tab (`Ctrl+Shift+D`)
-2. Select **"Home Assistant"** from the dropdown
-3. Click **"Play"** (▶️) or press `F5`
-
-**Option B: Via VS Code Task**
-1. `Ctrl+Shift+P` → **"Tasks: Run Task"**
-2. Select **"Run Home Assistant on port 8123"**
-
-🌟 **Home Assistant will be accessible at**: `http://localhost:8123`
-
-#### 4. Develop the frontend
-
-In a **new terminal** (while Home Assistant is running):
-
-```bash
-# For development with watch mode
-npm run build:dev
-
-# For a single build
-npm run build
-```
-
-### 🔧 Useful Commands
-
-```bash
-# Lint the code
-scripts/lint
-
-# Initial setup (already done automatically)
-scripts/setup
-
-# Launch Home Assistant in development mode
-scripts/develop
-```
-
-### 🏠 Fake House Test Environment
-
-Home Assistant automatically loads a fake house (`config/packages/fake_house.yaml`): lights, covers, a thermostat, media players, switches, and sensors/motion/door entities that generate real random values on their own — enough to exercise every area of the dashboard without a real HA install.
-
-**Fully automatic** in the devcontainer: as soon as you run `make dev`, a
-background watcher (`scripts/fake-house-watch`, started when the devcontainer
-was created) detects HA coming up, creates the admin account and a
-long-lived token via the API — no browser, no manual onboarding — and
-provisions the fake house on its own. Check `/tmp/fake-house-watch.log` if
-you want to see it happen (the admin password is printed there once, in case
-you ever want to log into the UI). Nothing to do on your end.
-
-Running outside the devcontainer, or want to trigger it yourself:
-```
-make fake-house   # bootstraps the admin account + HA_TOKEN if needed, then provisions
-```
-Safe to re-run any time — it's a no-op if `.env` already has a working
-`HA_TOKEN` and every fake house entity already exists.
-
-Prefer doing it by hand? `make bootstrap` on its own just creates the
-account/token without touching the fake house, or you can skip it entirely
-and set `HA_TOKEN` in `.env` yourself from a token created in the UI
-(**Profile → Security → Tokens**) — see `.env.example`.
-
-### 📁 Project Structure
+[docs/architecture.md](docs/architecture.md) explains how the pieces fit.
 
 ```
-/workspaces/Hearth/
-├── .devcontainer.json          # Dev container configuration
-├── .vscode/
-│   ├── launch.json            # Debug configurations
-│   └── tasks.json             # VS Code tasks
-├── config/                    # Home Assistant configuration
-├── custom_components/         # Hearth component
-├── src/                       # TypeScript source code
-├── scripts/                   # Utility scripts
-└── package.json              # Node.js dependencies
+custom_components/hearth/   the integration; www/ holds the build and the bundled third-party cards
+src/                        the dashboard strategy: views/, cards/, chips/, popups/, Helper.ts
+tests/python/               Python unit tests; integration/ runs against a real Home Assistant
+tests/unit/                 frontend tests (Vitest)
+config/                     the development Home Assistant's configuration and its fake house
+scripts/                    helper scripts used by the Makefile, the devcontainer and CI
 ```
 
-## 📝 Contribution Process
+## Set up
 
-1. **Fork** the repo and create your branch from `main`
-2. **Develop** using the development environment
-3. **Test** your contribution with Home Assistant running
-4. **Lint** your code with `scripts/lint`
-5. **Update** documentation if necessary
-6. **Submit** your pull request!
+### With the devcontainer
 
-Do not commit the frontend build: `npm run build` output in `custom_components/hearth/www/` is ignored by git, and CI builds every pull request. Two CI checks must be green before a merge into `main`: the frontend tests (Vitest) and the committed build guard. GitHub does not block the merge on them yet, so the maintainer reads them first; formatting (`ruff format --check`) is not required yet. See [AGENTS.md](AGENTS.md) for the checks to run and the rules that come up in review. It is written for AI coding agents, and it applies to everyone.
+Open the repository in VS Code and choose **Reopen in Container**. The container runs `make setup` the
+first time, which takes a few minutes. Then run `make dev`.
 
-## 🐛 Report bugs
+### On your own machine
 
-GitHub issues are used to track public bugs.
-Report a bug by [opening a new issue](../../issues/new/choose)!
+You need [uv](https://docs.astral.sh/uv/), Node.js 24 and `make`. Then:
 
-### Detailed bug reports
-
-**Good bug reports** typically have:
-
-- A quick summary and/or background
-- Steps to reproduce
-  - Be specific!
-  - Give sample code if you can
-- What you expected would happen
-- What actually happens
-- Notes (possibly including why you think this might be happening, or stuff you tried that didn't work)
-
-## 🎨 Consistent coding style
-
-- Use the included ESLint/Prettier configurations
-- TypeScript code must respect project standards
-- Test with `scripts/lint` before submitting
-
-## 🧪 Test your code
-
-This custom component is based on the [Hearth template](https://github.com/flatline-84/Hearth).
-
-The containerized development environment provides:
-- A standalone Home Assistant instance
-- Pre-configured setup with [`configuration.yaml`](./config/configuration.yaml)
-- Automatic frontend reloading in development mode
-- Integrated debugging tools
-
-## � License
-
-Any contributions you make will be under the MIT Software License.
-
-In short, when you submit code changes, your submissions are understood to be under the same [MIT License](http://choosealicense.com/licenses/mit/) that covers the project.
-
-By contributing, you agree that your contributions will be licensed under its MIT License.
-
----
-
-## Français
-
-Contribuer à ce projet doit être aussi simple et transparent que possible, que ce soit pour :
-
-- Signaler un bug
-- Discuter de l'état actuel du code
-- Soumettre un correctif
-- Proposer de nouvelles fonctionnalités
-
-## GitHub est utilisé pour tout
-
-GitHub est utilisé pour héberger le code, suivre les problèmes et les demandes de fonctionnalités, ainsi que pour accepter les pull requests.
-
-Les pull requests sont la meilleure façon de proposer des modifications au code.
-
-## 🚀 Configuration de l'environnement de développement
-
-- **Visual Studio Code** avec l'extension **Dev Containers**
-- **Docker** installé et en cours d'exécution
-
-### Étapes de configuration
-
-#### 1. Cloner et ouvrir le projet
-
-```bash
-git clone https://github.com/flatline-84/Hearth.git
-cd Hearth
-code .
+```sh
+make setup   # .venv with Home Assistant and the test tools, plus the npm packages
+make dev     # builds the frontend and starts Home Assistant on http://localhost:8123
 ```
 
-#### 2. Lancer le conteneur de développement
+`make setup` can be run again at any time, for example after a dependency changes.
 
-1. **Ouvrir dans le conteneur** : Quand VS Code détecte le fichier `.devcontainer.json`, une notification apparaît
-   - Cliquer sur **"Reopen in Container"**
-   - Ou utiliser `Ctrl+Shift+P` → **"Dev Containers: Reopen in Container"**
+## Run it
 
-2. **Attendre l'installation** : Le conteneur va automatiquement :
-   - Télécharger l'image Python 3.13
-   - Installer toutes les dépendances via `scripts/setup`
-   - Configurer l'environnement de développement
+`make dev` rebuilds the frontend, then starts Home Assistant with the configuration in `config/`. Leave
+it running, and in a second terminal run `make watch` to rebuild the frontend on every change. Reload
+the browser to pick up a new build. Restart `make dev` after changing Python code.
 
-   ⏱️ *Cette étape peut prendre quelques minutes lors du premier lancement*
+### The fake house
 
-#### 3. Lancer Home Assistant
+`config/packages/fake_house.yaml` gives the development Home Assistant lights, covers, thermostats, media
+players, switches and sensors whose values change by themselves. `make fake-house` then sets up the rooms
+and floors and assigns every device to its room:
 
-Le build du frontend n'est pas commité. Lancez `npm run build` une fois avant le premier démarrage : Home Assistant ne le repère qu'au démarrage, il faut donc le redémarrer s'il a démarré sans.
-
-Une fois le conteneur prêt, vous avez **deux options** :
-
-**Option A : Via le Debugger (Recommandée)**
-1. Aller dans l'onglet **"Run and Debug"** (`Ctrl+Shift+D`)
-2. Sélectionner **"Home Assistant"** dans la liste déroulante
-3. Cliquer sur **"Play"** (▶️) ou appuyer sur `F5`
-
-**Option B : Via la tâche VS Code**
-1. `Ctrl+Shift+P` → **"Tasks: Run Task"**
-2. Sélectionner **"Run Home Assistant on port 8123"**
-
-🌟 **Home Assistant sera accessible sur** : `http://localhost:8123`
-
-#### 4. Développer le frontend
-
-Dans un **nouveau terminal** (pendant que Home Assistant tourne) :
-
-```bash
-# Pour le développement avec watch mode
-npm run build:dev
-
-# Pour un build unique
-npm run build
+```sh
+make fake-house   # run while `make dev` is running
 ```
 
-### 🔧 Commandes utiles
+The first time, it also creates the Home Assistant admin account and a long-lived token through the API,
+and saves the token in `.env`. The admin password is printed once. Running it again is harmless.
 
-```bash
-# Linter le code
-scripts/lint
+In the devcontainer you don't need to run it: a background script waits for Home Assistant to start and
+runs it for you. Its log is `/tmp/fake-house-watch.log`.
 
-# Setup initial (déjà fait automatiquement)
-scripts/setup
+Then add Hearth to the development Home Assistant like a user would: **Settings → Devices & services →
+Add integration → Hearth**.
 
-# Lancer Home Assistant en mode développement
-scripts/develop
+## Check your change
+
+```sh
+make check              # lint, type check, unit tests and build: what CI runs
+make test-integration   # the Python tests against a real Home Assistant, in their own venv
+make format             # fix formatting and auto-fixable lint problems
 ```
 
-### 🏠 Environnement de test "fake house"
+Narrower commands: `make lint`, `make test-python`, `make test-frontend`.
 
-Home Assistant charge automatiquement une fausse maison (`config/packages/fake_house.yaml`) : lumières, volets, un thermostat, des media players, des interrupteurs, ainsi que des capteurs/détecteurs de mouvement/porte dont la valeur change réellement toute seule — de quoi tester chaque recoin du dashboard sans installation HA réelle.
+CI runs all of these on every pull request and on `main`, along with Home Assistant's manifest check
+(hassfest) and HACS validation. CI also builds the frontend and keeps it for a week as the
+`build-output` artifact.
 
-**Entièrement automatique** dans le devcontainer : dès que tu lances
-`make dev`, un processus de fond (`scripts/fake-house-watch`, démarré à la
-création du devcontainer) détecte que HA démarre, crée le compte admin et un
-jeton longue durée via l'API — pas de navigateur, pas d'onboarding manuel —
-puis provisionne la fake house tout seul. Regarde
-`/tmp/fake-house-watch.log` si tu veux voir ce qui se passe (le mot de passe
-admin y est affiché une fois, au cas où tu voudrais te connecter à
-l'interface). Rien à faire de ton côté.
+Unit tests don't show that the dashboard looks right. For a change you can see, try it in the
+development Home Assistant, and say in the pull request what you checked.
 
-En dehors du devcontainer, ou pour le déclencher toi-même :
-```
-make fake-house   # crée le compte admin + HA_TOKEN si besoin, puis provisionne
-```
-Peut être relancé à tout moment sans risque — ne fait rien si `.env` a déjà
-un `HA_TOKEN` valide et que chaque entité de la fake house existe déjà.
+## Rules
 
-Tu préfères le faire à la main ? `make bootstrap` seul crée juste le
-compte/jeton sans toucher à la fake house, ou tu peux passer complètement
-cette étape et renseigner `HA_TOKEN` toi-même dans `.env` à partir d'un jeton
-créé dans l'interface (**Profil → Sécurité → Jetons**) — voir `.env.example`.
+- **Never commit the frontend build.** `npm run build` writes `hearth-strategy.js` and its chunks to
+  `custom_components/hearth/www/`; git ignores them, and CI fails if one is committed. The other files
+  in `www/` (Browser Mod, Mushroom, card-mod, Swipe Card, Stack In Card, and the element guard) are
+  committed third-party files: leave them out of feature work.
+- **No hardcoded user-facing text.** Put it in `custom_components/hearth/translations/en.json`. Add the
+  French to `fr.json` if you can: Home Assistant shows the English text for any key missing there.
+- **Bug fixes come with a test** that fails without the fix.
+- **Mind the minimum Home Assistant version** in `hacs.json`. Guard any newer API. CI runs part of the
+  test suite on that version.
+- **Don't change version numbers.** The repository stays at `0.0.0`, and a release stamps its tag's
+  version (see below).
+- **Commit messages** start with a type: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:` or
+  `chore:`.
 
-### 📁 Structure du projet
+## Releases
 
-```
-/workspaces/Hearth/
-├── .devcontainer.json          # Configuration du conteneur de dev
-├── .vscode/
-│   ├── launch.json            # Configurations de debug
-│   └── tasks.json             # Tâches VS Code
-├── config/                    # Configuration Home Assistant
-├── custom_components/         # Composant Hearth
-├── src/                       # Code source TypeScript
-├── scripts/                   # Scripts utilitaires
-└── package.json              # Dépendances Node.js
-```
+A release is a GitHub release. Publishing one runs `.github/workflows/release.yml`, which builds the
+frontend, stamps the version, and attaches `hearth.zip`, the file HACS installs.
 
-## 📝 Processus de contribution
+1. Go to **Releases → Draft a new release**.
+2. Create a new tag on `main`, named after the version: `1.4.0`, or `1.5.0-beta.1` for a beta. Use
+   [semantic versioning](https://semver.org/).
+3. Click **Generate release notes**, then edit them if needed. The notes are grouped by pull request
+   label; see `.github/release.yml`.
+4. For a beta, tick **Set as a pre-release**. HACS only offers pre-releases to users who turned them
+   on.
+5. Click **Publish release**, and check that the workflow attached `hearth.zip`.
 
-1. **Fork** le repo et créer votre branche depuis `main`
-2. **Développer** en utilisant l'environnement de développement
-3. **Tester** votre contribution avec Home Assistant en cours d'exécution
-4. **Linter** votre code avec `scripts/lint`
-5. **Mettre à jour** la documentation si nécessaire
-6. **Soumettre** votre pull request !
+If the workflow fails, delete the release and its tag, fix the problem, and publish again.
 
-Ne commitez pas le build du frontend : le résultat de `npm run build` dans `custom_components/hearth/www/` est ignoré par git, et la CI construit chaque pull request. Deux vérifications de la CI doivent être vertes avant un merge dans `main` : les tests frontend (Vitest) et la garde de build commité. GitHub ne bloque pas encore le merge sur elles : le mainteneur les lit avant ; le formatage (`ruff format --check`) n'est pas encore exigé. Voir [AGENTS.md](AGENTS.md) pour les vérifications à lancer et les règles qui reviennent en revue. Il est écrit pour les agents IA, et il vaut pour tout le monde.
+## Updating Home Assistant
 
-## 🐛 Signaler des bugs
+The development environment and CI use the Home Assistant version pinned in `requirements.txt`. To move
+to a newer one:
 
-Les issues GitHub sont utilisées pour suivre les bugs publics.
-Signaler un bug en [ouvrant une nouvelle issue](../../issues/new/choose) !
+1. Change `homeassistant==` in `requirements.txt`.
+2. Change `pytest-homeassistant-custom-component==` in `.github/workflows/ci.yml` and in the `Makefile`
+   (`PHCC`) to the release that pins the same Home Assistant version. Its changelog lists the version
+   each release pins.
+3. Run `make setup`, `make check` and `make test-integration`.
 
-### Rapports de bug détaillés
-
-**Les bons rapports de bugs** contiennent généralement :
-
-- Un résumé rapide et/ou le contexte
-- Les étapes pour reproduire
-  - Soyez spécifique !
-  - Donnez un exemple de code si possible
-- Ce à quoi vous vous attendiez
-- Ce qui se passe réellement
-- Notes (pourquoi vous pensez que cela pourrait arriver, ou ce que vous avez essayé qui n'a pas fonctionné)
-
-## 🎨 Style de code cohérent
-
-- Utilisez les configurations ESLint/Prettier incluses
-- Le code TypeScript doit respecter les standards du projet
-- Testez avec `scripts/lint` avant de soumettre
-
-## 🧪 Tester votre code
-
-Ce composant personnalisé est basé sur le [template Hearth](https://github.com/flatline-84/Hearth).
-
-L'environnement de développement en conteneur fournit :
-- Une instance Home Assistant autonome
-- Configuration pré-configurée avec [`configuration.yaml`](./config/configuration.yaml)
-- Rechargement automatique du frontend en mode développement
-- Outils de debug intégrés
-
-## 📄 Licence
-
-Toutes les contributions que vous apportez seront sous la Licence Logicielle MIT.
-
-En bref, lorsque vous soumettez des modifications de code, vos soumissions sont comprises comme étant sous la même [Licence MIT](http://choosealicense.com/licenses/mit/) qui couvre le projet.
-
-En contribuant, vous acceptez que vos contributions soient licenciées sous sa Licence MIT.
+Raising the *minimum* version users need is a separate decision: it is `homeassistant` in `hacs.json`,
+and the `python-ha-min` job in CI tests against it.

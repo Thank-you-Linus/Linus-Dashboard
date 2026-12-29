@@ -52,8 +52,10 @@ class _Registries:
         self.removed_entities.append(entity_id)
 
     # device registry
-    def async_update_device(self, device_id: str, *, remove_config_entry_id: str):
-        assert remove_config_entry_id == "test_entry"
+    # Only async_remove_device: async_update_device(remove_config_entry_id=...)
+    # is deprecated (a device belongs to a single config entry), and calling
+    # it here fails the test.
+    def async_remove_device(self, device_id: str) -> None:
         self.devices.pop(device_id)
         self.removed_devices.append(device_id)
 

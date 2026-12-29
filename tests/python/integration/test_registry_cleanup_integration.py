@@ -37,6 +37,24 @@ SALON = (DOMAIN, "entry_area_salon")
 CAVE = (DOMAIN, "entry_area_cave")
 
 
+def _device_with(device_reg, entry, identifier):
+    """
+    The config entry's device carrying `identifier`, or None.
+
+    Not `device_reg.async_get_device(identifiers=...)`: recent Home Assistant
+    deprecates it (identifiers are no longer unique across config entries) and
+    its replacements do not exist in older versions.
+    """
+    return next(
+        (
+            device
+            for device in dr.async_entries_for_config_entry(device_reg, entry.entry_id)
+            if identifier in device.identifiers
+        ),
+        None,
+    )
+
+
 async def test_ghosts_removed_and_dropped_group_disappears(hass: HomeAssistant):
     entry = MockConfigEntry(domain=DOMAIN)
     entry.add_to_hass(hass)
@@ -78,7 +96,7 @@ async def test_ghosts_removed_and_dropped_group_disappears(hass: HomeAssistant):
     assert device_reg.async_get(cave_device.id) is None
     assert entity_reg.async_get(salon.entity_id) is not None
     assert hass.states.get(salon.entity_id) is not None
-    salon_device = device_reg.async_get_device(identifiers={SALON})
+    salon_device = _device_with(device_reg, entry, SALON)
     assert salon_device is not None
     assert not registry_cleanup.async_device_is_removable(hass, entry, salon_device)
 
@@ -88,4 +106,4 @@ async def test_ghosts_removed_and_dropped_group_disappears(hass: HomeAssistant):
 
     assert entity_reg.async_get(salon.entity_id) is None
     assert hass.states.get(salon.entity_id) is None
-    assert device_reg.async_get_device(identifiers={SALON}) is None
+    assert _device_with(device_reg, entry, SALON) is None

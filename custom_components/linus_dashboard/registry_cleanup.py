@@ -124,7 +124,11 @@ def _async_reconcile(
     for device in dr.async_entries_for_config_entry(device_reg, entry.entry_id):
         if device.identifiers & used:
             continue
-        device_reg.async_update_device(device.id, remove_config_entry_id=entry.entry_id)
+        # Group devices belong to this config entry alone. Removing the config
+        # entry from a device (remove_config_entry_id) is deprecated since a
+        # device belongs to a single config entry (breaks in HA 2027.8):
+        # remove the device itself.
+        device_reg.async_remove_device(device.id)
         _LOGGER.info("Removed group device no longer used: %s", device.name)
 
 

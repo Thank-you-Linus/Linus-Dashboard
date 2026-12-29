@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 
 /**
- * TK-159: diagnostic/config `sensor` and `binary_sensor` entities must never
+ * diagnostic/config `sensor` and `binary_sensor` entities must never
  * be aggregated as measurements (e.g. Linus Brain's diagnostic illuminance
  * threshold counted as a real lux reading). Exception: device_class battery.
  * Other domains (switch, light, ...) keep counting their config entities.

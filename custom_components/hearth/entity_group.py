@@ -905,7 +905,7 @@ class NestedGroupMixin:
     deliberately does not call super() to avoid ever reaching that
     ancestor's version through the MRO.
 
-    Fully-offline groups (TK-188): those same HA core classes set
+    Fully-offline groups: those same HA core classes set
     `_attr_available = False` when every member is unavailable, and HA core
     then writes NO attributes for the entity (helpers/entity.py
     `__async_calculate_state`, attributes merged only `if available` —

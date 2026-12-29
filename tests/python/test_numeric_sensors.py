@@ -1,5 +1,5 @@
 """
-Regression tests for TK-156 (Hearth#197): numeric aggregate sensors
+Regression tests for upstream #197: numeric aggregate sensors
 were built once at startup from live states only and never rebuilt, so
 entities of late-loading integrations (MQTT, tuya_local, ...) were silently
 dropped.

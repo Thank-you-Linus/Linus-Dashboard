@@ -1,5 +1,5 @@
 """
-End-to-end check of fully-offline nested groups on a real HomeAssistant (TK-188).
+End-to-end check of fully-offline nested groups on a real HomeAssistant.
 
 Unlike tests/python/test_offline_nested_groups.py (MagicMock hass), this goes
 through the real state machine, the real entity platform, the real

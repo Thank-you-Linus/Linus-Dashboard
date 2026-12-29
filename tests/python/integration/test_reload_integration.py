@@ -1,5 +1,5 @@
 """
-Reloading the config entry on a real HomeAssistant (TK-259).
+Reloading the config entry on a real HomeAssistant.
 
 Every other reload used to end in setup_error: `RuntimeError: Added route will
 never be executed, method GET is already registered`, because each

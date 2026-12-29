@@ -3,7 +3,7 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 
 /**
- * getDevicesForScope / getDeviceEntityIds / getDeviceName (TK-60).
+ * getDevicesForScope / getDeviceEntityIds / getDeviceName.
  *
  * Helper is mocked with the entityResolver.test.ts pattern: module-level
  * mutable records, `areas` indexed by slug (never by area_id), exclusions
@@ -222,7 +222,7 @@ describe('deviceSelector', () => {
       for (const opts of [{ scope: 'global' }, { scope: 'floor', floor_id: 'rdc' }, { scope: 'area', area_slug: 'cuisine' }]) {
         const result = ids(getDevicesForScope(opts));
         expect(result).not.toContain('hearth_group');
-        // A real device without any entity stays listed, as in TK-61.
+        // A real device without any entity stays listed.
         expect(result).toContain('sans_entite');
       }
       // A device mixing our aggregates with its own entities stays listed.

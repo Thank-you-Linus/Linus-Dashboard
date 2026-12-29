@@ -1,4 +1,4 @@
-"""Scene chip colors (TK-124): detection, WebSocket payload and manual colors."""
+"""Scene chip colors: detection, WebSocket payload and manual colors."""
 
 from __future__ import annotations
 

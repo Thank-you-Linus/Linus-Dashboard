@@ -1,5 +1,5 @@
 """
-Regression tests for fully-offline nested groups (TK-188, #216).
+Regression tests for fully-offline nested groups (upstream #216).
 
 When every member of an area/floor group is unavailable, HA core's group
 classes set `_attr_available = False`, and HA core then writes NO attributes

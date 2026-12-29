@@ -145,7 +145,7 @@ async def init_resource(hass: HomeAssistant, url: str, ver: str) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Scene colors (TK-124): colors of the lights a Home Assistant scene sets,
+# Scene colors: colors of the lights a Home Assistant scene sets,
 # shown on the scene chips of the area light popup.
 # ---------------------------------------------------------------------------
 

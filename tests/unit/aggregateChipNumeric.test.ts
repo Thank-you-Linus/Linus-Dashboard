@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { numericFallbackTemplate } from '../../src/utils/numericAggregate';
 
 /**
- * TK-157: a `sensor` device_class chip reads the backend numeric aggregate
+ * a `sensor` device_class chip reads the backend numeric aggregate
  * (`sensor.hearth_<dc>_...`), whose unit is already consistent, instead
  * of re-aggregating raw members (first member's unit, sum of voltages...).
  * Without the aggregate (absent or unavailable) it falls back to a template

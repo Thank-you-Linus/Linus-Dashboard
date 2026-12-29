@@ -1,5 +1,5 @@
 """
-Regression tests for TK-259: reloading the config entry failed every other
+Regression tests: reloading the config entry failed every other
 time with `RuntimeError: Added route will never be executed, method GET is
 already registered`.
 

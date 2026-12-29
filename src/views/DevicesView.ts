@@ -208,7 +208,7 @@ class DevicesView {
     return [
       ...new ControllerCard(areaTitleOptions, "", area.slug).createCard(),
       // One full-width card per device: two per row truncated the names and the
-      // swipe of GroupedCard let a third card overflow on a phone (TK-61 captures).
+      // swipe of GroupedCard let a third card overflow on a phone.
       ...devices.map(device => ({ ...new DeviceCard(device).getCard(), grid_options: { columns: 12 } })),
     ];
   }

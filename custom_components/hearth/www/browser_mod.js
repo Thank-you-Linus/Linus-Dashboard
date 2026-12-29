@@ -1535,7 +1535,7 @@ const Le = e =>
         this.connection = e;
         const t = () => {
           (this.LOG('Subscribing to browser_mod/connect events'),
-            // Linus Dashboard patch (TK-914): without the Browser Mod integration, Home
+            // Hearth patch: without the Browser Mod integration, Home
             // Assistant answers unknown_command; popups still run in the frontend, so
             // drop that rejection instead of raising a page error. Keep it on upgrade.
             e

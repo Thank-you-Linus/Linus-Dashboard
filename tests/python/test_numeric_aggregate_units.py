@@ -1,5 +1,5 @@
 """
-Regression tests for TK-157 (Hearth#198): numeric aggregates averaged
+Regression tests for upstream #198: numeric aggregates averaged
 members reporting different units (V and mV in one voltage aggregate) and
 labelled the result with the first member's unit. They now convert every
 member to one reference unit per device_class, and leave out (and report) a

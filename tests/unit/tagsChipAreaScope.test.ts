@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 
 /**
- * TK-260: the area-view Tags chip must count the distinct labels carried by
+ * the area-view Tags chip must count the distinct labels carried by
  * the area's entities, whether the HA area_id equals the dashboard area slug
  * or not, and whether the entity is attached directly or via its device.
  * Frozen dataset, real Helper (registries served by a fake callWS).

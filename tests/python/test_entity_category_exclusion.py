@@ -1,5 +1,5 @@
 """
-Regression tests for TK-159: diagnostic/config `sensor` and `binary_sensor`
+Regression tests for diagnostic/config `sensor` and `binary_sensor`
 entities must never be aggregated as measurements.
 
 Bug: Linus Brain's `sensor.linus_brain_dark_threshold_lux_<area>` (entity

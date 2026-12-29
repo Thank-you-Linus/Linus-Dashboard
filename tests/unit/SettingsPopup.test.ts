@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 /**
- * SettingsPopup devices tile (TK-63): it opens the dashboard's devices tab and
+ * SettingsPopup devices tile: it opens the dashboard's devices tab and
  * counts what that tab shows.
  *
  * getDevicesForScope, devicesViewPath and isDevicesTabShown are the real ones:

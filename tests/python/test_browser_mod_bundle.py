@@ -1,5 +1,5 @@
 """
-The bundled browser_mod.js must not raise a page error without Browser Mod (TK-914).
+The bundled browser_mod.js must not raise a page error without Browser Mod.
 
 The bundled copy of Browser Mod's frontend subscribes to `browser_mod/connect` on load.
 Without the Browser Mod integration, Home Assistant answers `unknown_command` and the
@@ -8,7 +8,7 @@ working without the integration: browser_mod.js runs them in the frontend.
 
 The fix is a local patch of that third-party file. Updating browser_mod.js from upstream
 drops it, and this test then fails: apply the patch again (see the `Hearth
-patch (TK-914)` comment in the file).
+patch` comment in the file).
 """
 
 import re

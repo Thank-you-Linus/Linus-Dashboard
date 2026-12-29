@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 /**
- * TK-157: the popup's statistics card shows the backend numeric aggregate
+ * the popup's statistics card shows the backend numeric aggregate
  * (same entity as the chip), labelled from its `mode` attribute. Without it,
  * the value is computed over members sharing one unit — voltage averaged, no
  * longer summed — and the label matches the mode used.

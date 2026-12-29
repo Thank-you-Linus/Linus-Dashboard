@@ -3,7 +3,7 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 
 /**
- * Title of the "devices" root tab (TK-61).
+ * Title of the "devices" root tab.
  *
  * `Helper.localize` returns "translation not found" (or "") when Home
  * Assistant has no entry: the tab must still be titled "Devices". Proven on

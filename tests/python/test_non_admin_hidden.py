@@ -1,4 +1,4 @@
-"""Elements hidden from non-admin users (TK-960, issue #247)."""
+"""Elements hidden from non-admin users (upstream issue #247)."""
 
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 
 /**
- * TK-960 (issue #247): elements hidden from non-admin users. The backend
+ * Upstream issue #247: elements hidden from non-admin users. The backend
  * sends a non-admin the hidden entities (groups containing one included) as
  * `hidden_entity_ids`, and an admin nothing. Real Helper, registries served
  * by a fake callWS; the popup factory is stubbed (CommonJS require).

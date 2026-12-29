@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 /**
- * DevicesChip and its three hooks: AreaView, FloorView, HomeView (TK-62).
+ * DevicesChip and its three hooks: AreaView, FloorView, HomeView.
  *
  * getDevicesForScope is mocked to control the count; devicesViewPath stays
  * real, so the chip's navigation path is compared with the very function the

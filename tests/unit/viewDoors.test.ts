@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 
 /**
- * The "devices" root tab needs three doors that agree on the exact same string
- * (TK-61): CUSTOM_VIEWS, configurationDefaults.views and VIEWS_ICONS.
+ * The "devices" root tab needs three doors that agree on the exact same string:
+ * CUSTOM_VIEWS, configurationDefaults.views and VIEWS_ICONS.
  *
  * Helper is mocked: configurationDefaults imports chips and popups, which
  * import Helper.
@@ -28,7 +28,7 @@ import { configurationDefaults } from '../../src/configurationDefaults';
  * two never meet and SecurityDetailsView (abstract, protected constructor, no
  * other reference in src/) is unreachable dead code. Excluded here rather than
  * fixed, so this PR does not wire a dead view; wiring or deleting it is a
- * separate follow-up (TK-61, 2026-10-23).
+ * separate follow-up.
  */
 const KNOWN_DEAD = ['security-details'];
 

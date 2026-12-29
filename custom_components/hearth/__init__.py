@@ -97,7 +97,7 @@ VENDORED_JS_FILES = frozenset({
 
 async def _async_register_static_files(hass: HomeAssistant) -> list[str]:
     """
-    Serve the bundled www/ directory once per Home Assistant run (TK-259).
+    Serve the bundled www/ directory once per Home Assistant run.
 
     Returns the JS_FILES present on disk, in order. A second call
     returns that list without touching the router: an aiohttp route cannot be
@@ -372,7 +372,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Static paths are registered once per Home Assistant start (async_setup):
     # an aiohttp route cannot be removed while HA runs, so registering them
-    # again on every entry load failed every other reload (TK-259). The helper
+    # again on every entry load failed every other reload. The helper
     # is idempotent: it returns the files already served, and only registers
     # them here when setup_entry runs without async_setup.
     registered = await _async_register_static_files(hass)
@@ -613,7 +613,7 @@ async def websocket_get_entities(
         CONF_EMBEDDED_DASHBOARDS: config_entries[0].options.get(
             CONF_EMBEDDED_DASHBOARDS, []
         ),
-        # Scene chip colors (TK-124): detected colors need HA's scene configs,
+        # Scene chip colors: detected colors need HA's scene configs,
         # admin accounts only; manual colors chosen in the options always ship.
         "scene_colors": utils.scene_colors(hass) if connection.user.is_admin else {},
         CONF_SCENE_COLOR_OVERRIDES: utils.scene_color_overrides_hex(

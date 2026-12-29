@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 /**
- * DevicesView and DeviceCard (TK-61).
+ * DevicesView and DeviceCard.
  *
  * Helper is mocked with the getter pattern of deviceSelector.test.ts. The real
  * deviceSelector is used; ControllerCard and the chips are mocked.

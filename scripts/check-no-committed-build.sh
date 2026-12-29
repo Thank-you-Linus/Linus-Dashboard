@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Committed build guard (TK-416): fails when a generated frontend build file is
+# Committed build guard: fails when a generated frontend build file is
 # tracked in custom_components/hearth/www/.
 #
 # `npm run build` writes hearth-strategy.js, its .map and content-hashed chunks to

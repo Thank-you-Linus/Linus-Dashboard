@@ -18,14 +18,14 @@ import StrategyDevice = generic.StrategyDevice;
  * - area: not `strategyOptions.areas[slug].hidden`, not `Helper.isAreaExcluded`;
  * - a floor whose areas are all excluded contributes nothing.
  *
- * Device-level decisions (see TK-60):
+ * Device-level decisions:
  * - `Helper.isDeviceExcluded` devices are dropped (Helper only drops their entities);
  * - `disabled_by !== null` devices are dropped;
  * - `entry_type === "service"` devices are kept only if at least one entity
  *   remains after `getDeviceEntityIds` filtering;
  * - our own group devices (Hearth's per-area / per-floor devices, Linus
  *   Brain's) are dropped: every entity Helper kept for them is one of our own
- *   aggregates, so they have nothing to list (TK-62).
+ *   aggregates, so they have nothing to list.
  */
 
 /** Scope vocabulary, shared with popups. */

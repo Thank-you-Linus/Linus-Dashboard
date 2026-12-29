@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 /**
- * generateView routing and devices subview registration (TK-62).
+ * generateView routing and devices subview registration.
  *
  * Single import of src/hearth-strategy on purpose: it calls
  * `customElements.define`, which throws if the module is re-evaluated (see

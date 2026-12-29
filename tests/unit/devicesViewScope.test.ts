@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 /**
- * DevicesView in area and floor scope (TK-62).
+ * DevicesView in area and floor scope.
  *
  * Real deviceSelector, Helper mocked with the getter pattern of
  * DevicesView.test.ts. This file checks that the view passes its scope on and

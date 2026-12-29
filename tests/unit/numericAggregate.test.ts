@@ -13,7 +13,7 @@ import {
 } from '../../src/utils/numericAggregate';
 
 /**
- * TK-157: numeric aggregates must never combine members of different units.
+ * numeric aggregates must never combine members of different units.
  * These helpers are pure (no Helper import), so no mock is needed.
  */
 

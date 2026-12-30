@@ -1,4 +1,5 @@
 import { Helper } from "../Helper";
+import { getCustomEntityName } from "../utils/entityName";
 
 import { AggregatePopup, AggregatePopupConfig } from "./AggregatePopup";
 
@@ -187,6 +188,7 @@ class CoverPopup extends AggregatePopup {
     return {
       type: "tile",
       entity: entity_id,
+      name: getCustomEntityName(entity_id),
       features: this.buildCoverFeatures(entity_id)
     };
   }

@@ -4,6 +4,7 @@ import { StackCardConfig } from "../types/homeassistant/lovelace/cards/types";
 import { TemplateCardConfig } from "../types/lovelace-mushroom/cards/template-card-config";
 import { TitleCardConfig } from "../types/lovelace-mushroom/cards/title-card-config";
 import { getDomainTranslationKey } from "../utils";
+import { getCustomEntityName } from "../utils/entityName";
 
 import { AbstractPopup } from "./AbstractPopup";
 
@@ -29,6 +30,7 @@ class AggregateAreaListPopup extends AbstractPopup {
         areaCards.push({
           type: "tile",
           entity: entity_id,
+          name: getCustomEntityName(entity_id),
           state_content: is_binary_sensor ? 'last-changed' : 'state',
           color: is_binary_sensor ? 'red' : false,
         });

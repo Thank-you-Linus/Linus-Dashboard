@@ -1,6 +1,7 @@
 import { Helper } from "../Helper";
 import { TemplateChipConfig } from "../types/lovelace-mushroom/utils/lovelace/chip/types";
 import { resolveSceneChipColor } from "../utils/sceneColor";
+import { getCustomEntityName } from "../utils/entityName";
 
 import { AggregatePopup, AggregatePopupConfigWithEntities } from "./AggregatePopup";
 
@@ -70,6 +71,7 @@ class LightPopup extends AggregatePopup {
     return {
       type: "tile",
       entity: entity_id,
+      name: getCustomEntityName(entity_id),
       features: config.features || [],
       features_position: "inline"
     };
@@ -100,7 +102,7 @@ class LightPopup extends AggregatePopup {
       .getEntityIds({ domain: "scene", area_slug: config.area_slug })
       .map((entity_id) => ({
         entity_id,
-        name: Helper.getEntityState(entity_id)?.attributes?.friendly_name ?? entity_id,
+        name: getCustomEntityName(entity_id) ?? Helper.getEntityState(entity_id)?.attributes?.friendly_name ?? entity_id,
         color: resolveSceneChipColor(
           hearthConfig?.scene_color_overrides?.[entity_id],
           hearthConfig?.scene_colors?.[entity_id]

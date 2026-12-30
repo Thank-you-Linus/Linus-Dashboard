@@ -1,4 +1,5 @@
 import { Helper } from "../Helper";
+import { getCustomEntityName } from "../utils/entityName";
 
 import { AggregatePopup, AggregatePopupConfig } from "./AggregatePopup";
 
@@ -112,6 +113,7 @@ class MediaPlayerPopup extends AggregatePopup {
     return {
       type: "tile",
       entity: entity_id,
+      name: getCustomEntityName(entity_id),
       features: [
         { type: "media-player-playback" },
         { type: "media-player-volume-slider" }

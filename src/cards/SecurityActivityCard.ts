@@ -1,6 +1,7 @@
 import { Helper } from "../Helper";
 import { cards } from "../types/strategy/cards";
 import { TemplateCardConfig } from "../types/lovelace-mushroom/cards/template-card-config";
+import { getCustomEntityName } from "../utils/entityName";
 
 /**
  * Security Activity Card Class.
@@ -95,13 +96,19 @@ class SecurityActivityCard {
         // Build a Jinja2 template that sorts entities by last_changed and shows the most recent
         const entityList = entityIds.map(id => `'${id}'`).join(', ');
 
+        // Names the user set, which friendly_name prefixes with the device name.
+        const customNames = JSON.stringify(Object.fromEntries(
+            entityIds.map(id => [id, getCustomEntityName(id)]).filter(([, name]) => name)
+        ));
+
         return `{% set security_entities = [${entityList}] %}
+{% set custom_names = ${customNames} %}
 {% set events = [] %}
 {% for entity_id in security_entities %}
   {% set state = states(entity_id) %}
   {% if state and state not in ['unknown', 'unavailable'] %}
     {% set last_changed = states[entity_id].last_changed %}
-    {% set friendly_name = state_attr(entity_id, 'friendly_name') or entity_id %}
+    {% set friendly_name = custom_names.get(entity_id) or state_attr(entity_id, 'friendly_name') or entity_id %}
     {% set events = events + [(last_changed, entity_id, friendly_name, state)] %}
   {% endif %}
 {% endfor %}

@@ -4,6 +4,7 @@ import { getAreaName, getFloorName, getStateContent } from "../utils";
 import { Helper } from "../Helper";
 import { TemplateCardConfig } from "../types/lovelace-mushroom/cards/template-card-config";
 import { UNDISCLOSED } from "../variables";
+import { getCustomEntityName } from "../utils/entityName";
 
 interface AggregateSectionConfig {
   title?: string;
@@ -103,6 +104,7 @@ class AggregateSection {
             areaCards.push({
               type: "tile",
               entity: areaEntity,
+              name: getCustomEntityName(areaEntity),
               primary: getAreaName(area),
               state_content: getStateContent(areaEntity),
               color: areaEntity.startsWith('binary_sensor.') ? 'red' : false,

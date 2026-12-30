@@ -1,5 +1,6 @@
 import { Helper } from "../Helper";
 import { UNDISCLOSED } from "../variables";
+import { getCustomEntityName } from "../utils/entityName";
 
 /**
  * Configuration for building a section
@@ -79,6 +80,7 @@ export class SectionBuilder {
         cards.push({
           type: "tile",
           entity: entity_id,
+          name: getCustomEntityName(entity_id),
           features: config.features || []
         });
       }
@@ -257,6 +259,7 @@ export class SectionBuilder {
           cards.push({
             type: "tile",
             entity: entityId,
+            name: getCustomEntityName(entityId),
           });
         }
       }
@@ -276,6 +279,7 @@ export class SectionBuilder {
         cards.push({
           type: "tile",
           entity: entityId,
+          name: getCustomEntityName(entityId),
         });
       }
     }

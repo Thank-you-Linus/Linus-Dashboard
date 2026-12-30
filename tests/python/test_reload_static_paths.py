@@ -82,7 +82,8 @@ def harness(mock_hass, monkeypatch):
     monkeypatch.setattr(Path, "exists", lambda path: path == built or real_exists(path))
 
     async def fake_init_resource(_hass, url, _ver):
-        ctx.resources.append(url.split("?", maxsplit=1)[0])
+        # The bare URL: init_resource adds the version itself.
+        ctx.resources.append(url)
         return True
 
     def fake_register_panel(_hass, url_path, _mode, _config, _update):

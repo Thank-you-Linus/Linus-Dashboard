@@ -26,6 +26,9 @@ class FakeResources(ResourceStorageCollection):
     def async_items(self) -> list[dict[str, Any]]:
         return list(self.items)
 
+    async def async_update_item(self, item_id: str, updates: dict[str, Any]) -> None:
+        next(i for i in self.items if i["id"] == item_id).update(updates)
+
     async def async_delete_item(self, item_id: str) -> None:
         self.deleted.append(item_id)
 
@@ -79,3 +82,13 @@ async def test_our_other_files_never_count_as_a_conflict() -> None:
 def test_only_third_party_cards_are_vendored() -> None:
     assert "hearth-strategy.js" not in VENDORED_JS_FILES
     assert "custom-elements-guard.js" not in VENDORED_JS_FILES
+
+
+@pytest.mark.asyncio
+async def test_a_doubled_version_is_replaced_by_a_single_one() -> None:
+    # Hearth 0.1.0 registered its files with the version twice.
+    resources = FakeResources([{"id": "1", "url": f"{OWN_MUSHROOM}?v=0.1.0?v=0.1.0"}])
+
+    await utils.init_resource(_hass(resources), OWN_MUSHROOM, "0.1.0")
+
+    assert [item["url"] for item in resources.items] == [f"{OWN_MUSHROOM}?v=0.1.0"]

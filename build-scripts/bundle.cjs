@@ -26,7 +26,8 @@ const createBundleConfig = ({
     name: name,
     mode: prodMode ? 'production' : 'development',
     target: ['web'],
-    devtool: prodMode ? 'source-map' : 'eval-cheap-module-source-map',
+    // Hidden: hearth.zip leaves the maps out, so the files must not point to them.
+    devtool: prodMode ? 'hidden-source-map' : 'eval-cheap-module-source-map',
     entry,
 
     output: {

@@ -156,17 +156,6 @@ class HomeView {
     const unavailableChip = new UnavailableChip().getChip();
     if (unavailableChip) chips.push(unavailableChip);
 
-    // LinusBrain chip.
-    try {
-      const linusBrainChip = await ChipFactory.createChip("LinusBrainChip", {});
-      // Only add if chip has icon (checks if LinusBrain is installed)
-      if (linusBrainChip && (linusBrainChip as any).icon && (linusBrainChip as any).icon !== "") {
-        chips.push(linusBrainChip);
-      }
-    } catch (e) {
-      Helper.logError("An error occurred while creating the Linus Brain chip!", e);
-    }
-
     // Refresh chip - allows manual refresh of registries
     const refreshChip = new RefreshChip();
     chips.push(refreshChip.getChip());

@@ -38,7 +38,7 @@ export interface AggregatePopupConfig {
   activeStates: string[];
   /** Translation key prefix for domain-specific text */
   translationKey: string;
-  /** Area's group entity, if one exists (Dashboard native or Magic Areas) */
+  /** The area's Hearth group entity, if one exists */
   groupEntity?: string | null;
   /**
    * The dedicated group entity backing this popup's own scope (area, or
@@ -72,13 +72,8 @@ export type AggregatePopupConfigWithEntities = AggregatePopupConfig & {
  * - Bulk controls (Turn All On / Turn All Off)
  * - Individual entity controls (tile cards with features)
  * 
- * **Linus Brain Integration**:
- * If a Linus Brain group entity is detected, the popup automatically uses Home Assistant's
- * native more-info dialog instead of the custom popup.
- * 
- * **Magic Areas Filtering**:
- * All Magic Areas entities are automatically excluded from entity lists to avoid confusion
- * and ensure clean control groups.
+ * Group entities (Hearth's, and those of Magic Areas or Linus Brain if installed)
+ * are left out of the entity lists, so the controls act on real entities only.
  * 
  * **Home Assistant Translations**:
  * Uses HA's native translations for states (on/off, open/close, etc.) whenever possible.
@@ -126,7 +121,6 @@ class AggregatePopup extends AbstractPopup {
     const configWithEntities = { ...config, entity_ids };
 
 
-    // Always create custom popup (even if Linus Brain entity exists)
     const title = this.buildTitle(configWithEntities);
     const cards: any[] = [];
 
@@ -138,18 +132,9 @@ class AggregatePopup extends AbstractPopup {
     const readOnlyDomains = ["binary_sensor", "sensor", "camera"];
     const isReadOnly = readOnlyDomains.includes(domain);
 
-    // Dashboard-native group entity for this scope/domain, if one exists —
-    // dedicatedGroupEntity covers light/switch/fan/cover/siren at every
-    // scope (area/floor/global); groupEntity is the area-only Magic
-    // Areas/Brain fallback for domains with no dedicated group (climate).
-    // groupEntity is only checked for existence in the Magic Areas device
-    // registry by EntityResolver, not for actual availability — Magic Areas
-    // registers a climate_group entity even when its underlying climate
-    // control is misconfigured (e.g. "Climate entity not set"), which would
-    // otherwise leave the popup with a broken tile and no working fallback
-    // once the Turn All buttons are hidden below. dedicatedGroupEntity is
-    // already availability-checked upstream (AggregateChip's
-    // getAggregateSensorId), so this only re-checks the groupEntity case.
+    // Hearth's group entity for this scope and domain, if one exists and is
+    // available: dedicatedGroupEntity covers every scope, groupEntity is the
+    // area-scope lookup.
     const rawTileEntity = dedicatedGroupEntity ?? groupEntity;
     const tileEntity =
       rawTileEntity && Helper.getEntityState(rawTileEntity)?.state !== "unavailable"
@@ -532,8 +517,7 @@ class AggregatePopup extends AbstractPopup {
 
   /**
    * Build the group control tile (quick on/off + domain-appropriate feature
-   * slider for the area's group entity — light/switch/fan/cover/siren, or
-   * Magic Areas' climate_group).
+   * slider for the area's group entity).
    */
   protected buildGroupControlSection(groupEntity: string, domain: string) {
     // light-brightness renders an empty slider when the group has no

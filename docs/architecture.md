@@ -50,7 +50,7 @@ Home Assistant calls two static methods of the `ll-strategy-hearth-strategy` ele
 | `chips/` | The chips at the top of views: aggregates (lights on, doors open…), weather, alarm, people, settings, refresh. |
 | `popups/` | Popups opened by chips and cards. They are Browser Mod popups. |
 | `factories/`, `builders/` | Pick the card or chip class for a domain, and assemble view sections. |
-| `utils/` | Shared logic: device selection, entity resolution (Hearth, Magic Areas or Linus Brain entities), scene colours, numeric aggregates. |
+| `utils/` | Shared logic: device selection, finding Hearth's group entities (`entityResolver.ts`), scene colours, numeric aggregates. |
 | `Helper.ts` | The registry data and lookups every view uses, and `localize`. |
 
 Views, cards and chips are loaded with dynamic `import()`, so the browser only downloads what the
@@ -59,9 +59,10 @@ why the whole `www/` folder is served.
 
 ## Other integrations
 
-Hearth works on its own. When [Magic Areas](https://github.com/jseidl/hass-magic_areas) or Linus Brain
-is installed, it uses their entities in a few places, such as room state and activity detection.
-`utils/entityResolver.ts` decides which source to use.
+Hearth works on its own and has no support for Magic Areas or Linus Brain. If either is installed,
+Hearth leaves their group entities and Magic Areas' room devices out of its own lists and counts
+(`OWN_AGGREGATE_PLATFORMS` in `src/variables.ts`, and the matching filters in the backend), so nothing
+is counted twice.
 
 ## Build
 

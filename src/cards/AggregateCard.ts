@@ -22,7 +22,7 @@ class AggregateCard extends AbstractCard {
     domain,
     device_class,
     show_content = true,
-    magic_device_id = "global",
+    scope_id = "global",
     area_slug,
     tap_action
   }: cards.AggregateCardOptions): TemplateCardConfig {

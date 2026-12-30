@@ -27,7 +27,7 @@ export class ChipFactory {
   /**
    * Create a chip by explicit class name.
    *
-   * @param chipClassName - The chip class name (e.g., "SpotifyChip", "AlarmChip", "LinusBrainChip")
+   * @param chipClassName - The chip class name (e.g., "SpotifyChip", "AlarmChip")
    * @param options - Chip configuration options
    * @param basePath - Base import path (default: "../chips")
    * @returns Promise<LovelaceChipConfig | null> - The chip config, or null if creation failed
@@ -64,7 +64,7 @@ export class ChipFactory {
   /**
    * Create a chip by type (auto-appends "Chip" suffix).
    *
-   * @param chipType - The chip type (e.g., "Spotify", "Alarm", "LinusBrain")
+   * @param chipType - The chip type (e.g., "Spotify", "Alarm")
    * @param options - Chip configuration options
    * @returns Promise<LovelaceChipConfig | null> - The chip config, or null if creation failed
    *

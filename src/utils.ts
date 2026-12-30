@@ -1,13 +1,10 @@
 import { Helper } from "./Helper";
-import { EntityRegistryEntry } from "./types/homeassistant/data/entity_registry";
 import { DeviceRegistryEntry } from "./types/homeassistant/data/device_registry";
 import { generic } from "./types/strategy/generic";
 import { ActionConfig, LovelaceCardConfig } from "./types/homeassistant/data/lovelace";
 import {
     DEVICE_CLASSES,
     AGGREGATE_DOMAINS,
-    LIGHT_DOMAIN,
-    GROUP_DOMAINS,
     UNDISCLOSED,
     AREA_CARDS_DOMAINS,
     TRANSLATION_NOT_FOUND,
@@ -44,7 +41,7 @@ const CATEGORY_FILTERED_DOMAINS = new Set(['sensor', 'binary_sensor']);
  * Whether an entity may be counted in an aggregate (chip value, popup, room
  * template). Exact mirror of `is_aggregatable_entry` (backend): a `sensor` or
  * `binary_sensor` categorised `config` or `diagnostic` is not a measurement
- * (e.g. Linus Brain's diagnostic illuminance threshold) and is left out,
+ * (e.g. an illuminance threshold setting) and is left out,
  * except device_class `battery`. Every other domain is unaffected.
  *
  * @param entity - Registry entity (entity_id and entity_category are read)
@@ -96,31 +93,6 @@ export const slugify = memoize(function slugify(text: string | null, separator =
         .replace(/-/g, "_");
     return slug === "" ? "unknown" : slug;
 }, { name: 'slugify', maxSize: 200 });
-
-/**
- * Get the slug for a magic area device.
- * @param {generic.MagicAreaRegistryEntry} device - The magic area device.
- * @returns {string} - The slug for the device.
- */
-export const getMagicAreaSlug = memoize(function getMagicAreaSlug(device: generic.MagicAreaRegistryEntry): string {
-    return slugify(device.name ?? "").replace('-', '_');
-}, { name: 'getMagicAreaSlug', maxSize: 100 });
-
-/**
- * Get a magic area entity.
- * @param {string} magic_device_id - The magic device ID.
- * @param {string} domain - The domain.
- * @param {string} [device_class] - The device class.
- * @returns {EntityRegistryEntry | undefined} - The magic area entity.
- */
-export const getMAEntity = memoize(function getMAEntity(magic_device_id: string, domain: string, device_class?: string): EntityRegistryEntry | undefined {
-    const magicAreaDevice = Helper.magicAreasDevices[magic_device_id];
-
-    if (domain === LIGHT_DOMAIN) return magicAreaDevice?.entities?.[''] ?? magicAreaDevice?.entities?.['all_lights']
-    if (GROUP_DOMAINS.includes(domain)) return magicAreaDevice?.entities?.[`${domain}_group${device_class ? `_${device_class}` : ''}` as 'cover_group']
-    if (device_class && [...DEVICE_CLASSES.binary_sensor, ...DEVICE_CLASSES.sensor].includes(device_class)) return magicAreaDevice?.entities?.[`aggregate_${device_class}` as 'aggregate_motion']
-    return magicAreaDevice?.entities?.[domain] ?? undefined
-}, { name: 'getMAEntity', maxSize: 300 }) as (magic_device_id: string, domain: string, device_class?: string) => EntityRegistryEntry | undefined;
 
 /**
  * Get the state content for an entity.
@@ -218,11 +190,11 @@ export function groupEntitiesByDomain(entity_ids: string[]): Record<string, stri
 function shouldCreateItem(params: {
     domain: string;
     device_class?: string;
-    magic_device_id: string;
+    scope_id: string;
     area_slugs: string[];
     domains: string[];
 }): boolean {
-    const { domain, device_class, magic_device_id, area_slugs, domains } = params;
+    const { domain, device_class, scope_id, area_slugs, domains } = params;
 
     // Check excluded domains
     if (Helper.hearth_config?.excluded_domains?.includes(domain)) {
@@ -246,7 +218,7 @@ function shouldCreateItem(params: {
     }
 
     // For area-specific items, check area entities
-    if (magic_device_id !== "global" && area_slugs.length > 0) {
+    if (scope_id !== "global" && area_slugs.length > 0) {
         const hasAreaEntities = area_slugs.some(slug => {
             const area = Helper.areas[slug];
             if (!area) return false;
@@ -262,10 +234,6 @@ function shouldCreateItem(params: {
     return true;
 }
 
-/**
- * Resolve Magic Areas entity for domain/device_class if available.
- *
- * @param magic_device_id - The magic device ID
 /**
  * Create a single chip or card for a domain/device_class.
  * Handles dynamic import, fallback creation, and error handling.
@@ -344,7 +312,7 @@ async function createItemsFromList(
         const { domain, device_class } = parseDomainTag(itemType);
 
         // Validate if item should be created (eliminates duplicate code)
-        if (!shouldCreateItem({ domain, device_class, magic_device_id: area_slug_or_global, area_slugs, domains })) {
+        if (!shouldCreateItem({ domain, device_class, scope_id: area_slug_or_global, area_slugs, domains })) {
             continue;
         }
 
@@ -872,35 +840,6 @@ export const getGlobalEntitiesExceptUndisclosed = memoize(function getGlobalEnti
 }, { name: 'getGlobalEntitiesExceptUndisclosed', maxSize: 200 }) as (domain: string, device_class?: string | null) => string[];
 
 /**
- * Add light groups to entities.
- * @param {generic.StrategyArea} area - The area.
- * @param {generic.StrategyEntity[]} entities - The entities.
- * @returns {generic.StrategyEntity[]} - The entities with light groups added.
- */
-export function addLightGroupsToEntities(area: generic.StrategyArea, entities: generic.StrategyEntity[]) {
-    const LIGHT_GROUPS = ["overhead_lights", "accent_lights", "task_lights", "sleep_lights"];
-    const lightGroups = LIGHT_GROUPS
-        .map(type => getMAEntity(area.slug, type))
-        .filter(Boolean);
-
-    for (const lightGroup of lightGroups) {
-        if (!lightGroup) continue;
-        const lightGroupState = Helper.getEntityState(lightGroup.entity_id);
-        if (lightGroupState.attributes.entity_id?.length) {
-            entities.unshift(lightGroup as generic.StrategyEntity);
-            lightGroupState.attributes.entity_id.forEach((entity_id: string) => {
-                const index = entities.findIndex(entity => entity.entity_id === entity_id);
-                if (index !== -1) {
-                    entities.splice(index, 1);
-                }
-            });
-        }
-    }
-
-    return entities;
-}
-
-/**
  * Process floors and areas to generate view sections.
  * @param {string} domain - The domain of the entities.
  * @param {string} [device_class] - The device class of the entities.
@@ -929,11 +868,10 @@ export async function processFloorsAndAreas(
 
         for (const area of floor.areas_slug.map(area_slug => Helper.areas[area_slug])) {
             if (!area) continue;
-            let entities = Helper.getAreaEntities(area, domain, device_class);
+            const entities = Helper.getAreaEntities(area, domain, device_class);
 
             if (entities.length === 0) continue;
 
-            if (domain === "light") entities = addLightGroupsToEntities(area, entities);
 
             const entityCards = await processEntities(entities);
 
@@ -1110,7 +1048,7 @@ export async function processEntitiesForAreaOrFloorView({
 
             try {
                 const domainOptions = Helper.strategyOptions.domains?.[domainTag] ?? {};
-                let entities = Helper.getAreaEntities(area, domain, deviceClassParam) ?? [];
+                const entities = Helper.getAreaEntities(area, domain, deviceClassParam) ?? [];
                 if (entities.length) {
                     if (!domainCardsMap[domain]) {
                         domainCardsMap[domain] = [];
@@ -1169,7 +1107,6 @@ export async function processEntitiesForAreaOrFloorView({
 
                     const titleCard = new ControllerCard(titleCardOptions, domain, area.slug).createCard();
 
-                    if (domain === "light") entities = addLightGroupsToEntities(area, entities);
 
                     let entityCards: any[] = [];
                     if (domain === "sensor") {

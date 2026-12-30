@@ -59,15 +59,14 @@ export interface AggregateChipOptions extends chips.ChipOptions {
  * Supports device_class for binary_sensor, sensor, and cover domains.
  * 
  * **Features**:
- * - Automatic group entity detection (Dashboard native / Magic Areas, passed to popup as groupEntity)
+ * - Finds the area's Hearth group entity and passes it to the popup as groupEntity
  * - Scope-aware (adapts behavior for global/floor/area)
- * - EntityResolver integration (consistent entity resolution)
  * - Centralized color management (uses colorMapping from variables.ts)
  * - Home Assistant translations (reuses HA's native translations)
  * - Device class support (for binary_sensor, sensor, cover)
  * 
  * **Behavior**:
- * - tap_action: Always opens AggregatePopup (with Linus Brain/Magic Areas entity if available)
+ * - tap_action: Always opens AggregatePopup
  * - hold_action: Navigates to domain/device_class view
  */
 class AggregateChip extends AbstractChip {
@@ -385,9 +384,8 @@ class AggregateChip extends AbstractChip {
   }
 
   /**
-   * Get the area's group entity for this chip's domain, if one exists —
-   * Hearth native, or Magic Areas as fallback where Dashboard has
-   * no equivalent (climate). Passed to the popup so it can show a quick
+   * Get the area's Hearth group entity for this chip's domain, if one
+   * exists. Passed to the popup so it can show a quick
    * group-control tile (see AggregatePopup.buildGroupControlSection).
    *
    * @param options - Chip options
@@ -417,34 +415,15 @@ class AggregateChip extends AbstractChip {
         return lightResolution.entity_id;
       }
 
-      case "climate": {
-        // Secondary fallback only — getAggregateSensorId already tries the
-        // native dedicated group (climate.py) first, at every scope. This
-        // only matters if that entity happens to be unavailable, in which
-        // case Magic Areas' climate_group is still worth falling back to
-        // for this area-scope quick-control tile.
-        const climateResolution = resolver.resolveClimateGroup(options.area_slug);
-        return climateResolution.entity_id;
-      }
-
       case "switch":
       case "fan":
       case "cover":
-      case "siren": {
+      case "siren":
+      case "climate":
+      case "media_player": {
         const slug = AggregateChip.DEDICATED_GROUP_DOMAINS[options.domain];
         const resolution = resolver.resolveGroupEntity(options.domain, slug, options.area_slug);
         return resolution.entity_id;
-      }
-
-      case "media_player": {
-        // Secondary fallback only, same reasoning as climate above —
-        // getAggregateSensorId already tries the native dedicated group
-        // (media_player.py) first, at every scope. Magic Areas does have a
-        // real media_player_group entity to fall back to here (unlike
-        // media_player_control, a boolean switch that can't serve as this
-        // tile's target).
-        const mediaPlayerResolution = resolver.resolveMediaPlayerGroup(options.area_slug);
-        return mediaPlayerResolution.entity_id;
       }
 
       default:

@@ -8,12 +8,8 @@ import { AbstractChip } from "./AbstractChip";
 /**
  * Activity Detection Chip class.
  *
- * Used to create a chip to indicate activity detection state. Shows Linus
- * Brain's activity/context entity when available (richer: movement/
- * inactive/empty/sleep/... with its own icon per state), falling back to
- * the native presence entity (binary_sensor.hearth_
- * presence_detection_area_X — just on/off, but a real dynamic signal) when
- * Brain isn't installed, and only a static icon if neither exists.
+ * Shows the area's presence group (binary_sensor.hearth_presence_detection_area_X),
+ * or a static icon when the area has none.
  */
 class ActivityDetectionChip extends AbstractChip {
 
@@ -21,29 +17,6 @@ class ActivityDetectionChip extends AbstractChip {
 
     const resolver = Helper.entityResolver;
 
-    // Check for Linus Brain activity/context entity. Previously this
-    // derived "is Brain installed" from resolvePresenceSensor()'s source —
-    // that stopped working once presence detection moved to a Dashboard-
-    // native entity (resolvePresenceSensor no longer ever returns
-    // "linus_brain"). Check resolveAreaState's own source directly instead,
-    // since that's the entity actually being displayed below and it's still
-    // Brain-only.
-    const areaStateResolution = resolver.resolveAreaState(area_slug);
-    const areaStateEntity = areaStateResolution.entity_id;
-    const isLinusBrain = areaStateResolution.source === "linus_brain";
-
-    // Linus Brain configuration - Use activity entity chip directly
-    if (isLinusBrain && areaStateEntity) {
-      return {
-        type: "entity",
-        entity: areaStateEntity,
-        content_info: "none",
-        tap_action: new ActivityDetectionPopup(area_slug).getPopup(),
-      };
-    }
-
-    // No Brain — fall back to the native presence entity, if this area has
-    // one, rather than a static icon that never reflects anything.
     const presenceSensorEntity = resolver.resolvePresenceSensor(area_slug).entity_id;
     if (presenceSensorEntity) {
       return {
@@ -54,7 +27,7 @@ class ActivityDetectionChip extends AbstractChip {
       };
     }
 
-    // Neither Brain nor a presence entity for this area — static icon.
+    // No presence group for this area: static icon.
     return {
       type: "template",
       icon: "mdi:home-search",

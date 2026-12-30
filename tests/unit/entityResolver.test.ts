@@ -1,15 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Mock Helper before importing EntityResolver
-const mockMagicAreasDevices: Record<string, any> = {};
-const mockDevices: Record<string, any> = {};
 // slug -> area_id, mirroring Helper's #slugToAreaIdMap reverse index.
 const mockAreaIdBySlug: Record<string, string> = {};
 
 vi.mock('../../src/Helper', () => ({
   Helper: {
-    magicAreasDevices: mockMagicAreasDevices,
-    devices: mockDevices,
     getAreaIdBySlug: (slug: string) => mockAreaIdBySlug[slug],
   },
 }));
@@ -22,8 +18,6 @@ describe('EntityResolver', () => {
 
   beforeEach(async () => {
     // Clear mocks
-    Object.keys(mockMagicAreasDevices).forEach(k => delete mockMagicAreasDevices[k]);
-    Object.keys(mockDevices).forEach(k => delete mockDevices[k]);
     Object.keys(mockAreaIdBySlug).forEach(k => delete mockAreaIdBySlug[k]);
 
     // Re-import (dynamic import bypasses cached mock issues)
@@ -34,91 +28,6 @@ describe('EntityResolver', () => {
   function makeHass(states: Record<string, any> = {}) {
     return { states } as any;
   }
-
-  describe('detectMagicAreas', () => {
-    it('returns false when no MA devices exist', () => {
-      const resolver = new EntityResolver(makeHass({}));
-      expect(resolver.getDetectionStatus().hasMagicAreas).toBe(false);
-      expect(resolver.getDetectionStatus().mode).toBe('none');
-    });
-
-    it('returns true when an MA device has a non-unavailable area_state entity', () => {
-      mockMagicAreasDevices['salon'] = {
-        slug: 'salon',
-        entities: {
-          area_state: { entity_id: 'sensor.magic_areas_area_state_salon' },
-        },
-      };
-
-      const resolver = new EntityResolver(makeHass({
-        'sensor.magic_areas_area_state_salon': { state: 'occupied' },
-      }));
-
-      expect(resolver.getDetectionStatus().hasMagicAreas).toBe(true);
-    });
-
-    it('returns false when MA devices exist but all entities are unavailable', () => {
-      mockMagicAreasDevices['salon'] = {
-        slug: 'salon',
-        entities: {
-          area_state: { entity_id: 'sensor.magic_areas_area_state_salon' },
-        },
-      };
-
-      const resolver = new EntityResolver(makeHass({
-        'sensor.magic_areas_area_state_salon': { state: 'unavailable' },
-      }));
-
-      expect(resolver.getDetectionStatus().hasMagicAreas).toBe(false);
-    });
-
-    it('falls back to other MA entities when area_state is unavailable', () => {
-      mockMagicAreasDevices['salon'] = {
-        slug: 'salon',
-        entities: {
-          area_state: { entity_id: 'sensor.magic_areas_area_state_salon' },
-          all_lights: { entity_id: 'light.magic_areas_all_lights_salon' },
-        },
-      };
-
-      const resolver = new EntityResolver(makeHass({
-        'sensor.magic_areas_area_state_salon': { state: 'unavailable' },
-        'light.magic_areas_all_lights_salon': { state: 'on' },
-      }));
-
-      expect(resolver.getDetectionStatus().hasMagicAreas).toBe(true);
-    });
-  });
-
-  describe('resolveMagicAreasEntity', () => {
-    it('returns the MA entity when available', () => {
-      mockMagicAreasDevices['salon'] = {
-        slug: 'salon',
-        entities: {
-          climate_group: { entity_id: 'climate.magic_areas_climate_salon' },
-        },
-      };
-
-      const resolver = new EntityResolver(makeHass({}));
-      const result = resolver.resolveMagicAreasEntity('salon', 'climate_group');
-
-      expect(result.entity_id).toBe('climate.magic_areas_climate_salon');
-      expect(result.source).toBe('magic_areas');
-    });
-
-    it('returns null when MA entity not found', () => {
-      mockMagicAreasDevices['salon'] = {
-        slug: 'salon',
-        entities: {},
-      };
-
-      const resolver = new EntityResolver(makeHass({}));
-      const result = resolver.resolveMagicAreasEntity('salon', 'climate_group');
-
-      expect(result.entity_id).toBeNull();
-      expect(result.source).toBe('native');
-    });
-  });
 
   describe('native entities are named after area_id, not the name-derived slug', () => {
     // Regression: Danish "Køkken" has area_id "kokken", but slugify(name) keeps
@@ -162,46 +71,6 @@ describe('EntityResolver', () => {
       const result = resolver.resolveGroupEntity('binary_sensor', 'motion', 'køkken');
       expect(result.entity_id).toBe('binary_sensor.hearth_motion_area_kokken');
       expect(result.source).toBe('native');
-    });
-  });
-
-  describe('resolveClimateControlSwitch', () => {
-    it('returns MA climate_control entity when MA is available', () => {
-      mockMagicAreasDevices['salon'] = {
-        slug: 'salon',
-        entities: {
-          area_state: { entity_id: 'sensor.magic_areas_area_state_salon' },
-          climate_control: { entity_id: 'switch.magic_areas_climate_control_salon' },
-        },
-      };
-
-      const resolver = new EntityResolver(makeHass({
-        'sensor.magic_areas_area_state_salon': { state: 'occupied' },
-      }));
-
-      const result = resolver.resolveClimateControlSwitch('salon');
-      expect(result.entity_id).toBe('switch.magic_areas_climate_control_salon');
-      expect(result.source).toBe('magic_areas');
-    });
-  });
-
-  describe('resolveMediaPlayerControlSwitch', () => {
-    it('returns MA media_player_control entity when MA is available', () => {
-      mockMagicAreasDevices['salon'] = {
-        slug: 'salon',
-        entities: {
-          area_state: { entity_id: 'sensor.magic_areas_area_state_salon' },
-          media_player_control: { entity_id: 'switch.magic_areas_media_player_control_salon' },
-        },
-      };
-
-      const resolver = new EntityResolver(makeHass({
-        'sensor.magic_areas_area_state_salon': { state: 'occupied' },
-      }));
-
-      const result = resolver.resolveMediaPlayerControlSwitch('salon');
-      expect(result.entity_id).toBe('switch.magic_areas_media_player_control_salon');
-      expect(result.source).toBe('magic_areas');
     });
   });
 
@@ -276,49 +145,6 @@ describe('EntityResolver', () => {
       expect(resolver.resolveAllLights(SLUG).entity_id).toBeNull();
     });
 
-    it('keeps the Magic Areas all_lights fallback indexed by the name slug', () => {
-      // Helper.magicAreasDevices is keyed by a slug derived from the Magic
-      // Areas *device name* (getMagicAreaSlug), never by area_id — the
-      // area_id translation must not leak into this lookup.
-      mockMagicAreasDevices[SLUG] = {
-        slug: SLUG,
-        entities: {
-          area_state: { entity_id: `sensor.magic_areas_area_state_${SLUG}` },
-          all_lights: { entity_id: `light.magic_areas_all_lights_${SLUG}` },
-        },
-      };
-
-      const resolver = new EntityResolver(makeHass({
-        [`sensor.magic_areas_area_state_${SLUG}`]: { state: 'occupied' },
-      }));
-
-      // No native entity in hass.states → falls through to Magic Areas.
-      const result = resolver.resolveAllLights(SLUG);
-
-      expect(result.entity_id).toBe(`light.magic_areas_all_lights_${SLUG}`);
-      expect(result.source).toBe('magic_areas');
-    });
-
-    it('still reaches the Magic Areas fallback when the slug maps to no area_id', () => {
-      delete mockAreaIdBySlug[SLUG];
-      mockMagicAreasDevices[SLUG] = {
-        slug: SLUG,
-        entities: {
-          area_state: { entity_id: `sensor.magic_areas_area_state_${SLUG}` },
-          all_lights: { entity_id: `light.magic_areas_all_lights_${SLUG}` },
-        },
-      };
-
-      const resolver = new EntityResolver(makeHass({
-        [`sensor.magic_areas_area_state_${SLUG}`]: { state: 'occupied' },
-      }));
-
-      const result = resolver.resolveAllLights(SLUG);
-
-      expect(result.entity_id).toBe(`light.magic_areas_all_lights_${SLUG}`);
-      expect(result.source).toBe('magic_areas');
-    });
-
     it('leaves floor-scope resolution on the raw floor_id', () => {
       const resolver = new EntityResolver(makeHass({
         'light.hearth_all_lights_floor_rez_de_chaussee': { state: 'on' },
@@ -332,36 +158,4 @@ describe('EntityResolver', () => {
     });
   });
 
-  describe('detection modes', () => {
-    it('detects hybrid mode when both LB and MA are present', () => {
-      mockMagicAreasDevices['salon'] = {
-        slug: 'salon',
-        entities: {
-          area_state: { entity_id: 'sensor.magic_areas_area_state_salon' },
-        },
-      };
-      mockDevices['lb_device'] = {
-        manufacturer: 'Linus Brain',
-        model: 'Area Intelligence',
-      };
-
-      const resolver = new EntityResolver(makeHass({
-        'sensor.magic_areas_area_state_salon': { state: 'occupied' },
-        'sensor.linus_brain_monitored_areas': { state: '5' },
-      }));
-
-      const status = resolver.getDetectionStatus();
-      expect(status.hasLinusBrain).toBe(true);
-      expect(status.hasMagicAreas).toBe(true);
-      expect(status.mode).toBe('hybrid');
-    });
-
-    it('detects none mode when neither LB nor MA are present', () => {
-      const resolver = new EntityResolver(makeHass({}));
-      const status = resolver.getDetectionStatus();
-      expect(status.hasLinusBrain).toBe(false);
-      expect(status.hasMagicAreas).toBe(false);
-      expect(status.mode).toBe('none');
-    });
-  });
 });

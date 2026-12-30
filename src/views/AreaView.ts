@@ -69,10 +69,7 @@ class AreaView {
 
     const chips: LovelaceChipConfig[] = [];
 
-    // FIRST: Activity Detection chip (ALWAYS show, with or without Linus
-    // Brain — its own popup is augmented with a Controls section when Brain
-    // is available instead of a second, separate "Linus Brain" chip/popup
-    // duplicating most of the same activity/presence/duration/stats ground)
+    // First: the activity detection chip, shown for every area
     try {
       const activityDetectionChip = await ChipFactory.createChip("ActivityDetectionChip", { area_slug: this.area.slug });
       if (activityDetectionChip) {

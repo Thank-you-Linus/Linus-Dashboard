@@ -52,7 +52,6 @@ export class RegistryManager {
   private static hassStates: HassEntities;
   private static hearthConfig: HearthConfig;
   private static strategyOptions: generic.StrategyConfig;
-  private static entityResolver: any;
   private static initialized = false;
 
   /**
@@ -70,10 +69,6 @@ export class RegistryManager {
     await this.#initializeDevices(info);
     await this.#initializeAreas(info);
     await this.#initializeFloors(info);
-
-    // Initialize EntityResolver
-    const { EntityResolver } = await import("../utils/entityResolver");
-    this.entityResolver = new EntityResolver(info.hass as any);
 
     this.initialized = true;
   }
@@ -279,13 +274,6 @@ export class RegistryManager {
    */
   static getStrategyOptions(): generic.StrategyConfig {
     return this.strategyOptions;
-  }
-
-  /**
-   * Get entity resolver
-   */
-  static getEntityResolver(): any {
-    return this.entityResolver;
   }
 
   /**

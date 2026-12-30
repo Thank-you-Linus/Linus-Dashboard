@@ -41,7 +41,6 @@ vi.mock('../../src/Helper', () => ({
     isDeviceExcluded: (id: string | undefined) => !!id && state.excludedDevices.has(id),
     getExposedViewIds: () => state.exposedViews,
     entityResolver: undefined,
-    magicAreasDevices: {},
     getEntityState: () => ({ state: '0' }),
     localize: (key: string) => key,
     logError: vi.fn(),

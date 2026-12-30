@@ -29,8 +29,8 @@ class ConditionalChip extends AbstractChip {
   /**
    * Class Constructor.
    *
-   * @param {MagicAreaRegistryEntry} device The chip device.
-   * @param {ConditionalChipOptions} options The chip options.
+   * @param conditions The conditions under which the chip shows.
+   * @param chip The chip to show.
    */
   constructor(conditions: ConditionalChipConfig["conditions"], chip: LovelaceChipConfig) {
     super();

@@ -4,7 +4,7 @@ import merge from "lodash.merge";
 import { configurationDefaults } from "./configurationDefaults";
 import { generic } from "./types/strategy/generic";
 import { DEVICE_CLASSES, DOMAIN_ACTIVE_STATES, MAGIC_AREAS_NAME, OWN_AGGREGATE_PLATFORMS, UNDISCLOSED, colorMapping, ALL_HOME_ASSISTANT_DOMAINS, STANDARD_DOMAIN_ICONS, TRANSLATION_NOT_FOUND } from "./variables";
-import { getEntityDomain, getGlobalEntitiesExceptUndisclosed, getMAEntity, isAggregatableEntity, getMagicAreaSlug, groupEntitiesByDomain, slugify } from "./utils";
+import { getEntityDomain, getGlobalEntitiesExceptUndisclosed, isAggregatableEntity, groupEntitiesByDomain, slugify } from "./utils";
 import { createDomainTag } from "./utils/domainTagHelper";
 import {
   fallbackMode,
@@ -21,7 +21,6 @@ import { PerformanceProfiler } from "./utils/performanceProfiler";
 
 const DEVICE_CLASS_DOMAINS = new Set(Object.keys(DEVICE_CLASSES));
 
-import MagicAreaRegistryEntry = generic.MagicAreaRegistryEntry;
 import StrategyDevice = generic.StrategyDevice;
 import StrategyEntity = generic.StrategyEntity;
 import StrategyFloor = generic.StrategyFloor;
@@ -162,15 +161,7 @@ class Helper {
   static #strategyOptions: generic.StrategyConfig;
 
   /**
-   * The Magic Areas devices mapped by area slug.
-   *
-   * @type {Record<string, MagicAreaRegistryEntry>}
-   * @private
-   */
-  static #magicAreasDevices: Record<string, MagicAreaRegistryEntry> = {};
-
-  /**
-   * The entity resolver for Linus Brain / Magic Areas hybrid support.
+   * Finds Hearth's own group entities for an area or a floor.
    *
    * @type {EntityResolver}
    * @private
@@ -261,17 +252,7 @@ class Helper {
   }
 
   /**
-   * Get the Magic Areas devices.
-   *
-   * @returns {Record<string, MagicAreaRegistryEntry>}
-   * @static
-   */
-  static get magicAreasDevices(): Record<string, MagicAreaRegistryEntry> {
-    return this.#magicAreasDevices;
-  }
-
-  /**
-   * Get the entity resolver instance for Linus Brain / Magic Areas hybrid support.
+   * Get the resolver for Hearth's own group entities.
    *
    * @returns {EntityResolver} The entity resolver.
    * @static
@@ -853,12 +834,6 @@ class Helper {
         if (excludedIntegrations.has(entity.platform)) return acc;
       }
 
-      // // Leave out Linus Brain's entities (control entities, not real ones to display)
-      // // Every entity whose name contains "linus_brain" is a control entity
-      // if (entity.entity_id.includes('linus_brain')) {
-      //   return acc;
-      // }
-
       const domain = getEntityDomain(entity.entity_id);
       if (!domain) return acc;
 
@@ -889,8 +864,8 @@ class Helper {
 
       acc[entity.entity_id] = enrichedEntity;
 
-      // Exclude Magic Areas/Linus Brain's own aggregate entities (as before)
-      // and now also Hearth's own group entities — the same
+      // Exclude group entities (OWN_AGGREGATE_PLATFORMS): Hearth's own
+      // and those of Magic Areas or Linus Brain — the same
       // self-inclusion risk documented in entity_group.py's CRITICAL
       // PATTERN comment applies here too, now that area-scoped group
       // devices are actually placed in their real HA area (see
@@ -944,25 +919,13 @@ class Helper {
 
       acc[device.id] = enrichedDevice;
 
+      // Magic Areas' virtual room devices are not devices of the room.
       if (device.manufacturer !== MAGIC_AREAS_NAME) {
         const areaId = device.area_id ?? UNDISCLOSED;
         if (!devicesByAreaId.has(areaId)) {
           devicesByAreaId.set(areaId, []);
         }
         devicesByAreaId.get(areaId)!.push(enrichedDevice);
-      }
-
-      if (device.manufacturer === MAGIC_AREAS_NAME) {
-        const magicAreaSlug = getMagicAreaSlug(device as MagicAreaRegistryEntry);
-        this.#magicAreasDevices[magicAreaSlug] = {
-          ...device,
-          area_name: device.name!,
-          slug: magicAreaSlug,
-          entities: entitiesInDevice.reduce((entities: Record<string, StrategyEntity>, entity) => {
-            entities[entity.translation_key!] = entity;
-            return entities;
-          }, {} as Record<string, StrategyEntity>)
-        };
       }
 
       return acc;
@@ -1308,13 +1271,9 @@ class Helper {
     const areaSlugs = Array.isArray(area_slug) ? area_slug : [area_slug];
 
     for (const slug of areaSlugs) {
-      const magic_entity = getMAEntity(slug, "sensor", device_class);
-
       let entities: string[] | undefined;
 
-      if (magic_entity) {
-        entities = [magic_entity.entity_id];
-      } else if (slug === "global") {
+      if (slug === "global") {
         // Global mode: every entity except undisclosed ones
         entities = getGlobalEntitiesExceptUndisclosed('sensor', device_class);
       } else {
@@ -1764,15 +1723,9 @@ class Helper {
         }
         // Handle device_class with a specific value
         else if (device_class) {
-          // For binary_sensor, sensor, and cover, do NOT use Magic Areas aggregate entities
-          const useMagicArea = domain !== "binary_sensor" && domain !== "sensor" && domain !== "cover";
-          const magic_entity = useMagicArea ? getMAEntity(slug, domain, device_class) : null;
-
           let entities: string[] | undefined;
 
-          if (magic_entity) {
-            entities = [magic_entity.entity_id];
-          } else if (slug === "global") {
+          if (slug === "global") {
             // Global mode: every entity except undisclosed ones
             entities = getGlobalEntitiesExceptUndisclosed(domain, device_class);
           } else {
@@ -1809,12 +1762,9 @@ class Helper {
           // Then, retrieve entities WITH device_class
           if (domainTags.length > 0) {
             for (const domainTag of domainTags) {
-              const magic_entity = getMAEntity(slug, domain, domainTag.split(":")[1]);
-              const entities = magic_entity
-                ? [magic_entity.entity_id]
-                : slug === "global"
-                  ? getGlobalEntitiesExceptUndisclosed(domain, domainTag.split(":")[1])
-                  : this.#areas[slug]?.domains?.[domainTag];
+              const entities = slug === "global"
+                ? getGlobalEntitiesExceptUndisclosed(domain, domainTag.split(":")[1])
+                : this.#areas[slug]?.domains?.[domainTag];
               if (entities) results.push(...entities.map(transformer));
             }
           }

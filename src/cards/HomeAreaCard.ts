@@ -1,7 +1,6 @@
 import { cards } from "../types/strategy/cards";
 import { TemplateCardConfig } from "../types/lovelace-mushroom/cards/template-card-config";
 import { Helper } from "../Helper";
-import { ControlChip } from "../chips/ControlChip";
 import { AggregateChip, AggregateChipOptions } from "../chips/AggregateChip";
 import { ActivityDetectionChip } from "../chips/ActivityDetectionChip";
 import { generic } from "../types/strategy/generic";
@@ -44,7 +43,7 @@ class HomeAreaCard {
 
   getDefaultConfig(): TemplateCardConfig {
 
-    // Dashboard-native all_lights group entity, Magic Areas as fallback
+    // The room's all-lights group
     const resolver = Helper.entityResolver;
     const allLightsResolution = resolver.resolveAllLights(this.area.slug);
     const all_lights_entity = allLightsResolution.entity_id;
@@ -113,10 +112,6 @@ class HomeAreaCard {
 
   getMainCard(): any {
 
-    // Linus Brain, falls back to Magic Areas — no Dashboard-native equivalent
-    const resolver = Helper.entityResolver;
-    const areaStateResolution = resolver.resolveAreaState(this.area.slug);
-    const area_state_entity = areaStateResolution.entity_id;
     const icon = this.area.icon || "mdi:home-outline";
 
     // Badge: Always show sensor icons based on active sensors (consistent behavior)
@@ -167,7 +162,7 @@ class HomeAreaCard {
       primary: getAreaName(this.area),
       secondary: secondarySensors,
       icon: icon,
-      icon_color: this.getIconColorTemplate(area_state_entity),
+      icon_color: this.getIconColorTemplate(),
       fill_container: true,
       layout: "horizontal",
       badge_icon,
@@ -178,14 +173,6 @@ class HomeAreaCard {
   }
 
   getChipsCard(): any {
-
-    const resolver = Helper.entityResolver;
-    // light_control_entity: Linus Brain, falls back to Magic Areas
-    const lightControlResolution = resolver.resolveLightControlSwitch(this.area.slug);
-    const light_control_entity = lightControlResolution.entity_id;
-    // all_lights_entity: Dashboard-native group entity, Magic Areas as fallback
-    const allLightsResolution = resolver.resolveAllLights(this.area.slug);
-    const all_lights_entity = allLightsResolution.entity_id;
 
     const { health } = this.area.domains ?? {};
 
@@ -208,12 +195,7 @@ class HomeAreaCard {
         this.buildConditionalDomainChip(cover, { domain: "cover", area_slug: this.area.slug, show_content: false }),
         this.buildConditionalDomainChip(climate, { domain: "climate", area_slug: this.area.slug, show_content: false }),
         this.buildConditionalDomainChip(fan, { domain: "fan", area_slug: this.area.slug, show_content: false }),
-        light?.length && new AggregateChip({ domain: "light", area_slug: this.area.slug, show_content: false }).getChip(),
-        // Light control switch - supports Linus Brain
-        all_lights_entity && light_control_entity && new ConditionalChip(
-          [{ entity: all_lights_entity, state_not: UNAVAILABLE }],
-          new ControlChip("light", light_control_entity).getChip()
-        ).getChip()
+        light?.length && new AggregateChip({ domain: "light", area_slug: this.area.slug, show_content: false }).getChip()
       ].filter(Boolean),
       card_mod: { style: this.getChipsCardModStyle() }
     };
@@ -261,8 +243,8 @@ class HomeAreaCard {
     };
   }
 
-  getIconColorTemplate(area_state_entity_id?: string | null): string {
-    // Fallback: use sun position (indigo when dark/night, amber when bright/day)
+  getIconColorTemplate(): string {
+    // Sun position: indigo when it is dark, amber during the day
     return `
       {{ "indigo" if is_state("sun.sun", "below_horizon") else "amber" }}
     `;
@@ -356,17 +338,7 @@ class HomeAreaCard {
    * @return {cards.AbstractCardConfig} A card object.
    */
   getCard(): cards.AbstractCardConfig {
-    const defaultConfig = this.area.slug === UNDISCLOSED ? this.getUndisclosedAreaConfig(this.area) : this.getDefaultConfig();
-
-    // Use EntityResolver to get area state entity (Linus Brain only)
-    const resolver = Helper.entityResolver;
-    const areaStateResolution = resolver.resolveAreaState(this.area.slug);
-    const areaStateEntity = areaStateResolution.entity_id;
-
-    return {
-      ...defaultConfig,
-      entity: areaStateEntity,
-    };
+    return this.area.slug === UNDISCLOSED ? this.getUndisclosedAreaConfig(this.area) : this.getDefaultConfig();
   }
 }
 

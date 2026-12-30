@@ -1,5 +1,5 @@
 # Fake house for Hearth testing
-# Covers all domains that Magic Areas and Hearth use
+# Covers all domains that Hearth uses
 
 # ─────────────────────────────────────────────
 # BACKING ENTITIES (input_boolean / input_number / input_select)

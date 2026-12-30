@@ -24,7 +24,7 @@ export interface PopupConfig {
   activeStates: string[];
   /** Translation key for domain */
   translationKey: string;
-  /** Area's group entity if available (Dashboard native or Magic Areas) */
+  /** The area's Hearth group entity, if one exists */
   groupEntity: string | null;
   /**
    * The dedicated group entity backing this chip's own scope, not just
@@ -132,11 +132,8 @@ export class PopupFactory {
       activeStates: config.activeStates,
       translationKey: config.translationKey,
       groupEntity: null,
-      // No Magic Areas media_player *group* equivalent (groupEntity stays
-      // null, see AggregateChip's getGroupEntity), but media_player.py now
-      // provides a real dedicated group — this was missing entirely here,
-      // so the group control tile never showed and Play All/Pause All
-      // always targeted the raw entity list even when the group existed.
+      // Hearth's media_player group, so the group tile and Play All/Pause
+      // All act on the group rather than the raw entity list.
       dedicatedGroupEntity: config.dedicatedGroupEntity,
       features: config.features,
       device_class: config.device_class,

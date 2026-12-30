@@ -62,13 +62,6 @@ class AggregateSection {
 
     const cards: LovelaceCardConfig[] = [];
 
-    // No global aggregate entity available without Magic Areas
-    const globalEntityId = false;
-
-    if (globalEntityId) {
-      // This block is intentionally unreachable now (Magic Areas removed).
-      // Kept as a placeholder for potential future global aggregate support.
-    }
 
 
 
@@ -98,7 +91,7 @@ class AggregateSection {
         if (Helper.strategyOptions.areas[area?.slug]?.hidden) continue
 
         if (area.slug !== UNDISCLOSED) {
-          // Get entities for this area/domain combination (no Magic Areas needed)
+          // Entities for this area and domain
           const deviceClassArray: (string | undefined)[] = deviceClasses ? (Array.isArray(deviceClasses) ? deviceClasses : [deviceClasses]) : [undefined];
           const areaEntities = domains.flatMap(domain =>
             deviceClassArray.flatMap((device_class: string | undefined) =>

@@ -4,10 +4,10 @@ export const MAGIC_AREAS_NAME = "Magic Areas";
 export const HEARTH_DOMAIN = "hearth";
 
 /**
- * Platforms whose entities are our own aggregates/groups (Magic Areas,
- * Linus Brain, Hearth) rather than "real" member entities.
- * Single source of truth for the self-inclusion guard: such entities must
- * never be listed as individual members of an area, domain or device.
+ * Platforms whose entities are aggregates or groups rather than real member
+ * entities: Hearth's own, and those of Magic Areas and Linus Brain, which
+ * people may still have installed. Such entities are never listed or counted
+ * as members of an area, domain or device, so nothing is counted twice.
  */
 export const OWN_AGGREGATE_PLATFORMS: ReadonlySet<string> = new Set([
   MAGIC_AREAS_DOMAIN,

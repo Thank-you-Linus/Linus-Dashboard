@@ -129,31 +129,6 @@
       }
     },
     "text": {
-      "area_states": {
-        "name": "État de la zone",
-        "state": {
-          "presence_hold": "Maintien de présence",
-          "sleep": "Sommeil",
-          "extended": "Prolongé",
-          "occupied": "Occupé",
-          "clear": "Libre"
-        }
-      },
-      "area_state_popup": {
-        "name": "Capteurs utilisés pour la détection de présence :",
-        "state": {
-          "presence": "Présence",
-          "reload_area": "Recharger la pièce",
-          "area_configuration": "Configuration de la pièce :",
-          "floor": "Étage",
-          "clear_timeout": "Délai pièce vide",
-          "update_interval": "Intervalle de mise à jour",
-          "adjoining_areas": "Pièces adjacentes",
-          "not_set": "Non défini",
-          "presence_states": "Présence détectée pour les états :",
-          "features": "Fonctionnalités disponibles :"
-        }
-      },
       "greeting": {
         "name": "Salutation",
         "state": {
@@ -174,8 +149,6 @@
         "name": "Centre de contrôle",
         "state": {
           "welcome_message": "Voici ce que Hearth organise :",
-          "reload_magic_areas": "Recharger Magic Areas",
-          "reload_confirm": "Êtes-vous sûr de vouloir recharger Magic Areas ?",
           "reload_cache": "Recharger le cache",
           "dashboard_config": "Tableaux de bord",
           "areas": "pièces",
@@ -183,7 +156,6 @@
           "entities": "entités",
           "devices": "appareils",
           "logs": "Journaux",
-          "magic_areas": "Intégrations Magic Areas",
           "hearth": "Intégrations Hearth",
           "restart": "Redémarrer HA",
           "restart_confirm": "Êtes-vous sûr de vouloir redémarrer Home Assistant ?",
@@ -218,9 +190,7 @@
           "brightness": "Luminosité",
           "dark": "Sombre",
           "bright": "Lumineux",
-          "activity": "Activité",
           "presence": "Présence",
-          "duration": "Durée",
           "config": "Config",
           "history_title": "Dernières 24h",
           "history_subtitle": "Graphiques d'activité",
@@ -235,11 +205,7 @@
           "add_sensor_explanation": "Cliquez pour assigner des capteurs à cette pièce",
           "add_entity_button": "Ajouter une entité",
           "manage_area_entities": "Gérer les entités de cette pièce",
-          "auto_detection_criteria": "ℹ️ **Détection automatique**\n\nLes entités apparaissent ici si elles sont assignées à cette pièce ET :\n✅ Capteurs binaires avec `device_class` = motion, occupancy ou presence\n✅ Lecteurs multimédias (media_player)\n\n**Pour ajouter des capteurs :**\n1. Cliquez sur le bouton ci-dessous pour ouvrir les paramètres d'entités\n2. Assignez vos capteurs à cette pièce\n3. Configurez le `device_class` si nécessaire\n4. **Cliquez sur le badge de rafraîchissement (🔄) en haut** pour mettre à jour la liste",
-          "controls_title": "Contrôles",
-          "controls_subtitle": "Automatisation de la pièce",
-          "automatic_lighting": "Éclairage automatique",
-          "view_device_config": "Voir la configuration de l'appareil"
+          "auto_detection_criteria": "ℹ️ **Détection automatique**\n\nLes entités apparaissent ici si elles sont assignées à cette pièce ET :\n✅ Capteurs binaires avec `device_class` = motion, occupancy ou presence\n✅ Lecteurs multimédias (media_player)\n\n**Pour ajouter des capteurs :**\n1. Cliquez sur le bouton ci-dessous pour ouvrir les paramètres d'entités\n2. Assignez vos capteurs à cette pièce\n3. Configurez le `device_class` si nécessaire\n4. **Cliquez sur le badge de rafraîchissement (🔄) en haut** pour mettre à jour la liste"
         }
       },
       "lights_group_popup": {
@@ -444,23 +410,6 @@
       },
       "weather_popup": {
         "name": "Météo"
-      },
-      "light_settings_popup": {
-        "name": "Configurer l'éclairage adaptatif",
-        "state": {
-          "brightness_by_time": "Luminosité en fonction du moment de la journée",
-          "ambient_illuminance": "Luminosité ambiante (lx)",
-          "adaptive_zone": "Zone d'éclairage adaptatif",
-          "full_brightness_zone": "Zone d'éclairage à 100 %"
-        }
-      },
-      "scene_settings_popup": {
-        "name": "Configurer les scènes",
-        "state": {
-          "use_current_lighting": "Utiliser l'éclairage actuel",
-          "add_scene": "Ajouter une nouvelle scène",
-          "add_scene_hint": "Ouvre la page des scènes"
-        }
       },
       "no_dashboards_notice": {
         "name": "Aucun autre dashboard n'a été détecté : l'option des dashboards embarqués n'est donc pas disponible. Créez un autre dashboard Lovelace pour l'activer."

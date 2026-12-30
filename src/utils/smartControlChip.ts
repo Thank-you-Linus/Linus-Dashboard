@@ -37,8 +37,8 @@ const DOMAIN_COLORS: Record<string, string> = {
  * Features:
  * - Shows current state (count of active entities)
  * - Opens popup with two action buttons (turn on / turn off)
- * - Excludes Magic Areas and Linus Brain entities
- * - Only shows if entities exist in areas (no global Magic Areas entity)
+ * - Leaves out Linus Brain's entities, if it is installed
+ * - Only shows if entities exist in areas
  * 
  * @param config - Configuration for the smart control chip
  * @returns TemplateChipConfig or null if no entities found
@@ -52,7 +52,7 @@ export function createSmartControlChip(config: SmartControlChipConfig): Template
     area_slug: undefined, // Get all entities from all areas (excluding global/undisclosed)
   }).filter(id => id && typeof id === 'string' && id.includes('.')); // Filter out invalid entity IDs
 
-  // Exclude Linus Brain entities
+  // Leave out Linus Brain's control entities, if it is installed
   const entity_ids = all_entity_ids.filter(id => {
     const entity = Helper.entities[id];
     return entity && entity.platform !== LINUS_BRAIN_DOMAIN;

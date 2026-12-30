@@ -81,7 +81,7 @@ class AggregateView extends AbstractView {
       if (chipModule && typeof chipModule === 'function') {
         const chipOptions = {
           show_content: true,
-          magic_device_id: "global",
+          scope_id: "global",
           area_slug: "global",
           domain: this.#domain,
           device_class: this.#device_class,
@@ -155,7 +155,7 @@ class AggregateView extends AbstractView {
       domain: this.#domain,
       device_class: this.#device_class,
       scope: "global",
-      magic_device_id: "global",
+      scope_id: "global",
       area_slug: "global",
       show_content: true, // IMPORTANT: Display the value (average/sum)
     });

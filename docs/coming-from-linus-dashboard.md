@@ -17,8 +17,10 @@ Your options don't carry over, and the group entity IDs change.
   - a choice of levels (room, floor, house) for each kind of group entity;
   - your own copy of a bundled card, if you installed one through HACS, is used instead of loading a
     second copy.
-
-Linus Brain and Magic Areas still work with Hearth, as they did with Linus Dashboard.
+- **What Hearth removed:** support for Linus Brain and Magic Areas. Hearth no longer shows their room
+  state, activity, automatic lighting switches, light and scene settings, or their tiles in the
+  settings popup. Their group entities are still left out of Hearth's counts, so if you keep either
+  integration installed, nothing is counted twice.
 
 ## Move across
 

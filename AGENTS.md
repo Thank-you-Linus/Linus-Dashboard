@@ -20,8 +20,8 @@ non-trivial change.
 - No hardcoded user-facing text: add keys to `translations/en.json` (and to `fr.json` when you can).
 - Don't use a Home Assistant API newer than the minimum version in `hacs.json` without a guard.
 - Don't change the version in `package.json` or `manifest.json`: releases stamp it from the tag.
-- Linus Brain (`linus_brain`) and Magic Areas (`magic_areas`) are other integrations that Hearth reads
-  from. Keep their domains and entity names as they are.
+- Hearth has no Linus Brain or Magic Areas support. It only keeps their group entities out of its own
+  counts (`OWN_AGGREGATE_PLATFORMS` and the Magic Areas device filter), so nothing is counted twice.
 - Write code, comments, commit messages and docs in English. Commit subjects start with a type
   (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:`, `chore:`).
 - Never commit `.env`, a token, or the address of a Home Assistant instance.

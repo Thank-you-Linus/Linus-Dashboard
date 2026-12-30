@@ -129,31 +129,6 @@
       }
     },
     "text": {
-      "area_states": {
-        "name": "Area States",
-        "state": {
-          "presence_hold": "Presence Hold",
-          "sleep": "Sleep",
-          "extended": "Extended",
-          "occupied": "Occupied",
-          "clear": "Clear"
-        }
-      },
-      "area_state_popup": {
-        "name": "Sensors used for presence detection:",
-        "state": {
-          "presence": "Presence",
-          "reload_area": "Reload the room",
-          "area_configuration": "Room configuration:",
-          "floor": "Floor",
-          "clear_timeout": "Empty-room delay",
-          "update_interval": "Update interval",
-          "adjoining_areas": "Adjoining rooms",
-          "not_set": "Not set",
-          "presence_states": "Presence detected for the states:",
-          "features": "Available features:"
-        }
-      },
       "greeting": {
         "name": "Greeting",
         "state": {
@@ -174,8 +149,6 @@
         "name": "Control center",
         "state": {
           "welcome_message": "Here's what Hearth organizes:",
-          "reload_magic_areas": "Reload Magic Areas",
-          "reload_confirm": "Are you sure you want to reload Magic Areas?",
           "reload_cache": "Reload Cache",
           "dashboard_config": "Dashboards",
           "areas": "areas",
@@ -183,7 +156,6 @@
           "entities": "entities",
           "devices": "devices",
           "logs": "Logs",
-          "magic_areas": "Magic Areas integrations",
           "hearth": "Hearth integrations",
           "restart": "Restart HA",
           "restart_confirm": "Are you sure you want to restart Home Assistant?",
@@ -218,9 +190,7 @@
           "brightness": "Brightness",
           "dark": "Dark",
           "bright": "Bright",
-          "activity": "Activity",
           "presence": "Presence",
-          "duration": "Duration",
           "config": "Config",
           "history_title": "Last 24h",
           "history_subtitle": "Activity graphs",
@@ -235,11 +205,7 @@
           "add_sensor_explanation": "Click to assign sensors to this area",
           "add_entity_button": "Add Entity",
           "manage_area_entities": "Manage area entities",
-          "auto_detection_criteria": "ℹ️ **Auto-detection**\n\nEntities appear here if they are assigned to this area AND:\n✅ Binary sensors with `device_class` = motion, occupancy, or presence\n✅ Media players\n\n**To add sensors:**\n1. Click the button below to open entity settings\n2. Assign your sensors to this area\n3. Configure the `device_class` if needed\n4. **Click the refresh badge (🔄) at the top** to update the list",
-          "controls_title": "Controls",
-          "controls_subtitle": "Area automation",
-          "automatic_lighting": "Automatic Lighting",
-          "view_device_config": "View Device Configuration"
+          "auto_detection_criteria": "ℹ️ **Auto-detection**\n\nEntities appear here if they are assigned to this area AND:\n✅ Binary sensors with `device_class` = motion, occupancy, or presence\n✅ Media players\n\n**To add sensors:**\n1. Click the button below to open entity settings\n2. Assign your sensors to this area\n3. Configure the `device_class` if needed\n4. **Click the refresh badge (🔄) at the top** to update the list"
         }
       },
       "lights_group_popup": {
@@ -444,23 +410,6 @@
       },
       "weather_popup": {
         "name": "Weather"
-      },
-      "light_settings_popup": {
-        "name": "Set up adaptive lighting",
-        "state": {
-          "brightness_by_time": "Brightness by time of day",
-          "ambient_illuminance": "Ambient illuminance (lx)",
-          "adaptive_zone": "Adaptive lighting range",
-          "full_brightness_zone": "Full brightness range"
-        }
-      },
-      "scene_settings_popup": {
-        "name": "Set up scenes",
-        "state": {
-          "use_current_lighting": "Use the current lighting",
-          "add_scene": "Add a new scene",
-          "add_scene_hint": "Opens the scenes page"
-        }
       },
       "no_dashboards_notice": {
         "name": "No other dashboard was detected, so the embedded dashboards option is not available. Create another Lovelace dashboard to enable it."

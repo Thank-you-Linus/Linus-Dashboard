@@ -209,7 +209,7 @@
           "browser": "💻 Frontend (Dashboard)",
           "backend": "🔧 Backend (Custom Component)",
           "instructions": "🔄 Please refresh your browser (CTRL+F5 or SHIFT+F5) to load the latest version.",
-          "troubleshooting": "📖 Need help? See the common questions: {url}"
+          "troubleshooting": "📖 Need help? See the common questions in the README:"
         }
       },
       "activity_detection_popup": {

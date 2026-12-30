@@ -126,10 +126,10 @@ describe('DevicesView scope', () => {
     expect(view.sections).toHaveLength(1);
   });
 
-  it('without options: global scope, every kept device, root tab', async () => {
+  it('without options: global scope, every kept device, not a tab', async () => {
     const view = await new DevicesView().getView();
     expect(renderedDeviceIds(view.sections)).toEqual(['bed', 'lamp', 'oven', 'tv']);
-    expect(view.subview).toBe(false);
+    expect(view.subview).toBe(true);
     expect(view.title).toBe('Appareils');
   });
 

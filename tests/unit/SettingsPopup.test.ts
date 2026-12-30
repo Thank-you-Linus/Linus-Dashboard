@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 /**
- * SettingsPopup devices tile: it opens the dashboard's devices tab and
+ * SettingsPopup devices tile: it opens the dashboard's devices view and
  * counts what that tab shows.
  *
- * getDevicesForScope, devicesViewPath and isDevicesTabShown are the real ones:
+ * getDevicesForScope, devicesViewPath and isDevicesViewShown are the real ones:
  * only Helper is mocked, with the deviceSelector.test.ts pattern (mutable
  * records, `areas` indexed by slug, exclusions driven by Sets).
  *
@@ -92,14 +92,14 @@ beforeEach(() => {
 });
 
 describe('SettingsPopup devices tile', () => {
-  it('closes the popup, then navigates to the devices tab path', () => {
+  it('closes the popup, then navigates to the devices view path', () => {
     const chip = devicesChip(new SettingsPopup());
     const sequence = chip.tap_action.browser_mod.data.sequence;
 
     expect(chip.tap_action.action).toBe('fire-dom-event');
     expect(chip.tap_action.browser_mod.service).toBe('browser_mod.sequence');
     expect(sequence.map((step: any) => step.service)).toEqual(['browser_mod.close_popup', 'browser_mod.navigate']);
-    // The very path the strategy registers for the root devices tab.
+    // The very path the strategy registers for the devices view.
     expect(sequence[1].data.path).toBe('devices');
     expect(sequence[1].data.path).toBe(buildDomainViewConfig('devices')?.path);
   });
@@ -109,7 +109,7 @@ describe('SettingsPopup devices tile', () => {
     expect(JSON.stringify(popup.getPopup())).not.toContain('/config/devices/dashboard');
   });
 
-  it('counts the devices the devices tab shows, not every registered device', () => {
+  it('counts the devices the devices view shows, not every registered device', () => {
     const chip = devicesChip(new SettingsPopup());
     const shown = getDevicesForScope({ scope: 'global' }).length;
 
@@ -119,12 +119,12 @@ describe('SettingsPopup devices tile', () => {
     expect(chip.content).not.toBe(`${Object.keys(Helper.devices).length} ${DEVICES_SUFFIX}`);
   });
 
-  it('is inert when the devices tab is hidden', () => {
+  it('is inert when the devices view is hidden', () => {
     state.exposedViews = ['home', 'security'];
     expect(devicesChip(new SettingsPopup()).tap_action).toEqual({ action: 'none' });
   });
 
-  it('is inert when the devices tab is not built (excluded domain)', () => {
+  it('is inert when the devices view is not built (excluded domain)', () => {
     state.dashboardConfig.excluded_domains = ['devices'];
     expect(devicesChip(new SettingsPopup()).tap_action).toEqual({ action: 'none' });
   });

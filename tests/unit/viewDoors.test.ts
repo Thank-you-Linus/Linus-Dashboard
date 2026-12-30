@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 
 /**
- * The "devices" root tab needs three doors that agree on the exact same string:
+ * The "devices" view needs three doors that agree on the exact same string:
  * CUSTOM_VIEWS, configurationDefaults.views and VIEWS_ICONS.
  *
  * Helper is mocked: configurationDefaults imports chips and popups, which
@@ -37,7 +37,7 @@ describe('devices view doors', () => {
     expect(CUSTOM_VIEWS.includes('devices')).toBe(true);
   });
 
-  it('gives "devices" an icon in VIEWS_ICONS, so it is a root tab and not a hidden subview', () => {
+  it('gives "devices" an icon in VIEWS_ICONS', () => {
     expect('devices' in VIEWS_ICONS).toBe(true);
     expect((VIEWS_ICONS as Record<string, string>).devices).toBe('mdi:devices');
   });

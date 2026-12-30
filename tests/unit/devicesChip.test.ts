@@ -110,12 +110,12 @@ describe('DevicesChip', () => {
   });
 });
 
-describe('global devices chip and the devices tab', () => {
-  it('navigates to the very path the devices tab is registered at', () => {
+describe('global devices chip and the devices view', () => {
+  it('navigates to the very path the devices view is registered at', () => {
     expect(buildDomainViewConfig('devices')?.path).toBe(devicesViewPath('global'));
   });
 
-  it('is not added to HomeView when the devices tab is hidden', async () => {
+  it('is not added to HomeView when the devices view is hidden', async () => {
     devicesInScope.count = 2;
     devicesInScope.exposedViews = [];
     const result = await new HomeView().createSectionBadges();

@@ -2,7 +2,7 @@ import { Helper } from "../Helper";
 import { version } from "../hearth-strategy";
 import { PopupActionConfig } from "../types/homeassistant/data/lovelace";
 import { devicesViewPath, getDevicesForScope } from "../utils/deviceSelector";
-import { isDevicesTabShown } from "../utils/domainViewConfig";
+import { isDevicesViewShown } from "../utils/domainViewConfig";
 
 import { AbstractPopup } from "./AbstractPopup";
 
@@ -17,7 +17,7 @@ class SettingsPopup extends AbstractPopup {
   getDefaultConfig(): PopupActionConfig {
 
     const totalEntities = Object.keys(Helper.entities).length;
-    // Same count as the devices tab shows (exclusions left out).
+    // Same count as the devices view shows (exclusions left out).
     const totalDevices = getDevicesForScope({ scope: "global" }).length;
     const totalAreas = Object.keys(Helper.areas).length;
     const totalFloors = Object.keys(Helper.floors).length;
@@ -99,8 +99,8 @@ class SettingsPopup extends AbstractPopup {
                     content: `${totalDevices} ${Helper.localize("component.hearth.entity.text.settings_popup.state.devices")}`,
                     icon: "mdi:devices",
                     icon_color: "purple",
-                    // Opens the devices tab of this dashboard; inert when the tab is not registered.
-                    tap_action: isDevicesTabShown()
+                    // Opens the devices view of this dashboard; inert when the view is not registered.
+                    tap_action: isDevicesViewShown()
                       ? {
                         action: "fire-dom-event",
                         browser_mod: {

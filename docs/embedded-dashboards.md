@@ -13,8 +13,8 @@ extra tabs.
    *dashboard name > view name*.
 4. Click **Submit**, then reload Hearth.
 
-The views appear as tabs after Hearth's own, in the order you selected them. Each tab keeps the view's
-title and icon.
+The views appear as tabs after Hearth's own, in the order the option lists them. To change it, drag the
+selected views into the order you want. Each tab keeps the view's title and icon.
 
 ## Good to know
 

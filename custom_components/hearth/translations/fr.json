@@ -209,7 +209,7 @@
           "browser": "💻 Frontend (Dashboard)",
           "backend": "🔧 Backend (Custom Component)",
           "instructions": "🔄 Veuillez rafraîchir votre navigateur (CTRL+F5 ou SHIFT+F5) pour charger la dernière version.",
-          "troubleshooting": "📖 Besoin d'aide ? Consultez notre guide de dépannage : https://github.com/flatline-84/Hearth#-troubleshooting"
+          "troubleshooting": "📖 Besoin d'aide ? Consultez les questions fréquentes : {url}"
         }
       },
       "activity_detection_popup": {

@@ -1551,10 +1551,13 @@ class Helper {
   /**
    * Get translation.
    *
+   * @param {string} translationKey The full translation key.
+   * @param {Record<string, string>} [values] Values for the string's {placeholders}: Home Assistant
+   *   returns a "Translation error" text for a placeholder without one.
    * @return {string}
    */
-  static localize(translationKey: string): string {
-    return this.#hassLocalize(translationKey) ?? TRANSLATION_NOT_FOUND;
+  static localize(translationKey: string, values?: Record<string, string>): string {
+    return this.#hassLocalize(translationKey, values) ?? TRANSLATION_NOT_FOUND;
   }
 
   /**

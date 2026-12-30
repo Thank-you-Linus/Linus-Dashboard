@@ -24,7 +24,10 @@ async function showVersionMismatchNotification(serverVersion: string, clientVers
     const browserText = Helper.localize("component.hearth.entity.text.version_check.state.browser");
     const backendText = Helper.localize("component.hearth.entity.text.version_check.state.backend");
     const instructions = Helper.localize("component.hearth.entity.text.version_check.state.instructions");
-    const troubleshooting = Helper.localize("component.hearth.entity.text.version_check.state.troubleshooting");
+    const troubleshooting = Helper.localize(
+      "component.hearth.entity.text.version_check.state.troubleshooting",
+      { url: "https://github.com/flatline-84/Hearth#common-questions" },
+    );
 
     // Build message with translations
     const message = `${mismatchText}\n${browserText}: ${clientVersion}\n${backendText}: ${serverVersion}`;

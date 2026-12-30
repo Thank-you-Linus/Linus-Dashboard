@@ -33,7 +33,9 @@ Your options don't carry over, and the group entity IDs change.
    1. **Settings → Devices & services → Linus Dashboard → ⋮ → Delete.**
    2. **Settings → Dashboards → ⋮ → Resources**: delete each resource whose URL starts with
       `/linus_dashboard_files/`.
-   3. Remove Linus Dashboard from HACS, if you installed it from there.
+   3. If `configuration.yaml` lists `/linus_dashboard_files/` URLs under `frontend:` →
+      `extra_module_url:`, remove them. Home Assistant would keep trying to load them.
+   4. Remove Linus Dashboard from HACS, if you installed it from there.
 4. **Install Hearth** and add the integration: see [Install](../README.md#install) and
    [Set up](../README.md#set-up). Restart Home Assistant when asked.
 5. **Set your options again** from your screenshots, in **Settings → Devices & services → Hearth →

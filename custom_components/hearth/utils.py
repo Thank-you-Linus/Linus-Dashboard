@@ -1,12 +1,16 @@
 """Utility functions for Hearth custom components."""
 
 import logging
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from typing import Any
 
-from homeassistant.components.frontend import add_extra_js_url
+from homeassistant.components.frontend import (
+    DATA_EXTRA_MODULE_URL,
+    add_extra_js_url,
+    remove_extra_js_url,
+)
 from homeassistant.components.lovelace.resources import ResourceStorageCollection
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.util.color import (
     color_hs_to_RGB,
     color_rgb_to_hex,
@@ -142,6 +146,38 @@ async def init_resource(hass: HomeAssistant, url: str, ver: str) -> bool:
         add_extra_js_url(hass, versioned_url)
 
     return True
+
+
+def _filename(url: str) -> str:
+    """Return the file name of a URL, without its directory and query string."""
+    return url.split("?", maxsplit=1)[0].rsplit("/", maxsplit=1)[-1]
+
+
+@callback
+def load_card_mod_with_frontend(hass: HomeAssistant) -> Callable[[], None] | None:
+    """
+    Load card-mod with Home Assistant's main page, as its README recommends.
+
+    As a Lovelace resource only, it patches the cards late. The URL has to be
+    exactly the resource's (the user's HACS copy, or ours), or the browser would
+    load card-mod twice. Does nothing if the user lists card-mod under
+    `extra_module_url` themselves.
+
+    Returns a function that undoes it, or None if nothing was done.
+    """
+    extra_modules = hass.data.get(DATA_EXTRA_MODULE_URL)
+    if extra_modules is None or any(
+        _filename(url) == "card-mod.js" for url in extra_modules.urls
+    ):
+        return None
+
+    for item in hass.data["lovelace"].resources.async_items():
+        url = item.get("url", "")
+        if _filename(url) == "card-mod.js":
+            _LOGGER.debug("Loading card-mod with the main page: %s", url)
+            add_extra_js_url(hass, url)
+            return lambda: remove_extra_js_url(hass, url)
+    return None
 
 
 # ---------------------------------------------------------------------------

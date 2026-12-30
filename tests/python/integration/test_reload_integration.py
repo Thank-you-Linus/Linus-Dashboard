@@ -27,6 +27,7 @@ import pytest
 
 pytest.importorskip("pytest_homeassistant_custom_component")
 
+from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL, UrlManager
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -135,3 +136,29 @@ async def test_options_change_reloads_entry(
     assert frontend_stub.loads == loads_before + 1
     assert entry.state is ConfigEntryState.LOADED
     _assert_one_static_route_and_one_panel(hass, frontend_stub)
+
+
+async def test_card_mod_is_an_extra_module_while_hearth_is_loaded(
+    hass: HomeAssistant, frontend_stub: SimpleNamespace
+):
+    old = "/hacsfiles/lovelace-card-mod/card-mod.js?hacstag=1"
+    new = "/hacsfiles/lovelace-card-mod/card-mod.js?hacstag=2"
+    items = [{"id": "1", "type": "module", "url": old}]
+    hass.data["lovelace"].resources = SimpleNamespace(async_items=lambda: items)
+    extra = UrlManager(lambda _change, _url: None, [])
+    hass.data[DATA_EXTRA_MODULE_URL] = extra
+    entry = MockConfigEntry(domain=DOMAIN)
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert extra.urls == {old}
+
+    items[0]["url"] = new
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert extra.urls == {new}
+
+    assert await hass.config_entries.async_remove(entry.entry_id)
+    await hass.async_block_till_done()
+    assert extra.urls == frozenset()

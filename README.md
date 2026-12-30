@@ -38,7 +38,8 @@ the sidebar.
 
 Hearth bundles the custom cards it uses (Mushroom, card-mod, Swipe Card, Stack In Card and Browser Mod's
 frontend). If you already installed one of them through HACS, Hearth uses your copy instead of loading
-its own.
+its own. Hearth also loads card-mod with Home Assistant's main page, as card-mod recommends, so you don't
+need to list it under `extra_module_url`. After updating card-mod in HACS, restart Home Assistant.
 
 ## Install
 

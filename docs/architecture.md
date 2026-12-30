@@ -11,7 +11,8 @@ When the config entry loads, `__init__.py`:
 
 1. serves `www/` at `/hearth_files/www/` (once per Home Assistant run: aiohttp routes can't be removed);
 2. adds the bundled cards and `hearth-strategy.js` to the Lovelace resources, with the version as a
-   cache-busting query string, and skips a bundled card the user already installed from HACS;
+   cache-busting query string, and skips a bundled card the user already installed from HACS. card-mod
+   is also added to the frontend's extra modules, at the same URL, so that it loads early;
 3. registers the **Hearth** panel: a YAML-mode dashboard whose only content is
    `strategy: custom:hearth-strategy` (`lovelace/ui-lovelace.yaml`);
 4. sets up the platforms that create the group entities;

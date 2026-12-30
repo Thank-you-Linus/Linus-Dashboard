@@ -86,7 +86,7 @@ beforeEach(() => {
 });
 
 describe('devicesViewPath', () => {
-  it('gives the root tab path for the global scope', () => {
+  it('gives the view path for the global scope', () => {
     expect(devicesViewPath('global')).toBe('devices');
   });
 

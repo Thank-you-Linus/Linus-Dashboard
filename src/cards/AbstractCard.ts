@@ -2,6 +2,7 @@ import { Helper } from "../Helper";
 import { cards } from "../types/strategy/cards";
 import { generic } from "../types/strategy/generic";
 import { EntityCardConfig } from "../types/lovelace-mushroom/cards/entity-card-config";
+import { getCustomEntityName } from "../utils/entityName";
 
 /**
  * Abstract Card Class
@@ -49,10 +50,12 @@ abstract class AbstractCard {
    * @return {cards.AbstractCardConfig} A card object.
    */
   getCard(): cards.AbstractCardConfig {
+    const entity_id = this.entity && "entity_id" in this.entity ? this.entity.entity_id : undefined;
     return {
       ...this.config,
-      type: this.entity && "entity_id" in this.entity ? this.config.type : "custom:mushroom-template-card",
-      entity: this.entity && "entity_id" in this.entity ? this.entity.entity_id : undefined,
+      type: entity_id ? this.config.type : "custom:mushroom-template-card",
+      entity: entity_id,
+      name: this.config.name ?? (entity_id ? getCustomEntityName(entity_id) : undefined),
     };
   }
 }

@@ -19,6 +19,7 @@ import { SECURITY_EXPOSED_CHIPS, SECURITY_EXPOSED_DOMAINS } from "../variables";
 import { ChipFactory } from "../factories/ChipFactory";
 import { PopupFactory } from "../services/PopupFactory";
 import { AggregateChip } from "../chips/AggregateChip";
+import { getCustomEntityName } from "../utils/entityName";
 
 /**
  * Security View Class.
@@ -290,6 +291,7 @@ class SecurityView {
                 cards: alarmIds.map((alarmId: string) => ({
                   type: "tile",
                   entity: alarmId,
+                  name: getCustomEntityName(alarmId),
                   features: [{
                     type: "alarm-modes",
                     modes: ["armed_home", "armed_away", "armed_night", "armed_vacation", "armed_custom_bypass", "disarmed"]

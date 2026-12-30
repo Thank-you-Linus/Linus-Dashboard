@@ -140,6 +140,19 @@ def merge_scene_color_overrides(
     return merged
 
 
+class ReorderableSelectSelector(SelectSelector):
+    """
+    Multiple-choice dropdown whose selected items can be dragged into order.
+
+    Home Assistant's frontend supports `reorder` on a select, but the Python
+    selector rejects the key, so it is added to what the frontend receives.
+    """
+
+    def serialize(self) -> dict[str, dict[str, Any]]:
+        """Serialize the selector for the frontend, with reordering on."""
+        return {"selector": {self.selector_type: {**self.config, "reorder": True}}}
+
+
 class NullableEntitySelector(EntitySelector):
     """Entity selector that supports null values."""
 
@@ -822,7 +835,7 @@ class HearthEditFlow(config_entries.OptionsFlow):
                     },
                     default=current_selected,
                 )
-            ] = SelectSelector(
+            ] = ReorderableSelectSelector(
                 SelectSelectorConfig(
                     options=view_options,
                     multiple=True,

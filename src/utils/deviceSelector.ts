@@ -47,7 +47,7 @@ export interface DeviceScopeOptions {
  * their scope: the undisclosed area and the undisclosed floor share the id
  * `undisclosed`, so a bare id would collide.
  *
- * Global path: the root tab `devices`, registered by `buildDomainViewConfig`
+ * Global path: the `devices` view, registered by `buildDomainViewConfig`
  * with `path: viewId`; a test keeps the two equal.
  *
  * @param scope - Scope of the view.

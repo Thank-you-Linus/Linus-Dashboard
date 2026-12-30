@@ -11,6 +11,7 @@ import { PopupActionConfig } from "../types/homeassistant/data/lovelace";
 import { getDomainTranslationKey, isAggregatableEntity } from "../utils";
 import { UNDISCLOSED } from "../variables";
 import { generic } from "../types/strategy/generic";
+import { getCustomEntityName } from "../utils/entityName";
 
 import { AbstractPopup } from "./AbstractPopup";
 
@@ -530,6 +531,7 @@ class AggregatePopup extends AbstractPopup {
     return {
       type: "tile",
       entity: groupEntity,
+      name: getCustomEntityName(groupEntity),
       features,
       features_position: "inline"
     };
@@ -869,6 +871,7 @@ class AggregatePopup extends AbstractPopup {
     return {
       type: "tile",
       entity: entity_id,
+      name: getCustomEntityName(entity_id),
       features: config.features || []
     };
   }

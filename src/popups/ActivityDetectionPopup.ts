@@ -1,6 +1,7 @@
 import { Helper } from "../Helper";
 import { PopupActionConfig } from "../types/homeassistant/data/lovelace";
 import { MEDIA_SCREEN_CLASSES, MEDIA_SCREEN_INACTIVE_STATES } from "../variables";
+import { getCustomEntityName } from "../utils/entityName";
 
 import { AbstractPopup } from "./AbstractPopup";
 
@@ -313,6 +314,7 @@ class ActivityDetectionPopup extends AbstractPopup {
                 cards.push({
                     type: "tile",
                     entity: entity,
+                    name: getCustomEntityName(entity),
                     color: isMediaPlayer ? "blue" : "red",
                     state_content: "last-changed",
                     card_mod: {

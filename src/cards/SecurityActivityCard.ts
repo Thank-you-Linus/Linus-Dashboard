@@ -1,6 +1,7 @@
 import { Helper } from "../Helper";
 import { cards } from "../types/strategy/cards";
 import { TemplateCardConfig } from "../types/lovelace-mushroom/cards/template-card-config";
+import { getCustomEntityName } from "../utils/entityName";
 
 /**
  * Security Activity Card Class.
@@ -92,23 +93,27 @@ class SecurityActivityCard {
             return this.t("no_security_sensor");
         }
 
-        // Build a Jinja2 template that sorts entities by last_changed and shows the most recent
+        // Build a Jinja2 template that sorts entities by last_changed and shows the most recent.
+        // The list lives in a namespace: a plain variable set in a loop is lost when the loop ends.
         const entityList = entityIds.map(id => `'${id}'`).join(', ');
 
+        // Names the user set, which friendly_name prefixes with the device name.
+        const customNames = JSON.stringify(Object.fromEntries(
+            entityIds.map(id => [id, getCustomEntityName(id)]).filter(([, name]) => name)
+        ));
+
         return `{% set security_entities = [${entityList}] %}
-{% set events = [] %}
+{% set custom_names = ${customNames} %}
+{% set recent = namespace(events=[]) %}
 {% for entity_id in security_entities %}
-  {% set state = states(entity_id) %}
-  {% if state and state not in ['unknown', 'unavailable'] %}
-    {% set last_changed = states[entity_id].last_changed %}
-    {% set friendly_name = state_attr(entity_id, 'friendly_name') or entity_id %}
-    {% set events = events + [(last_changed, entity_id, friendly_name, state)] %}
+  {% if states(entity_id) not in ['unknown', 'unavailable'] %}
+    {% set name = custom_names.get(entity_id) or state_attr(entity_id, 'friendly_name') or entity_id %}
+    {% set recent.events = recent.events + [(states[entity_id].last_changed, name, state_translated(entity_id))] %}
   {% endif %}
 {% endfor %}
-{% set sorted_events = events | sort(attribute='0', reverse=true) %}
-{% for event in sorted_events[:${this.maxEvents}] %}
-{{ event[2] }}: {{ event[3] }}
-{% endfor %}`;
+{%- for event in (recent.events | sort(attribute='0', reverse=true))[:${this.maxEvents}] %}
+{{ event[1] }}: {{ event[2] }}
+{%- endfor %}`;
     }
 
     /**

@@ -37,7 +37,8 @@ export function buildDomainViewConfig(viewId: string): LovelaceViewConfig | null
     title: getViewTitle(viewId, domain, device_class ?? "_"),
     icon: (VIEWS_ICONS as Record<string, string>)[viewId] ?? Helper.icons[device_class === "battery" ? "binary_sensor" : domain as ResourceKeys]?.[device_class ?? "_"]?.default ?? "mdi:view-dashboard",
     path: viewId,
-    subview: !Object.keys(VIEWS_ICONS).includes(viewId),
+    // The devices view is opened from the devices chip and the settings popup, not from a tab.
+    subview: viewId === "devices" || !Object.keys(VIEWS_ICONS).includes(viewId),
     strategy: {
       type: "custom:hearth-strategy",
       options: { viewId },
@@ -46,13 +47,13 @@ export function buildDomainViewConfig(viewId: string): LovelaceViewConfig | null
 }
 
 /**
- * Whether the root `devices` tab is registered: exposed in the view options and
+ * Whether the `devices` view is registered: exposed in the view options and
  * built by `buildDomainViewConfig`, the same test `createDomainSubviews` applies.
- * Anything that navigates to the tab checks this first, so it never targets a
+ * Anything that navigates to the view checks this first, so it never targets a
  * path no view has.
  *
- * @returns {boolean} True when the devices tab exists.
+ * @returns {boolean} True when the devices view exists.
  */
-export function isDevicesTabShown(): boolean {
+export function isDevicesViewShown(): boolean {
   return Helper.getExposedViewIds().includes("devices") && buildDomainViewConfig("devices") !== null;
 }

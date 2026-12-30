@@ -21,14 +21,14 @@ import StrategyDevice = generic.StrategyDevice;
 // noinspection JSUnusedGlobalSymbols Class is dynamically imported.
 /**
  * Options of the devices view: the strategy view options plus a device scope.
- * Without a scope, the view is the global root tab.
+ * Without a scope, the view is the global one.
  */
 type DevicesViewOptions = views.ViewConfig & Partial<DeviceScopeOptions>;
 
 /**
  * Devices View Class.
  *
- * Lists devices grouped by floor then area. The global view is the root tab
+ * Lists devices grouped by floor then area. The global view is the subview
  * `devices`; an area or floor scope gives the subview a DevicesChip navigates
  * to. The devices shown are exactly those of `getDevicesForScope(scope)`: this
  * view adds no filter of its own, so it follows HomeView's visibility.
@@ -45,7 +45,7 @@ class DevicesView {
     title: getDevicesViewTitle(),
     icon: "mdi:devices",
     type: "sections",
-    subview: false,
+    subview: true,
   };
 
   /**
@@ -75,10 +75,10 @@ class DevicesView {
 
     if (scope === "area") {
       const area = area_slug ? Helper.areas[area_slug] : undefined;
-      this.config = { ...this.config, title: getDevicesViewTitle(area ? getDevicesAreaName(area) : area_slug), subview: true };
+      this.config = { ...this.config, title: getDevicesViewTitle(area ? getDevicesAreaName(area) : area_slug) };
     } else if (scope === "floor") {
       const floor = Helper.orderedFloors.find(f => f.floor_id === floor_id);
-      this.config = { ...this.config, title: getDevicesViewTitle(floor ? getFloorName(floor) : floor_id), subview: true };
+      this.config = { ...this.config, title: getDevicesViewTitle(floor ? getFloorName(floor) : floor_id) };
     }
   }
 

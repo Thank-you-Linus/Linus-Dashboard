@@ -3,10 +3,10 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 
 /**
- * Title of the "devices" root tab.
+ * Title of the "devices" view.
  *
  * `Helper.localize` returns "translation not found" (or "") when Home
- * Assistant has no entry: the tab must still be titled "Devices". Proven on
+ * Assistant has no entry: the view must still be titled "Devices". Proven on
  * `buildDomainViewConfig`, the pure seam extracted from
  * `HearthStrategy.createDomainSubviews` — hearth-strategy itself registers a
  * custom element on load and is never imported by tests.
@@ -50,7 +50,8 @@ describe('devices view title', () => {
     const view = buildDomainViewConfig('devices');
     expect(view).not.toBeNull();
     expect(view?.title).toBe('Devices');
-    expect(view?.subview).toBe(false);
+    // Not a tab: the devices chip and the settings popup open it.
+    expect(view?.subview).toBe(true);
     expect(view?.path).toBe('devices');
     expect(view?.icon).toBe('mdi:devices');
   });
